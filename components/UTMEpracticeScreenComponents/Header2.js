@@ -4,18 +4,15 @@ import Fonts from '../../themes/font'
 import Colors from '../../themes/colors'
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen'
 
-const Header2 = ({ totalQuestions = 60, onQuestionSelect, open }) => {
-  const [selected, setSelected] = useState(1)
-
+const Header2 = ({ totalQuestions = 40, onQuestionSelect, selected = 1, open }) => {
   const handleSelect = (num) => {
-    setSelected(num)
-    onQuestionSelect?.(num)
-  }
+    onQuestionSelect?.(num);
+  };
 
   const renderQuestionIndicators = () => {
-    const circles = []
+    const circles = [];
     for (let i = 1; i <= totalQuestions; i++) {
-      const isActive = selected === i
+      const isActive = selected === i;
       circles.push(
         <Pressable
           key={i}
@@ -25,34 +22,24 @@ const Header2 = ({ totalQuestions = 60, onQuestionSelect, open }) => {
             { backgroundColor: isActive ? Colors.orangespecial : '#E0E0E0' },
           ]}
         >
-          <Text
-            style={[
-              styles.circleText,
-              { color: isActive ? '#fff' : '#000' },
-            ]}
-          >
-            {i}
-          </Text>
+          <Text style={[styles.circleText, { color: isActive ? '#fff' : '#000' }]}>{i}</Text>
         </Pressable>
-      )
+      );
     }
-    return circles
-  }
+    return circles;
+  };
 
   return (
     <View style={styles.main}>
-      {/* Question Circles Scrollable */}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.subMainOne}>
         {renderQuestionIndicators()}
       </ScrollView>
-
-      {/* Calculator Icon */}
       <Pressable onPress={open} style={styles.subMainTwo}>
         <Image style={styles.iconUI} source={require("../../images/calculator.png")} />
       </Pressable>
     </View>
-  )
-}
+  );
+};
 
 export default Header2
 
