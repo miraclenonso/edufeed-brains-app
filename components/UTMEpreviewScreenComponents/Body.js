@@ -1,0 +1,220 @@
+import { StyleSheet, Text, View, Animated, Pressable } from 'react-native';
+import React, { useRef } from 'react';
+import Fonts from '../../themes/font';
+import Colors from '../../themes/colors';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+
+const Body = ({
+  selectedSubjects = [], 
+  mode,
+  time,
+  navigation,
+}) => {
+
+  const theTime = parseInt(time);
+
+  const scaleAnim = useRef(new Animated.Value(1)).current;
+
+  const formatSubjects = (subjects) => {
+    if (subjects.length === 0) return 'None';
+    if (subjects.length === 1) return subjects[0];
+    if (subjects.length === 2) return `${subjects[0]} and ${subjects[1]}`;
+    return `${subjects.slice(0, -1).join(', ')}, and ${subjects[subjects.length - 1]}`;
+  };
+
+  const onPressIn = () => {
+    Animated.spring(scaleAnim, {
+      toValue: 0.97,
+      useNativeDriver: true,
+    }).start();
+  };
+
+  const onPressOut = () => {
+    Animated.spring(scaleAnim, {
+      toValue: 1,
+      friction: 4,
+      tension: 40,
+      useNativeDriver: true,
+    }).start();
+  };
+
+  const handleClick = () => {
+    navigation.navigate("UTMEpracticeScreen");
+  }
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.card}>
+        <Text style={styles.title}>{mode == "Practice Mode" ? 'Selected Subject' : 'Selected Subjects' }</Text>
+        <Text style={styles.subjectText}>{formatSubjects(selectedSubjects)}</Text>
+
+        <View style={styles.divider} />
+
+        <View style={styles.modeRow}>
+          <Text style={styles.modeLabel}>Mode:</Text>
+          <Text style={styles.modeValue}>{mode}</Text>
+        </View>
+
+        <View style={styles.infoRow}>
+          <View style={styles.infoBox}>
+            <Text style={styles.label}>Questions</Text>
+            <Text style={styles.value}>{mode == "Practice Mode" ? '40' : '180'}</Text>
+          </View>
+          <View style={styles.infoBox}>
+            <Text style={styles.label}>Duration</Text>
+            <Text style={styles.value}>
+              {theTime} <Text style={styles.unit}>{mode == "Practice Mode" ? 'min' : 'hrs'}</Text>
+            </Text>
+          </View>
+        </View>
+
+        <View style={styles.instructionsContainer}>
+          <Text style={styles.instructionsTitle}>Instructions</Text>
+          {[
+            'Answer all questions to the best of your ability within the allotted time.',
+            'Review your answers before submitting to ensure accuracy.',
+            'Avoid using external resources to ensure a fair assessment.',
+          ].map((text, index) => (
+            <View key={index} style={styles.instructionItem}>
+              <Text style={styles.instructionNumber}>{index + 1}.</Text>
+              <Text style={styles.instructionText}>{text}</Text>
+            </View>
+          ))}
+        </View>
+      </View>
+
+      <View style={styles.buttonContainer}>
+        <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
+          <Pressable onPress={handleClick} onPressIn={onPressIn} onPressOut={onPressOut} style={styles.nextBtn}>
+            <Text style={styles.nextText}>NEXT</Text>
+          </Pressable>
+        </Animated.View>
+      </View>
+    </View>
+  );
+};
+
+export default Body;
+
+const styles = StyleSheet.create({
+  container: {
+    marginTop: hp('5%'),
+    backgroundColor: '#ededee',
+    flex: 1,
+  },
+  card: {
+    backgroundColor: '#ffffff',
+    borderRadius: wp('3%'),
+    padding: wp('6%'),
+  },
+  title: {
+    fontSize: wp('5%'),
+    fontFamily: Fonts.primary,
+    color: Colors.fontprimary,
+    fontWeight: '700',
+    marginBottom: wp('2.5%'),
+  },
+  subjectText: {
+    fontSize: wp('4.5%'),
+    fontFamily: Fonts.secondary,
+    color: Colors.fontprimary,
+    lineHeight: wp('6.5%'),
+  },
+  divider: {
+    height: 1,
+    backgroundColor: '#ccc',
+    marginVertical: wp('5%'),
+  },
+  modeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: wp('5%'),
+  },
+  modeLabel: {
+    fontSize: wp('4%'),
+    fontFamily: Fonts.primary,
+    fontWeight: '600',
+    color: '#555',
+    marginRight: wp('2%'),
+  },
+  modeValue: {
+    fontSize: wp('4.2%'),
+    fontFamily: Fonts.secondary,
+    color: Colors.fontprimary,
+  },
+  infoRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: wp('6%'),
+  },
+  infoBox: {
+    alignItems: 'center',
+    flex: 1,
+  },
+  label: {
+    fontSize: wp('3.8%'),
+    fontFamily: Fonts.primary,
+    color: '#888',
+    marginBottom: wp('1.5%'),
+  },
+  value: {
+    fontSize: wp('9%'),
+    fontFamily: Fonts.primary,
+    color: Colors.fontprimary,
+    fontWeight: '600',
+  },
+  unit: {
+    fontSize: wp('4%'),
+    color: '#666',
+  },
+  instructionsContainer: {
+    backgroundColor: '#f9f9f9',
+    borderRadius: wp('2%'),
+    padding: wp('4%'),
+    borderWidth: 1,
+    borderColor: '#ddd',
+  },
+  instructionsTitle: {
+    fontSize: wp('4.5%'),
+    fontFamily: Fonts.primary,
+    color: Colors.fontprimary,
+    fontWeight: '600',
+    marginBottom: wp('3%'),
+  },
+  instructionItem: {
+    flexDirection: 'row',
+    marginBottom: wp('2.5%'),
+  },
+  instructionNumber: {
+    fontSize: wp('4%'),
+    fontFamily: Fonts.primary,
+    color: Colors.fontprimary,
+    fontWeight: '500',
+    marginRight: wp('2.5%'),
+  },
+  instructionText: {
+    fontSize: wp('3.8%'),
+    fontFamily: Fonts.secondary,
+    color: Colors.fontprimary,
+    flex: 1,
+    lineHeight: wp('5.5%'),
+  },
+  buttonContainer: {
+    alignItems: 'flex-start',
+    marginTop: wp('8%'),
+  },
+  nextBtn: {
+    backgroundColor: Colors.orangespecial,
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: wp('38%'),
+    paddingVertical: hp('1.7%'),
+    borderRadius: wp('3%'),
+  },
+  nextText: {
+    color: Colors.bgsecondary,
+    fontSize: wp('4.5%'),
+    fontFamily: Fonts.primary,
+    fontWeight: '600',
+  },
+});

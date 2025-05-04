@@ -1,0 +1,66 @@
+import { StatusBar, View, ScrollView } from 'react-native';
+import React, { useCallback, useState } from 'react';
+import styles from '../../styles/HomeScreenStyles/HomeScreenStyle';
+import Colors from '../../themes/colors';
+import changeNavigationBarColor from 'react-native-navigation-bar-color';
+import Header from '../../components/HomeScreenComponents/Header';
+import ImageSliderBasic from '../../components/HomeScreenComponents/ImageSliderBasic';
+import ImageSliderJunior from '../../components/HomeScreenComponents/ImageSliderJunior';
+import ImageSliderSenior from '../../components/HomeScreenComponents/ImageSliderSenior';
+import ImageSliderHI from '../../components/HomeScreenComponents/ImageSliderHI';
+import SearchBar from '../../components/HomeScreenComponents/SearchBar';
+import ClassesBasic from '../../components/HomeScreenComponents/ClassesBasic';
+import ClassesJSS from '../../components/HomeScreenComponents/ClassesJSS';
+import ClassesSS from '../../components/HomeScreenComponents/ClassesSS';
+import SubjBASIC from '../../components/HomeScreenComponents/SubjBASIC';
+import SubjJSS from '../../components/HomeScreenComponents/SubjJSS';
+import SubjSS from '../../components/HomeScreenComponents/SubjSS';
+import SubjHI from '../../components/HomeScreenComponents/SubjHI';
+import BottomMenu from '../../components/HomeScreenComponents/BottomMenu';
+import ClassesHI from '../../components/HomeScreenComponents/ClassesHI';
+import QuickAccess from '../../components/HomeScreenComponents/QuickAccess';
+import { useFocusEffect } from '@react-navigation/native';
+
+const HomeScreen = ({ navigation }) => {
+
+  const [selectedSemester, setSelectedSemester] = useState('1st Sem');
+
+  useFocusEffect(
+  useCallback(() => {
+    const setNavBarColor = async () => {
+      try {
+        await changeNavigationBarColor("white", true); // Just an example
+      } catch (error) {
+        console.log('Failed to set nav color:', error);
+      }
+    };
+
+    setNavBarColor();
+  }, [])
+);
+
+  const username = "Miracle";
+
+  return (
+    <View style={styles.mainBG}>
+      <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"} />
+      <Header navigation={navigation} name={username} />
+      <ScrollView
+        contentContainerStyle={styles.verticalUI}
+        showsVerticalScrollIndicator={false}
+      >
+        <ImageSliderJunior/>
+        <SearchBar/>
+        <ClassesSS selectedSemester={selectedSemester} sendData={(val)=> setSelectedSemester(val)}/>
+        <SubjSS selectedSemester={selectedSemester}/>
+        <QuickAccess navigation={navigation} />
+      </ScrollView>
+
+      <View style={styles.bottomUI}>
+        <BottomMenu navigation={navigation} />
+      </View>
+    </View>
+  );
+};
+
+export default HomeScreen;
