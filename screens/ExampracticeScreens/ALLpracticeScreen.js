@@ -1,15 +1,16 @@
-import { StatusBar, View, StyleSheet, ScrollView } from 'react-native';
-import React, { useCallback, useState } from 'react';
+import { StatusBar, View, StyleSheet, ScrollView, BackHandler, Alert } from 'react-native';
+import React, { useCallback, useState, useEffect } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import Colors from '../../themes/colors';
 import changeNavigationBarColor from 'react-native-navigation-bar-color';
 import { widthPercentageToDP as wp } from "react-native-responsive-screen";
 
-import Header from '../../components/UTMEpracticeScreenComponents/Header';
-import Header2 from '../../components/UTMEpracticeScreenComponents/Header2';
-import Calculator from '../../components/UTMEpracticeScreenComponents/Calculator';
-import QuestionAnswer from '../../components/UTMEpracticeScreenComponents/QuestionAnswer';
-import PreviousNext from '../../components/UTMEpracticeScreenComponents/PreviousNext';
+import Header from '../../components/ALLpracticeScreenComponents/Header';
+import Header2 from '../../components/ALLpracticeScreenComponents/Header2';
+import Calculator from '../../components/ALLpracticeScreenComponents/Calculator';
+import QuestionAnswer from '../../components/ALLpracticeScreenComponents/QuestionAnswer';
+import PreviousNext from '../../components/ALLpracticeScreenComponents/PreviousNext';
+import AreYouSure from '../../components/ALLpracticeScreenComponents/AreYouSure';
 
 const questions = Array.from({ length: 40 }, (_, index) => ({
   question: `Sample Question ${index + 1}: What is the correct answer?`,
@@ -21,8 +22,9 @@ const questions = Array.from({ length: 40 }, (_, index) => ({
   ],
 }));
 
-const UTMEpracticeScreen = ({ navigation }) => {
+const ALLpracticeScreen = ({ navigation }) => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [clicked, setClicked] = useState("");
 
   useFocusEffect(
     useCallback(() => {
@@ -50,11 +52,28 @@ const UTMEpracticeScreen = ({ navigation }) => {
     }
   };
 
+
+  useEffect(() => {
+    const backAction = () => {
+      global.openConfirmation?.()
+      setClicked("Back");
+      // Return true to prevent default behavior (i.e., prevent going back)
+      return true;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction
+    );
+
+    return () => backHandler.remove(); // Cleanup on unmount
+  }, []);
+
   return (
     <View style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"} />
       <View style={{ flex: 1 }}>
-        <Header navigation={navigation} duration={1800} onTimeUp={() => console.log("Time's up!")} />
+        <Header clicked={clicked} setClicked={setClicked} duration={1800} onTimeUp={() => console.log("Time's up!")} />
         <Header2
           totalQuestions={questions.length}
           selected={currentQuestionIndex + 1}
@@ -70,12 +89,13 @@ const UTMEpracticeScreen = ({ navigation }) => {
         </ScrollView>
       </View>
       <PreviousNext onNext={handleNext} onPrevious={handlePrevious} />
+      <AreYouSure navigation={navigation} clicked={clicked} setClicked={setClicked} />
       <Calculator />
     </View>
   );
 };
 
-export default UTMEpracticeScreen;
+export default ALLpracticeScreen;
 
 const styles = StyleSheet.create({
   mainBG: {

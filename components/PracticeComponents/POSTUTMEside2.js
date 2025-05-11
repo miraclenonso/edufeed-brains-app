@@ -5,7 +5,7 @@ import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
 import BouncyCheckbox from "react-native-bouncy-checkbox";
 
-const POSTUTMEside2 = ({ modep, setModep, institution, setInstitution }) => {
+const POSTUTMEside2 = ({ modep, institution, navigation, timep, exam}) => {
   const [selectedSubjects, setSelectedSubjects] = useState(['English Language']);
   const [selectedSubject, setSelectedSubject] = useState('');
 
@@ -17,7 +17,7 @@ const POSTUTMEside2 = ({ modep, setModep, institution, setInstitution }) => {
     'Mathematics',
     'General Paper',
   ];
-  } else if (institution == "UI") {
+  } else if (institution == "UI" || institution == "OAU" ) {
     subjects = [
     'English Language',
     'Mathematics',
@@ -27,9 +27,14 @@ const POSTUTMEside2 = ({ modep, setModep, institution, setInstitution }) => {
     'Government',
     'Economics',
     'CRS',
-    'The Lekki Headmasters',
   ];
-  }
+  } else if (institution == "UNILORIN") {
+    subjects = [
+    'English Language',
+    'Mathematics',
+    'Current Affairs',
+  ];
+};
 
   const scaleAnim = useRef(new Animated.Value(1)).current;
 
@@ -67,30 +72,52 @@ const POSTUTMEside2 = ({ modep, setModep, institution, setInstitution }) => {
     }
   };
 
-  const nextScreen = () => {
-    if (modep === "Practice Mode") {
-      if (selectedSubject) {
-        // Proceed to next screen
-        console.log("Practice mode - subject selected:", selectedSubject);
-      } else {
-        ToastAndroid.show("Please select a subject", ToastAndroid.SHORT);
-      }
-    } else {
-      const hasEnglish = selectedSubjects.includes('English Language');
-      const total = selectedSubjects.length;
+ const nextScreen = () => {
+  // SPECIAL CASE: UNILAG or UNILORIN in Full Exam Mode — skip checks
+  if ((institution === "UNILAG" || institution === "UNILORIN") && modep === "Full Exam Mode") {
+    navigation.navigate("ALLpreviewScreen", {
+      mode: modep,
+      time: timep,
+      exam: exam,
+      selectedSubjects: subjects, // or pass whatever is appropriate
+    });
+    return;
+  }
 
-      if (!hasEnglish) {
-        ToastAndroid.show("English Language is compulsory", ToastAndroid.SHORT);
-      } else if (total < 4) {
-        ToastAndroid.show("You need to select 4 subjects", ToastAndroid.SHORT);
-      } else if (total > 4) {
-        ToastAndroid.show("ONLY 4 subjects allowed", ToastAndroid.SHORT);
-      } else {
-        // Proceed to next screen
-        console.log("Full Exam Mode - selected:", selectedSubjects[1]);
-      }
+  // Practice Mode: Single subject required
+  if (modep === "Practice Mode") {
+    if (selectedSubject) {
+      navigation.navigate("ALLpreviewScreen", {
+        mode: modep,
+        time: timep,
+        exam: exam,
+        selectedSubject: selectedSubject,
+      });
+      console.log("Practice mode - subject selected:", selectedSubject);
+    } else {
+      ToastAndroid.show("Please select a subject", ToastAndroid.SHORT);
     }
-  };
+  } else {
+    // Full Exam Mode for other institutions
+    const hasEnglish = selectedSubjects.includes('English Language');
+    const total = selectedSubjects.length;
+
+    if (!hasEnglish) {
+      ToastAndroid.show("English Language is compulsory", ToastAndroid.SHORT);
+    } else if (total < 4) {
+      ToastAndroid.show("You need to select 4 subjects", ToastAndroid.SHORT);
+    } else if (total > 4) {
+      ToastAndroid.show("ONLY 4 subjects allowed", ToastAndroid.SHORT);
+    } else {
+      navigation.navigate("ALLpreviewScreen", {
+        mode: modep,
+        time: timep,
+        exam: exam,
+        selectedSubjects: selectedSubjects,
+      });
+    }
+  }
+};
 
   const isSubjectSelected = (subject) => {
     return modep === "Practice Mode"
@@ -101,16 +128,20 @@ const POSTUTMEside2 = ({ modep, setModep, institution, setInstitution }) => {
   return (
     <View style={{ width: '100%' }}>
       <View>
-        <Text style={styles.titleTXT}>
-          {modep === "Practice Mode" ? 'Select one subject' : 'Select four subjects'}
-        </Text>
-        <Text style={styles.titleTXT2}>
-          {modep === "Practice Mode"
-            ? 'Select just one subject you would like to practice.'
-            : 'English is compulsory. Select 3 more subjects.'}
-        </Text>
 
-        <View style={styles.selectContainer}>
+        { !((institution === "UNILAG" || institution === "UNILORIN") && modep === "Full Exam Mode") && (
+          <>
+          <Text style={styles.titleTXT}>
+            {modep === "Practice Mode" ? 'Select one subject' : 'Select four subjects'}
+          </Text>
+          <Text style={styles.titleTXT2}>
+            {modep === "Practice Mode"
+              ? 'Select just one subject you would like to practice.'
+              : 'English is compulsory. Select 3 more subjects.'}
+          </Text>
+
+
+          <View style={styles.selectContainer}>
           {subjects.map((subject, index) => (
             <BouncyCheckbox
               key={index}
@@ -131,7 +162,10 @@ const POSTUTMEside2 = ({ modep, setModep, institution, setInstitution }) => {
               style={styles.cbs}
             />
           ))}
-        </View>
+          </View>
+          </>
+        )}
+
       </View>
 
       <View style={styles.buttonContainer}>

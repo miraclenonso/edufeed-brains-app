@@ -1,5 +1,5 @@
-import { StatusBar, Text, View } from 'react-native'
-import React, { useCallback } from 'react'
+import { StatusBar, Text, View, BackHandler } from 'react-native'
+import React, { useCallback, useEffect } from 'react'
 import { useFocusEffect } from '@react-navigation/native'
 import styles from '../../styles/NotesScreenStyles/NotesScreenStyle'
 import Colors from '../../themes/colors'
@@ -22,6 +22,22 @@ const NotesScreen = ({navigation}) => {
       setNavBarColor();
     }, [])
   );
+
+  // FOR MOVING BACK
+
+   useEffect(() => {
+    const backAction = () => {
+      BackHandler.exitApp(); // Instantly exit the app
+      return true; // Prevent default navigation
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction
+    );
+
+    return () => backHandler.remove(); // Clean up
+  }, []);
 
   return (
     <View style={styles.mainBG}>

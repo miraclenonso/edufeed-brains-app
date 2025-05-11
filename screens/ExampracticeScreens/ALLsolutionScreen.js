@@ -1,15 +1,12 @@
-import { StatusBar, Text, View, StyleSheet, ScrollView } from 'react-native'
+import { StatusBar, View, StyleSheet, ScrollView } from 'react-native'
 import React, { useCallback } from 'react'
 import { useFocusEffect } from '@react-navigation/native'
 import Colors from '../../themes/colors'
-import Header from '../../components/UTMEpreviewScreenComponents/Header'
-import Body from '../../components/UTMEpreviewScreenComponents/Body'
+import Header from '../../components/ALLsolutionScreenComponents/Header'
 import changeNavigationBarColor from 'react-native-navigation-bar-color'
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-native-responsive-screen";
 
-const UTMEpreviewScreen = ({navigation, route}) => {
-
-  const { mode, time, selectedSubject, selectedSubjects } = route.params;
+const ALLsolutionScreen = ({navigation}) => {
 
   useFocusEffect(
     useCallback(() => {
@@ -31,14 +28,14 @@ const UTMEpreviewScreen = ({navigation, route}) => {
       <View style={{flex: 1}}>
         <Header navigation={navigation}/>
         <ScrollView contentContainerStyle={{paddingBottom: 40}} showsVerticalScrollIndicator={false}>
-          <Body navigation={navigation} mode={mode} time={time} selectedSubjects={mode == "Practice Mode" ? [selectedSubject] : selectedSubjects} />
+          {/* Body */}
         </ScrollView>
       </View>
     </View>
   )
 }
 
-export default UTMEpreviewScreen;
+export default ALLsolutionScreen;
 
 const styles = StyleSheet.create({
   mainBG: {

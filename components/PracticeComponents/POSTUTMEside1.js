@@ -6,14 +6,13 @@ import Fonts from '../../themes/font';
 import Modal from 'react-native-modal'
 
 
-const POSTUTMEside1 = ({modep, setModep, institution, setInstitution}) => {
+const POSTUTMEside1 = ({modep, setModep, institution, setInstitution, timep, setTimep}) => {
 
   const [isModalVisibleMode, setModalVisibleMode] = useState(false);
   const [isModalVisibleTime, setModalVisibleTime] = useState(false);
   const [isModalVisibleInstitution, setModalVisibleInstitution] = useState(false);
   const [selectedMode, setSelectedMode] = useState("Practice Mode");
   const [selectedInstitution, setSelectedInstitution] = useState("UNILAG");
-  const [time, setTime] = useState("40 min");
   const [selectedTime, setSelectedTime] = useState("40 min");
 
   const modecategories = [
@@ -66,7 +65,7 @@ const POSTUTMEside1 = ({modep, setModep, institution, setInstitution}) => {
     setModalVisibleMode(false);
   }
   const handleConfirmTime = () => {
-    setTime(selectedTime);
+    setTimep(selectedTime);
     setModalVisibleTime(false);
   }
   const handleConfirmInstitution = () => {
@@ -87,7 +86,7 @@ const POSTUTMEside1 = ({modep, setModep, institution, setInstitution}) => {
     // Automatically set the default time for the institution (e.g., last item)
     const defaultTime = newTimeOptions[newTimeOptions.length - 1];
 
-    setTime(defaultTime);
+    setTimep(defaultTime);
     setSelectedTime(defaultTime);
 
     setModalVisibleInstitution(false);
@@ -126,7 +125,7 @@ const POSTUTMEside1 = ({modep, setModep, institution, setInstitution}) => {
           <Text style={styles.titleTXT}>Select TIME</Text>
           <Pressable onPress={()=> setModalVisibleTime(true)} style={styles.selectContainer}>
             <View>
-              <Text style={styles.txt}>{time}</Text>
+              <Text style={styles.txt}>{timep}</Text>
             </View>
             <View>
               <Image style={styles.icon} source={require('../../images/down-chevron.png')}/>

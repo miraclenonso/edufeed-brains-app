@@ -4,7 +4,7 @@ import Fonts from '../../themes/font'
 import Colors from '../../themes/colors'
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen'
 
-const Header = ({ navigation, duration, onTimeUp }) => {
+const Header = ({ duration, onTimeUp, clicked, setClicked }) => {
   const scaleAnim = useRef(new Animated.Value(1)).current
 
   const onPressIn = () => {
@@ -21,6 +21,16 @@ const Header = ({ navigation, duration, onTimeUp }) => {
       tension: 40,
       useNativeDriver: true,
     }).start()
+  }
+
+  const finishPressed = () => {
+    global.openConfirmation?.()
+    setClicked("Finish");
+  }
+
+  const backPressed = () => {
+    global.openConfirmation?.()
+    setClicked("Back");
   }
 
   // THIS IS FOR THE TIMER 
@@ -62,7 +72,7 @@ const Header = ({ navigation, duration, onTimeUp }) => {
       <View style={styles.allsections}>
         {/* Back Button and UTME Text */}
         <View style={styles.sectionOne}>
-          <Pressable onPress={() => navigation.goBack()}>
+          <Pressable onPress={backPressed}>
             <Image
               style={styles.iconUI}
               source={require('../../images/arrow-left.png')}
@@ -79,6 +89,7 @@ const Header = ({ navigation, duration, onTimeUp }) => {
             <Pressable
               onPressIn={onPressIn}
               onPressOut={onPressOut}
+              onPress={finishPressed}
               style={styles.sectionTwo}
             >
               <Text style={styles.txtTwoUI}>Finish</Text>

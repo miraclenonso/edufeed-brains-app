@@ -9,6 +9,7 @@ const Body = ({
   mode,
   time,
   navigation,
+  exam,
 }) => {
 
   const theTime = parseInt(time);
@@ -39,7 +40,11 @@ const Body = ({
   };
 
   const handleClick = () => {
-    navigation.navigate("UTMEpracticeScreen");
+    if (mode == "Practice Mode") {
+      navigation.navigate("ALLpracticeScreen");
+    } else {
+      navigation.navigate("ALL2practiceScreen");
+    }
   }
 
   return (
@@ -49,6 +54,11 @@ const Body = ({
         <Text style={styles.subjectText}>{formatSubjects(selectedSubjects)}</Text>
 
         <View style={styles.divider} />
+
+        <View style={[styles.modeRow, {marginBottom: 10}]}>
+          <Text style={styles.modeLabel}>Exam:</Text>
+          <Text style={styles.modeValue}>{exam}</Text>
+        </View>
 
         <View style={styles.modeRow}>
           <Text style={styles.modeLabel}>Mode:</Text>

@@ -10,6 +10,7 @@ const MainView1 = ({navigation}) => {
 
   const [exam, setExam] = useState("UTME");
   const [time, setTime] = useState("40 min"); //FOR UTME
+  const [timep, setTimep] = useState("40 min"); //FOR POST UTME
   const [mode, setMode] = useState("Practice Mode"); //FOR UTME
   const [modep, setModep] = useState("Practice Mode"); //FOR POST UTME
   const [institution, setInstitution] = useState("UNILAG"); //FOR POST UTME
@@ -20,13 +21,13 @@ const MainView1 = ({navigation}) => {
       {exam == "UTME" && (
         <>
         <UTMEside1 mode={mode} setMode={setMode} time={time} setTime={setTime} />
-        <UTMEside2 mode={mode} setMode={setMode} time={time} navigation={navigation} />
+        <UTMEside2 mode={mode} setMode={setMode} time={time} exam={exam} navigation={navigation} />
         </>
       )}
       {exam == "Post-UTME" && (
         <>
-        <POSTUTMEside1 modep={modep} setModep={setModep} institution={institution} setInstitution={setInstitution} />
-        <POSTUTMEside2 modep={modep} setModep={setModep} institution={institution} setInstitution={setInstitution}/>
+        <POSTUTMEside1 modep={modep} setModep={setModep} institution={institution} setInstitution={setInstitution} timep={timep} setTimep={setTimep} />
+        <POSTUTMEside2 modep={modep} setModep={setModep} exam={exam} timep={timep} institution={institution} setInstitution={setInstitution} navigation={navigation} />
         </>
       )}
     </View>

@@ -1,5 +1,5 @@
-import { StatusBar, View } from 'react-native';
-import React, { useCallback, useState } from 'react';
+import { StatusBar, View, BackHandler } from 'react-native';
+import React, { useCallback, useState, useEffect } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import styles from '../../styles/GenioScreenStyles/GenioScreenStyle';
 import Colors from '../../themes/colors';
@@ -138,6 +138,22 @@ const GenioScreen = ({ navigation }) => {
       setNavBarColor();
     }, [])
   );
+
+  //FOR MOVING BACK
+
+   useEffect(() => {
+    const backAction = () => {
+      BackHandler.exitApp(); // Instantly exit the app
+      return true; // Prevent default navigation
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction
+    );
+
+    return () => backHandler.remove(); // Clean up
+  }, []);
 
   return (
     <View style={styles.mainBG}>

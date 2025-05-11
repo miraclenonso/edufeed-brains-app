@@ -1,5 +1,5 @@
-import React, { useCallback } from 'react';
-import { StatusBar, Text, View, ScrollView } from 'react-native';
+import React, { useCallback, useEffect } from 'react';
+import { StatusBar, Text, View, ScrollView, BackHandler } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import changeNavigationBarColor from 'react-native-navigation-bar-color';
 
@@ -24,6 +24,22 @@ const PracticeScreen = ({ navigation }) => {
       setNavBarColor();
     }, [])
   );
+
+  // FOR BACK PRESS 
+
+   useEffect(() => {
+    const backAction = () => {
+      BackHandler.exitApp(); // Instantly exit the app
+      return true; // Prevent default navigation
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction
+    );
+
+    return () => backHandler.remove(); // Clean up
+  }, []);
 
   return (
     <View style={styles.mainBG}>

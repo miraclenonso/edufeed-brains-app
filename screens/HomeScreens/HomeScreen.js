@@ -1,5 +1,5 @@
-import { StatusBar, View, ScrollView } from 'react-native';
-import React, { useCallback, useState } from 'react';
+import { StatusBar, View, ScrollView, BackHandler } from 'react-native';
+import React, { useCallback, useState, useEffect } from 'react';
 import styles from '../../styles/HomeScreenStyles/HomeScreenStyle';
 import Colors from '../../themes/colors';
 import changeNavigationBarColor from 'react-native-navigation-bar-color';
@@ -40,6 +40,22 @@ const HomeScreen = ({ navigation }) => {
 );
 
   const username = "Miracle";
+
+  //FOR MOVING BACK 
+
+   useEffect(() => {
+    const backAction = () => {
+      BackHandler.exitApp(); // Instantly exit the app
+      return true; // Prevent default navigation
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction
+    );
+
+    return () => backHandler.remove(); // Clean up
+  }, []);
 
   return (
     <View style={styles.mainBG}>

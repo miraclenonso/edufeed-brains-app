@@ -5,7 +5,7 @@ import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
 import BouncyCheckbox from "react-native-bouncy-checkbox";
 
-const UTMEside2 = ({ mode, setMode, navigation, time }) => {
+const UTMEside2 = ({ mode, navigation, time, exam }) => {
   const [selectedSubjects, setSelectedSubjects] = useState(['English Language']);
   const [selectedSubject, setSelectedSubject] = useState('');
 
@@ -60,9 +60,10 @@ const UTMEside2 = ({ mode, setMode, navigation, time }) => {
   const nextScreen = () => {
     if (mode === "Practice Mode") {
       if (selectedSubject) {
-        navigation.navigate("UTMEpreviewScreen", {
+        navigation.navigate("ALLpreviewScreen", {
           mode: mode,
           time: time,
+          exam: exam,
           selectedSubject: selectedSubject,
         });
       } else {
@@ -79,9 +80,10 @@ const UTMEside2 = ({ mode, setMode, navigation, time }) => {
       } else if (total > 4) {
         ToastAndroid.show("ONLY 4 subjects allowed", ToastAndroid.SHORT);
       } else {
-         navigation.navigate("UTMEpreviewScreen", {
+         navigation.navigate("ALLpreviewScreen", {
           mode: mode,
           time: '2',
+          exam: exam,
           selectedSubjects: selectedSubjects,
         });
       }
