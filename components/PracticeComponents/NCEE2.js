@@ -50,6 +50,7 @@ const NCEE2 = ({ navigation, time, exam, mode }) => {
         exam: exam,
         question: 40,
         mode: mode,
+        level: "Primary",
         selectedSubject: selectedSubject,
       });
     } else {

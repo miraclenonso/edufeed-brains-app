@@ -93,6 +93,7 @@ const POSTUTMEside2 = ({ modep, institution, navigation, timep, exam}) => {
         time2: 'mins',
         exam: exam,
         question: 40,
+        level: "Exam Prep",
         selectedSubject: selectedSubject,
       });
       console.log("Practice mode - subject selected:", selectedSubject);

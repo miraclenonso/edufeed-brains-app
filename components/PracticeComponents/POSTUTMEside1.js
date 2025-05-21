@@ -122,7 +122,7 @@ const POSTUTMEside1 = ({modep, setModep, institution, setInstitution, timep, set
       {modep == "Practice Mode" && (
         <>
         <View>
-          <Text style={styles.titleTXT}>Select TIME</Text>
+          <Text style={styles.titleTXT}>Select Time</Text>
           <Pressable onPress={()=> setModalVisibleTime(true)} style={styles.selectContainer}>
             <View>
               <Text style={styles.txt}>{timep}</Text>

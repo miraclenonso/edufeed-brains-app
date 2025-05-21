@@ -55,6 +55,7 @@ const Olevel2 = ({ navigation, time, exam, mode }) => {
         exam: exam,
         question: 40,
         mode: mode,
+        level: "Senior Secondary",
         selectedSubject: selectedSubject,
       });
     } else {

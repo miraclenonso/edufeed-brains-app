@@ -49,7 +49,7 @@ const NotesScreen = ({navigation}) => {
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
       <View style={{flex: 1}}>
         <Header/>
-        <Switch currentTab={currentTab} setCurrentTab={setCurrentTab} />
+        <Switch setCurrentTab={setCurrentTab} />
 
         {currentTab === "TAB1" && (
           <>
