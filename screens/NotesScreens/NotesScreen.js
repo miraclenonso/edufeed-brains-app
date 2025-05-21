@@ -1,13 +1,18 @@
 import { StatusBar, Text, View, BackHandler } from 'react-native'
-import React, { useCallback, useEffect } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { useFocusEffect } from '@react-navigation/native'
 import styles from '../../styles/NotesScreenStyles/NotesScreenStyle'
 import Colors from '../../themes/colors'
-import Speech from '../../components/NotesScreenComponents/Speech'
+import Header from '../../components/NotesScreenComponents/Header'
+import Switch from '../../components/NotesScreenComponents/Switch'
+import Tab1 from '../../components/NotesScreenComponents/Tab1'
+import Tab2 from '../../components/NotesScreenComponents/Tab2'
 import changeNavigationBarColor from 'react-native-navigation-bar-color'
 import BottomMenu from '../../components/NotesScreenComponents/BottomMenu'
 
 const NotesScreen = ({navigation}) => {
+
+  const [currentTab, setCurrentTab] = useState("TAB2");
 
   useFocusEffect(
     useCallback(() => {
@@ -43,8 +48,21 @@ const NotesScreen = ({navigation}) => {
     <View style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
       <View style={{flex: 1}}>
-        <Text>NOTES</Text>
-        <Speech/>
+        <Header/>
+        <Switch currentTab={currentTab} setCurrentTab={setCurrentTab} />
+
+        {currentTab === "TAB1" && (
+          <>
+          <Tab1/>
+          </>
+        )}
+
+        {currentTab === "TAB2" && (
+          <>
+          <Tab2/>
+          </>
+        )}
+
       </View>
       <View style={styles.bottomUI}>
         <BottomMenu navigation={navigation} />

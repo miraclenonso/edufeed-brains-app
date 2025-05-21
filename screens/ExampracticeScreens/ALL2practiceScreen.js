@@ -17,35 +17,25 @@ import AreYouSure from '../../components/ALL2practiceScreenComponents/AreYouSure
 
 const { width } = Dimensions.get('window');
 
-const subjects = {
-  math: Array.from({ length: 40 }, (_, i) => ({
-    question: `Math Question ${i + 1}: What is the correct answer?`,
-    options: ['A', 'B', 'C', 'D'].map(key => ({ key, text: `Option ${key}` })),
-  })),
-  english: Array.from({ length: 40 }, (_, i) => ({
-    question: `English Question ${i + 1}: What is the correct answer?`,
-    options: ['A', 'B', 'C', 'D'].map(key => ({ key, text: `Option ${key}` })),
-  })),
-  physics: Array.from({ length: 40 }, (_, i) => ({
-    question: `Physics Question ${i + 1}: What is the correct answer?`,
-    options: ['A', 'B', 'C', 'D'].map(key => ({ key, text: `Option ${key}` })),
-  })),
-  chemistry: Array.from({ length: 40 }, (_, i) => ({
-    question: `Chemistry Question ${i + 1}: What is the correct answer?`,
-    options: ['A', 'B', 'C', 'D'].map(key => ({ key, text: `Option ${key}` })),
-  })),
-};
+const ALL2practiceScreen = ({ navigation, route }) => {
+  const { selectedSubjects } = route.params;
 
-const subjectKeys = Object.keys(subjects);
+  const subjects = Object.fromEntries(
+    selectedSubjects.map(subject => [
+      subject,
+      Array.from({ length: 40 }, (_, i) => ({
+        question: `${subject.charAt(0).toUpperCase() + subject.slice(1)} Question ${i + 1}: What is the correct answer?`,
+        options: ['A', 'B', 'C', 'D'].map(key => ({ key, text: `Option ${key}` })),
+      }))
+    ])
+  );
 
-const ALL2practiceScreen = ({ navigation }) => {
+  const subjectKeys = Object.keys(subjects);
+
   const [clicked, setClicked] = useState('');
-  const [questionIndices, setQuestionIndices] = useState({
-    math: 0,
-    english: 0,
-    physics: 0,
-    chemistry: 0,
-  });
+  const [questionIndices, setQuestionIndices] = useState(
+    Object.fromEntries(subjectKeys.map(subject => [subject, 0]))
+  );
   const scrollRef = useRef(null);
   const scrollX = useRef(new Animated.Value(0)).current;
   const [activeTab, setActiveTab] = useState(0);
@@ -107,7 +97,7 @@ const ALL2practiceScreen = ({ navigation }) => {
 
   const indicatorTranslateX = scrollX.interpolate({
     inputRange: subjectKeys.map((_, i) => i * width),
-    outputRange: subjectKeys.map((_, i) => (width / subjectKeys.length) * i),
+    outputRange: subjectKeys.map((_, i) => i * 100), // Assuming each tab is ~100px wide
   });
 
   return (
@@ -121,23 +111,28 @@ const ALL2practiceScreen = ({ navigation }) => {
         onTimeUp={() => console.log("Time's up!")}
       />
 
-      <View style={styles.tabContainer}>
-        {subjectKeys.map((subject, i) => (
-          <TouchableOpacity key={subject} style={styles.tab} onPress={() => scrollToTab(i)}>
-            <Text style={[styles.tabText, activeTab === i && styles.activeTabText]}>
-              {subject.toUpperCase()}
-            </Text>
-          </TouchableOpacity>
-        ))}
-        <Animated.View
-          style={[
-            styles.indicator,
-            {
-              transform: [{ translateX: indicatorTranslateX }],
-              width: width / subjectKeys.length,
-            },
-          ]}
-        />
+      <View style={styles.tabWrapper}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.tabContainer}
+        >
+          {subjectKeys.map((subject, i) => (
+            <TouchableOpacity key={subject} style={styles.tab} onPress={() => scrollToTab(i)}>
+              <Text style={[styles.tabText, activeTab === i && styles.activeTabText]}>
+                {subject.toUpperCase()}
+              </Text>
+            </TouchableOpacity>
+          ))}
+          <Animated.View
+            style={[
+              styles.indicator,
+              {
+                transform: [{ translateX: indicatorTranslateX }],
+              },
+            ]}
+          />
+        </ScrollView>
       </View>
 
       <Header2
@@ -196,20 +191,22 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.bgprimary,
     paddingTop: wp('1.5%'),
   },
-  tabContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    position: 'relative',
-    borderBottomWidth: 1,
-    borderColor: '#ccc',
-    marginBottom: 8,
+  tabWrapper: {
     marginHorizontal: wp("5%"),
     marginTop: wp("2%"),
+    marginBottom: 8,
+    borderBottomWidth: 1,
+    borderColor: '#ccc',
+  },
+  tabContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    position: 'relative',
   },
   tab: {
-    flex: 1,
-    alignItems: 'center',
     paddingVertical: 12,
+    paddingHorizontal: 16,
+    alignItems: 'center',
   },
   tabText: {
     fontSize: 14,
@@ -224,6 +221,7 @@ const styles = StyleSheet.create({
     height: 3,
     backgroundColor: Colors.primary,
     bottom: 0,
+    width: 100,
   },
   questionContainer: {
     paddingBottom: 100,

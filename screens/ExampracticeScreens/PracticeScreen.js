@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect } from 'react';
-import { StatusBar, Text, View, ScrollView, BackHandler } from 'react-native';
+import { StatusBar, View, ScrollView, BackHandler } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import changeNavigationBarColor from 'react-native-navigation-bar-color';
 
@@ -9,6 +9,10 @@ import Colors from '../../themes/colors';
 import BottomMenu from '../../components/PracticeComponents/BottomMenu';
 import Header from '../../components/PracticeComponents/Header';
 import MainView1 from '../../components/PracticeComponents/MainView1';
+import MainView2 from '../../components/PracticeComponents/MainView2';
+import MainView3 from '../../components/PracticeComponents/MainView3';
+import MainView4 from '../../components/PracticeComponents/MainView4';
+import MainView5 from '../../components/PracticeComponents/MainView5';
 
 const PracticeScreen = ({ navigation }) => {
   useFocusEffect(
@@ -41,6 +45,8 @@ const PracticeScreen = ({ navigation }) => {
     return () => backHandler.remove(); // Clean up
   }, []);
 
+  const theClass = "HI";
+
   return (
     <View style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle="dark-content" />
@@ -51,7 +57,31 @@ const PracticeScreen = ({ navigation }) => {
           contentContainerStyle={{ flexGrow: 1 }}
         >
           <Header />
-          <MainView1 navigation={navigation} />
+          {theClass == "UTME/post-UTME" && (
+            <>
+            <MainView1 navigation={navigation} />
+            </>
+          )}
+          {theClass == "SSS" && (
+            <>
+            <MainView2 navigation={navigation} />
+            </>
+          )}
+          {theClass == "JSS" && (
+            <>
+            <MainView3 navigation={navigation} />
+            </>
+          )}
+          {theClass == "BASIC" && (
+            <>
+            <MainView4 navigation={navigation} />
+            </>
+          )}
+          {theClass == "HI" && (
+            <>
+            <MainView5 navigation={navigation} />
+            </>
+          )}
         </ScrollView>
       </View>
 

@@ -1,5 +1,6 @@
-import { StyleSheet, Text, View, ScrollView } from 'react-native';
+import { StyleSheet, Text, View, ScrollView, TouchableOpacity, ToastAndroid } from 'react-native';
 import React, { useRef, useEffect } from 'react';
+import Clipboard from '@react-native-clipboard/clipboard';
 import { GoogleGenAI } from '@google/genai';
 import Fonts from '../../themes/font';
 import Colors from '../../themes/colors';
@@ -11,31 +12,39 @@ const GEMINI_API_KEY = 'AIzaSyCSYIvOUyc_me_5K4KKm2d68OZQbdt_XDw';
 const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
 
 const ChatAI = ({ messages, loading, onSendMessage }) => {
-  const scrollViewRef = useRef();  // Reference to the ScrollView
+  const scrollViewRef = useRef();
 
-  // Scroll to the bottom whenever new messages are added
   useEffect(() => {
     scrollViewRef.current?.scrollToEnd({ animated: true });
-  }, [messages]);  // This hook runs whenever the messages change
+  }, [messages]);
+
+  const handleCopy = (text) => {
+    Clipboard.setString(text); // ✅ Correct usage
+    ToastAndroid.show("Message copied to clipboard", ToastAndroid.SHORT);
+  };
 
   return (
     <View style={styles.container}>
       <ScrollView
         style={styles.chatBox}
         showsVerticalScrollIndicator={false}
-        ref={scrollViewRef} // Attach the reference to the ScrollView
+        ref={scrollViewRef}
         contentContainerStyle={styles.scrollContent}
       >
         {messages.map((msg, index) => (
-          <View
+          <TouchableOpacity
             key={index}
-            style={[
-              styles.messageBubble,
-              msg.sender === 'user' ? styles.userBubble : styles.botBubble,
-            ]}
+            onLongPress={() => handleCopy(msg.text)}
           >
-            <Text style={styles.messageText}>{msg.text}</Text>
-          </View>
+            <View
+              style={[
+                styles.messageBubble,
+                msg.sender === 'user' ? styles.userBubble : styles.botBubble,
+              ]}
+            >
+              <Text style={styles.messageText}>{msg.text}</Text>
+            </View>
+          </TouchableOpacity>
         ))}
 
         {loading && (
@@ -60,7 +69,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   scrollContent: {
-    paddingBottom: '13%', 
+    paddingBottom: '13%',
   },
   messageBubble: {
     padding: 10,
@@ -87,5 +96,5 @@ const styles = StyleSheet.create({
     marginVertical: 5,
     maxWidth: '80%',
     borderRadius: 15,
-  }
+  },
 });

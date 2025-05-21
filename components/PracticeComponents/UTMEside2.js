@@ -9,7 +9,7 @@ const UTMEside2 = ({ mode, navigation, time, exam }) => {
   const [selectedSubjects, setSelectedSubjects] = useState(['English Language']);
   const [selectedSubject, setSelectedSubject] = useState('');
 
-  const subjects = [
+  const allSubjects = [
     'English Language',
     'Mathematics',
     'Chemistry',
@@ -18,8 +18,13 @@ const UTMEside2 = ({ mode, navigation, time, exam }) => {
     'Government',
     'Economics',
     'CRS',
-    'The Lekki Headmasters',
+    'The Lekki Headmaster',
   ];
+  
+  // Filter out "The Lekki Headmasters" if not in Practice Mode
+  const subjects = mode === "Practice Mode"
+    ? allSubjects
+    : allSubjects.filter(subject => subject !== "The Lekki Headmaster");
 
   const scaleAnim = useRef(new Animated.Value(1)).current;
 
@@ -63,7 +68,9 @@ const UTMEside2 = ({ mode, navigation, time, exam }) => {
         navigation.navigate("ALLpreviewScreen", {
           mode: mode,
           time: time,
+          time2: 'mins',
           exam: exam,
+          question: 40,
           selectedSubject: selectedSubject,
         });
       } else {
@@ -83,7 +90,10 @@ const UTMEside2 = ({ mode, navigation, time, exam }) => {
          navigation.navigate("ALLpreviewScreen", {
           mode: mode,
           time: '2',
+          time2: 'hrs',
           exam: exam,
+          question: 180,
+          level: "Exam Prep",
           selectedSubjects: selectedSubjects,
         });
       }

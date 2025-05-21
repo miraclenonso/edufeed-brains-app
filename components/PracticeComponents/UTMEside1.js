@@ -28,6 +28,7 @@ const UTMEside1 = ({mode, setMode, time, setTime}) => {
     setMode(selectedMode);
     setModalVisibleMode(false);
   }
+  
   const handleConfirmTime = () => {
     setTime(selectedTime);
     setModalVisibleTime(false);
@@ -50,7 +51,7 @@ const UTMEside1 = ({mode, setMode, time, setTime}) => {
       {mode == "Practice Mode" && (
         <>
         <View>
-          <Text style={styles.titleTXT}>Select TIME</Text>
+          <Text style={styles.titleTXT}>Select Time</Text>
           <Pressable onPress={()=> setModalVisibleTime(true)} style={styles.selectContainer}>
             <View>
               <Text style={styles.txt}>{time}</Text>

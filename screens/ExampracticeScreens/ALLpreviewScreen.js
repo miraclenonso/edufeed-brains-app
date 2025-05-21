@@ -9,7 +9,7 @@ import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-nat
 
 const ALLpreviewScreen = ({navigation, route}) => {
 
-  const { mode, time, selectedSubject, selectedSubjects, exam } = route.params;
+  const { mode, time, time2, question, level, selectedSubject, selectedSubjects, exam } = route.params;
 
   useFocusEffect(
     useCallback(() => {
@@ -31,7 +31,7 @@ const ALLpreviewScreen = ({navigation, route}) => {
       <View style={{flex: 1}}>
         <Header navigation={navigation}/>
         <ScrollView contentContainerStyle={{paddingBottom: 40}} showsVerticalScrollIndicator={false}>
-          <Body navigation={navigation} mode={mode} time={time} exam={exam} selectedSubjects={mode == "Practice Mode" ? [selectedSubject] : selectedSubjects} />
+          <Body navigation={navigation} mode={mode} level={level} time={time} time2={time2} question={question} exam={exam} selectedSubjects={( level === "Higher Institution" || exam === "WAEC" || exam === "NECO" || exam === "BECE" || exam === "NCEE") ? [selectedSubject] : selectedSubjects} />
         </ScrollView>
       </View>
     </View>

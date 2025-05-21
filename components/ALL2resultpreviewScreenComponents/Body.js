@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Animated, TouchableOpacity, Easing, ImageBackground, Pressable } from 'react-native';
+import { StyleSheet, Text, View, Animated, TouchableOpacity, Easing, ImageBackground, Pressable } from 'react-native'; 
 import React, { useEffect, useRef, useState } from 'react';
 import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
@@ -22,9 +22,14 @@ const Body = ({ navigation }) => {
     : 0;
 
   const [expandedSubject, setExpandedSubject] = useState(null);
+  const [expandedAccuracy, setExpandedAccuracy] = useState(null);
 
   const toggleSubject = (subject) => {
     setExpandedSubject((prev) => (prev === subject ? null : subject));
+  };
+
+  const toggleAccuracy = (subject) => {
+    setExpandedAccuracy((prev) => (prev === subject ? null : subject));
   };
 
   useEffect(() => {
@@ -74,6 +79,7 @@ const Body = ({ navigation }) => {
 
   return (
     <Animated.View style={[styles.container, { opacity: fadeAnim }]}>
+
       <Animated.View style={[styles.metricsGrid, { transform: [{ scale: scaleAnim }] }]}>
         <View style={styles.metricCard}>
           <Text style={styles.metricValue}>{correctAnswers} / 50</Text>
@@ -121,8 +127,38 @@ const Body = ({ navigation }) => {
         </View>
       </View>
 
-      <Text style={styles.sectionTitle}>Topic Breakdown</Text>
+      {/* New Section: Collapsible Accuracy by Subject */}
+      <View style={styles.sectionCard}>
+        <Text style={styles.sectionTitle}>Subject Accuracy Breakdown</Text>
+        {[
+          { subject: "Chemistry", correct: 12, attempted: 15 },
+          { subject: "Physics", correct: 9, attempted: 12 },
+          { subject: "Biology", correct: 5, attempted: 7 },
+          { subject: "English", correct: 4, attempted: 6 },
+        ].map(({ subject, correct, attempted }, index) => {
+          const accuracy = Math.round((correct / attempted) * 100);
+          return (
+            <View key={index}>
+              <TouchableOpacity onPress={() => toggleAccuracy(subject)} style={styles.topicCard}>
+                <Text style={styles.topicText}>{subject}</Text>
+                <Text style={styles.topicPercent}>{expandedAccuracy === subject ? "-" : "+"}</Text>
+              </TouchableOpacity>
+              {expandedAccuracy === subject && (
+                <View style={[styles.topicCard, { backgroundColor: "#f5f5f5", marginLeft: wp("3%") }]}>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.topicText}>Correct: {correct}</Text>
+                    <Text style={styles.topicText}>Attempted: {attempted}</Text>
+                    <Text style={styles.topicText}>Accuracy: {accuracy}%</Text>
+                  </View>
+                </View>
+              )}
+            </View>
+          );
+        })}
+      </View>
+
       <View style={styles.topicContainer}>
+      <Text style={styles.sectionTitle}>Topic Breakdown</Text>
         {[
           { subject: "Chemistry", topics: [{ name: "Organic Chemistry", percent: "4/5 (80%)" }, { name: "Electrolysis", percent: "8/8 (100%)" }] },
           { subject: "Physics", topics: [{ name: "Motion", percent: "6/7 (86%)" }, { name: "Electricity", percent: "5/10 (50%)" }] },
@@ -160,9 +196,6 @@ const Body = ({ navigation }) => {
 };
 
 export default Body;
-
-
-// Keep your styles the same or update if needed
 
 
 const styles = StyleSheet.create({
@@ -216,7 +249,7 @@ const styles = StyleSheet.create({
     borderLeftColor: Color,
     borderRightWidth: 3,
     borderRightColor: Color,
-    backgroundColor: Colors.bgsecondary, //#f8f9fb
+    backgroundColor: Colors.bgsecondary,
   },
   sectionTitle: {
     fontFamily: Fonts.primary,

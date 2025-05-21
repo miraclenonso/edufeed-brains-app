@@ -7,24 +7,29 @@ import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 const QuestionAnswer = ({ question, index, total }) => {
   const [selected, setSelected] = useState(null);
 
-  const getOptionStyle = (key) => {
-    return key === selected ? [styles.option, styles.selectedOption] : styles.option;
-  };
-
   return (
     <View style={styles.wrapper}>
       <View style={styles.container}>
         <Text style={styles.qNumber}>Question {index + 1}/{total}</Text>
         <Text style={styles.question}>{question.question}</Text>
-        {question.options.map((option) => (
-          <TouchableOpacity
-            key={option.key}
-            style={getOptionStyle(option.key)}
-            onPress={() => setSelected(option.key)}
-          >
-            <Text style={styles.optionText}>{option.key}. {option.text}</Text>
-          </TouchableOpacity>
-        ))}
+
+        {question.options.map((option) => {
+          const isSelected = selected === option.key;
+          return (
+            <TouchableOpacity
+              key={option.key}
+              style={[styles.option, isSelected && styles.selectedOption]}
+              onPress={() => setSelected(option.key)}
+            >
+              <View style={styles.optionContent}>
+                <View style={[styles.radioOuter, isSelected && styles.radioOuterSelected]}>
+                  {isSelected && <View style={styles.radioInner} />}
+                </View>
+                <Text style={styles.optionText}>{option.text}</Text>
+              </View>
+            </TouchableOpacity>
+          );
+        })}
       </View>
     </View>
   );
@@ -61,14 +66,37 @@ const styles = StyleSheet.create({
   option: {
     backgroundColor: '#fff',
     borderRadius: 10,
-    paddingVertical: 13,
+    paddingVertical: 14,
     paddingHorizontal: 15,
     marginBottom: 15,
   },
   selectedOption: {
+    borderWidth: 1.5,
+    borderColor: '#ccc',
+    backgroundColor: Colors.bgsecondary,
+  },
+  optionContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  radioOuter: {
+    width: 18,
+    height: 18,
+    borderRadius: 9,
     borderWidth: 2,
     borderColor: '#aaa',
-    backgroundColor: '#f5f5f5',
+    marginRight: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  radioOuterSelected: {
+    borderColor: Colors.orangespecial,
+  },
+  radioInner: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: Colors.orangespecial,
   },
   optionText: {
     fontSize: wp("4.5%"),

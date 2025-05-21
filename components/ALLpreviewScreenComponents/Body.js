@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View, Animated, Pressable } from 'react-native';
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import Fonts from '../../themes/font';
 import Colors from '../../themes/colors';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
@@ -7,8 +7,11 @@ import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-nat
 const Body = ({
   selectedSubjects = [], 
   mode,
+  level,
   time,
+  time2,
   navigation,
+  question,
   exam,
 }) => {
 
@@ -17,10 +20,15 @@ const Body = ({
   const scaleAnim = useRef(new Animated.Value(1)).current;
 
   const formatSubjects = (subjects) => {
-    if (subjects.length === 0) return 'None';
-    if (subjects.length === 1) return subjects[0];
-    if (subjects.length === 2) return `${subjects[0]} and ${subjects[1]}`;
-    return `${subjects.slice(0, -1).join(', ')}, and ${subjects[subjects.length - 1]}`;
+    // Ensure English is the first subject if it exists
+    const sortedSubjects = subjects.includes("English Language") 
+      ? ["English Language", ...subjects.filter(subj => subj !== "English Language")]
+      : subjects;
+  
+    if (sortedSubjects.length === 0) return 'None';
+    if (sortedSubjects.length === 1) return sortedSubjects[0];
+    if (sortedSubjects.length === 2) return `${sortedSubjects[0]} and ${sortedSubjects[1]}`;
+    return `${sortedSubjects.slice(0, -1).join(', ')}, and ${sortedSubjects[sortedSubjects.length - 1]}`;
   };
 
   const onPressIn = () => {
@@ -40,41 +48,52 @@ const Body = ({
   };
 
   const handleClick = () => {
-    if (mode == "Practice Mode") {
+    if ( level === "Higher Institution" || exam === "WAEC" || exam === "NECO" || exam === "BECE" || exam === "NCEE" ) {
       navigation.navigate("ALLpracticeScreen");
     } else {
-      navigation.navigate("ALL2practiceScreen");
+      const reorderedSubjects = [
+        "English Language",
+        ...selectedSubjects.filter(subj => subj !== "english language")
+      ];
+      navigation.navigate("ALL2practiceScreen", { selectedSubjects: reorderedSubjects });
     }
-  }
+  };
 
   return (
     <View style={styles.container}>
       <View style={styles.card}>
+        {level == "Higher Institution"? 
+        <Text style={styles.title}>Selected Course</Text> :
         <Text style={styles.title}>{mode == "Practice Mode" ? 'Selected Subject' : 'Selected Subjects' }</Text>
+      }
         <Text style={styles.subjectText}>{formatSubjects(selectedSubjects)}</Text>
 
         <View style={styles.divider} />
 
-        <View style={[styles.modeRow, {marginBottom: 10}]}>
+        <View style={[styles.modeRow, {marginBottom: 10 }]}>
           <Text style={styles.modeLabel}>Exam:</Text>
           <Text style={styles.modeValue}>{exam}</Text>
         </View>
 
         <View style={styles.modeRow}>
-          <Text style={styles.modeLabel}>Mode:</Text>
-          <Text style={styles.modeValue}>{mode}</Text>
+            <Text style={styles.modeLabel}>Mode:</Text>
+            <Text style={styles.modeValue}>{mode}</Text>
         </View>
 
         <View style={styles.infoRow}>
           <View style={styles.infoBox}>
             <Text style={styles.label}>Questions</Text>
-            <Text style={styles.value}>{mode == "Practice Mode" ? '40' : '180'}</Text>
+            <Text style={styles.value}>{question}</Text>
           </View>
           <View style={styles.infoBox}>
-            <Text style={styles.label}>Duration</Text>
-            <Text style={styles.value}>
-              {theTime} <Text style={styles.unit}>{mode == "Practice Mode" ? 'min' : 'hrs'}</Text>
-            </Text>
+          <Text style={styles.label}>Duration</Text>
+          {(mode === "Practice Mode" && ( level === "Higher Institution" || exam === "WAEC" || exam === "NECO" || exam === "BECE" || exam === "NCEE" )) ? (
+            <Text style={[styles.value, {fontSize: wp("3.5%"), width: 70, textAlign: 'center', marginTop: 8, fontFamily: Fonts.secondary}]}>No Time Limit</Text>
+          ) : (
+          <Text style={styles.value}>
+            {theTime} <Text style={styles.unit}>{time2}</Text>
+          </Text>
+          )}
           </View>
         </View>
 

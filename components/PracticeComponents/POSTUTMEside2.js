@@ -90,7 +90,9 @@ const POSTUTMEside2 = ({ modep, institution, navigation, timep, exam}) => {
       navigation.navigate("ALLpreviewScreen", {
         mode: modep,
         time: timep,
+        time2: 'mins',
         exam: exam,
+        question: 40,
         selectedSubject: selectedSubject,
       });
       console.log("Practice mode - subject selected:", selectedSubject);
@@ -112,7 +114,9 @@ const POSTUTMEside2 = ({ modep, institution, navigation, timep, exam}) => {
       navigation.navigate("ALLpreviewScreen", {
         mode: modep,
         time: timep,
+        time2: 'mins',
         exam: exam,
+        question: 40,
         selectedSubjects: selectedSubjects,
       });
     }
