@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Image } from 'react-native';
+import { StyleSheet, Text, View, Image, Pressable } from 'react-native';
 import React, { useState, useEffect } from 'react';
 import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
@@ -6,7 +6,7 @@ import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-nat
 
 const textArray = ["What would you like to study today?", "Explore new topics!", "Learn something new today!"];
 
-const SearchBar = () => {
+const SearchBar = ({navigation}) => {
   const [displayText, setDisplayText] = useState("");
   const [textIndex, setTextIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
@@ -31,14 +31,14 @@ const SearchBar = () => {
 
   return (
     <View style={styles.mainUI}>
-      <View style={styles.searchUI}>
+      <Pressable onPress={()=> navigation.navigate("SearchContentsScreen")} style={styles.searchUI}>
         <View>
           <Text style={styles.txtUI}>{displayText}|</Text>
         </View>
         <View>
           <Image style={styles.searchICON} source={require("../../images/search-icon.png")} />
         </View>
-      </View>
+      </Pressable>
     </View>
   );
 };

@@ -314,7 +314,7 @@ const POSTUTMEside1 = ({modep, setModep, institution, setInstitution, timep, set
              <TouchableOpacity
               style={[
                 styles.confirmButton,
-                !selectedMode && { opacity: 0.5 },
+                !selectedTime && { opacity: 0.5 },
               ]}
                disabled={!selectedTime}
                onPress={handleConfirmTime}

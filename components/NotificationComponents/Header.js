@@ -55,7 +55,12 @@ const Header = ({ navigation }) => {
     <View>
       <View style={styles.allsections}>
         <View style={styles.sectionOne}>
-          <Pressable onPress={() => navigation.goBack()}>
+          <Pressable onPress={() => {
+            if (navigation.canGoBack()) {
+              navigation.goBack();
+            } else {
+              navigation.navigate('HomeScreen');
+            }}}>
             <Image
               style={styles.iconUI}
               source={require('../../images/arrow-left.png')}

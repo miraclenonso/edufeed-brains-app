@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import {
   View,
-  Image,
   ActivityIndicator,
   StyleSheet,
   Dimensions,
 } from "react-native";
 import Swiper from "react-native-swiper";
+import FastImage from "react-native-fast-image";
 import Colors from "../../themes/colors";
 import {
   widthPercentageToDP as wp,
@@ -47,10 +47,10 @@ const ImageWithPlaceholder = ({ uri }) => {
 
   const handleError = () => {
     if (!retry) {
-      setRetry(true); // Try loading the image once more
-      setTimeout(() => setLoading(true), 500); // Small delay before retrying
+      setRetry(true);
+      setTimeout(() => setLoading(true), 500);
     } else {
-      setError(true); // If retry fails, mark it as an error
+      setError(true);
       setLoading(false);
     }
   };
@@ -63,9 +63,10 @@ const ImageWithPlaceholder = ({ uri }) => {
         </View>
       )}
       {!error && (
-        <Image
-          source={{ uri }}
+        <FastImage
           style={styles.image}
+          source={{ uri, priority: FastImage.priority.normal }}
+          resizeMode={FastImage.resizeMode.cover}
           onLoad={() => setLoading(false)}
           onError={handleError}
         />
@@ -78,20 +79,20 @@ export default ImageSliderHI;
 
 const styles = StyleSheet.create({
   sliderWrapper: {
-    height: 210, // Total height for image + space for dots
+    height: 210,
     width: "100%",
     alignSelf: "center",
     marginTop: 20,
   },
   swiperContainer: {
-    paddingBottom: 20, // 👈 Fix the gap between image and dots
+    paddingBottom: 20,
   },
   imageWrapper: {
     width: "100%",
-    height: 160, // Fixed height for the image
+    height: 160,
     borderRadius: 10,
     overflow: "hidden",
-    backgroundColor: "#E0E0E0", // Light gray background while loading
+    backgroundColor: "#E0E0E0",
     justifyContent: "center",
     alignItems: "center",
   },
@@ -104,7 +105,6 @@ const styles = StyleSheet.create({
   image: {
     width: "100%",
     height: "100%",
-    resizeMode: "cover",
   },
   dot: {
     backgroundColor: "#F5F5F5",

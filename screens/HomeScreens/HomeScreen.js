@@ -12,13 +12,15 @@ import SearchBar from '../../components/HomeScreenComponents/SearchBar';
 import ClassesBasic from '../../components/HomeScreenComponents/ClassesBasic';
 import ClassesJSS from '../../components/HomeScreenComponents/ClassesJSS';
 import ClassesSS from '../../components/HomeScreenComponents/ClassesSS';
+import UTMEClasses from '../../components/HomeScreenComponents/UTMEClasses';
 import SubjBASIC from '../../components/HomeScreenComponents/SubjBASIC';
 import SubjJSS from '../../components/HomeScreenComponents/SubjJSS';
 import SubjSS from '../../components/HomeScreenComponents/SubjSS';
+import SubjUTME from '../../components/HomeScreenComponents/SubjUTME';
 import SubjHI from '../../components/HomeScreenComponents/SubjHI';
 import BottomMenu from '../../components/HomeScreenComponents/BottomMenu';
 import ClassesHI from '../../components/HomeScreenComponents/ClassesHI';
-import QuickAccess from '../../components/HomeScreenComponents/QuickAccess';
+import More from '../../components/HomeScreenComponents/More';
 import { useFocusEffect } from '@react-navigation/native';
 
 const HomeScreen = ({ navigation }) => {
@@ -39,7 +41,7 @@ const HomeScreen = ({ navigation }) => {
   }, [])
 );
 
-  const username = "Miracle";
+  const username = "Miracle Nonso";
 
   //FOR MOVING BACK 
 
@@ -65,11 +67,11 @@ const HomeScreen = ({ navigation }) => {
         contentContainerStyle={styles.verticalUI}
         showsVerticalScrollIndicator={false}
       >
-        <ImageSliderJunior/>
-        <SearchBar/>
-        <ClassesSS selectedSemester={selectedSemester} sendData={(val)=> setSelectedSemester(val)}/>
-        <SubjSS selectedSemester={selectedSemester}/>
-        <QuickAccess navigation={navigation} />
+        <ImageSliderSenior/>
+        <SearchBar navigation={navigation} />
+        <UTMEClasses navigation={navigation} />
+        <SubjUTME navigation={navigation} />
+        <More navigation={navigation} />
       </ScrollView>
 
       <View style={styles.bottomUI}>

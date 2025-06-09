@@ -1,4 +1,4 @@
-package com.edufeedbrains
+package com.edufeedbrains.app
 
 import android.app.Application
 import com.facebook.react.PackageList

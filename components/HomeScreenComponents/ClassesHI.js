@@ -74,13 +74,13 @@ const styles = StyleSheet.create({
   },
   buttonClicked: {
     backgroundColor: Colors.fontprimary,
-    borderRadius: 10,
+    borderRadius: 9,
     paddingHorizontal: wp("4%"),
     paddingVertical: hp("1.3%"),
   },
   buttonUnclicked: {
     backgroundColor: "#cccccc",
-    borderRadius: 10,
+    borderRadius: 9,
     paddingHorizontal: wp("4%"),
     paddingVertical: hp("1.3%"),
   },

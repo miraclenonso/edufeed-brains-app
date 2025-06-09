@@ -95,5 +95,8 @@ const styles = StyleSheet.create({
     fontSize: wp("4.5%"),
     fontFamily: Fonts.secondary,
     color: Colors.fontprimary,
-  },
+    flexShrink: 1,
+    flex: 1,
+    flexWrap: 'wrap',
+  },  
 });

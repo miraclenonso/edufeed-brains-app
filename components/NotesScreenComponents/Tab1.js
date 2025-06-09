@@ -1,18 +1,14 @@
 import { StyleSheet, Text, View, Image } from 'react-native'
 import React from 'react'
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
+import SearchBar from './SearchBar';
+import NOTE from './NOTE';
 
-const Tab1 = () => {
+const Tab1 = ({navigation}) => {
   return (
     <View style={styles.mainBG}>
-      <View style={styles.noteBG}>
-        <View style={styles.noteIMGUI}>
-            <Image style={styles.noteIMG} source={{uri: 'https://iili.io/JZMQ9M7.jpg'}}/>
-        </View>
-        <View>
-
-        </View>
-      </View>
+      <SearchBar navigation={navigation} />
+      <NOTE navigation={navigation}/>
     </View>
   )
 }
@@ -23,9 +19,4 @@ const styles = StyleSheet.create({
     mainBG: {
         flex: 1,
     },
-    noteIMG: {
-        width: wp("10%"),
-        height: wp("10%"),
-        borderRadius: 10,
-    }
 })

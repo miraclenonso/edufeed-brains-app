@@ -5,6 +5,8 @@ import Colors from '../../themes/colors'
 import Header from '../../components/ALLsolutionScreenComponents/Header'
 import changeNavigationBarColor from 'react-native-navigation-bar-color'
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-native-responsive-screen";
+import PreviousNext from '../../components/ALLsolutionScreenComponents/PreviousNext'
+import Explanation from '../../components/ALLsolutionScreenComponents/Explanation'
 
 const ALLsolutionScreen = ({navigation}) => {
 
@@ -29,8 +31,10 @@ const ALLsolutionScreen = ({navigation}) => {
         <Header navigation={navigation}/>
         <ScrollView contentContainerStyle={{paddingBottom: 40}} showsVerticalScrollIndicator={false}>
           {/* Body */}
+          <PreviousNext/>
         </ScrollView>
       </View>
+      <Explanation/>
     </View>
   )
 }

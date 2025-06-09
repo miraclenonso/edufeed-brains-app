@@ -100,7 +100,10 @@ const styles = StyleSheet.create({
   },
   optionText: {
     fontSize: wp("4.5%"),
-    color: Colors.fontprimary,
     fontFamily: Fonts.secondary,
-  },
+    color: Colors.fontprimary,
+    flexShrink: 1,
+    flex: 1,
+    flexWrap: 'wrap',
+  },  
 });

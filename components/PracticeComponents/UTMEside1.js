@@ -179,7 +179,7 @@ const UTMEside1 = ({mode, setMode, time, setTime}) => {
              <TouchableOpacity
               style={[
                 styles.confirmButton,
-                !selectedMode && { opacity: 0.5 },
+                !selectedTime && { opacity: 0.5 },
               ]}
                disabled={!selectedTime}
                onPress={handleConfirmTime}

@@ -1,10 +1,11 @@
-import { StatusBar, Text, View, BackHandler } from 'react-native'
+import { StatusBar, View, BackHandler, ScrollView,Text } from 'react-native'
 import React, { useCallback, useEffect } from 'react'
 import { useFocusEffect } from '@react-navigation/native'
 import styles from '../styles/MoreScreenStyle'
 import Colors from '../themes/colors'
 import changeNavigationBarColor from 'react-native-navigation-bar-color'
 import BottomMenu from '../components/MoreScreenComponents/BottomMenu'
+import Body from '../components/MoreScreenComponents/Body'
 
 const MoreScreen = ({navigation}) => {
 
@@ -12,22 +13,19 @@ const MoreScreen = ({navigation}) => {
     useCallback(() => {
       const setNavBarColor = async () => {
         try {
-          await changeNavigationBarColor("white", false); // Or whatever color Home should have
+          await changeNavigationBarColor("white", false);
         } catch (error) {
           console.log('Failed to set navigation bar color:', error);
         }
       };
-
       setNavBarColor();
     }, [])
   );
-  
-  //FOR MOVING BACK
 
-   useEffect(() => {
+  useEffect(() => {
     const backAction = () => {
-      BackHandler.exitApp(); // Instantly exit the app
-      return true; // Prevent default navigation
+      BackHandler.exitApp();
+      return true;
     };
 
     const backHandler = BackHandler.addEventListener(
@@ -35,17 +33,28 @@ const MoreScreen = ({navigation}) => {
       backAction
     );
 
-    return () => backHandler.remove(); // Clean up
+    return () => backHandler.remove();
   }, []);
 
   return (
     <View style={styles.mainBG}>
-      <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
-      <View>
-        <Text>MORE</Text>
-      </View>
+      <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"} />
+      
+      {/* Scrollable content */}
+      <ScrollView
+        style={{ flex: 1 }}
+        contentContainerStyle={{ paddingBottom: 20 }}
+        showsVerticalScrollIndicator={false}
+      >
+        <Body navigation={navigation} />
+      </ScrollView>
+
+      {/* Fixed bottom menu */}
       <View style={styles.bottomUI}>
-        <BottomMenu navigation={navigation}/>
+        <View style={{backgroundColor: Colors.bgprimary, height: 10,}}>
+          
+        </View>
+        <BottomMenu navigation={navigation} />
       </View>
     </View>
   )

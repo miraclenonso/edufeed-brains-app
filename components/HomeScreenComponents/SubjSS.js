@@ -1,105 +1,92 @@
-import { StyleSheet, Text, View, Image, Pressable, TouchableOpacity } from 'react-native'
+import { StyleSheet, Text, View, Pressable, TouchableOpacity } from 'react-native'
 import React from 'react'
 import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import FastImage from 'react-native-fast-image';
 
-const SubjSS = () => {
+const subjects = [
+  {
+    name: 'Mathematics',
+    imageUrl: 'https://iili.io/JZMgob9.jpg'
+  },
+  {
+    name: 'English',
+    imageUrl: 'https://iili.io/JZMQ9M7.jpg'
+  },
+  {
+    name: 'Biology',
+    imageUrl: 'https://iili.io/JZMmAjj.jpg'
+  },
+  {
+    name: 'Chemistry',
+    imageUrl: 'https://iili.io/JZVJBdN.jpg'
+  },
+  {
+    name: 'Physics',
+    imageUrl: 'https://iili.io/JZVc4v2.jpg'
+  },
+  {
+    name: 'Economics',
+    imageUrl: 'https://iili.io/JZVKLLF.jpg'
+  },
+  {
+    name: 'Government',
+    imageUrl: 'https://iili.io/JZVw6yg.jpg'
+  },
+  {
+    name: 'Account',
+    imageUrl: 'https://iili.io/JZVGJUJ.jpg'
+  }
+];
+
+const SubjSS = ({navigation}) => {
+  const renderSubjectRow = (startIndex, endIndex) => {
+    return (
+      <View style={styles.allSubjUI}>
+        {subjects.slice(startIndex, endIndex).map((subject, index) => (
+          <Pressable 
+            key={subject.name}
+            onPress={() => navigation.navigate("ViewAllEachScreen", {
+              Subject: subject.name,
+              imgUrl: subject.imageUrl
+            })} 
+            style={styles.perSubjUI}
+          >
+            <View>
+              <FastImage 
+                style={styles.subIcon} 
+                source={{uri: subject.imageUrl, priority: FastImage.priority.normal}} 
+              />
+            </View>
+            <View>
+              <Text style={styles.subTXT}>{subject.name}</Text>
+            </View>
+          </Pressable>
+        ))}
+      </View>
+    );
+  };
+
   return (
     <View style={styles.mainUI}>
       <View>
         <Text style={styles.subjectTxt}>Subjects</Text>
       </View>
 
-      <View style={styles.allSubjUI}>
-
-        <View style={styles.perSubjUI}>
-            <View>
-                <Image style={styles.subIcon} source={{uri: "https://iili.io/JZMgob9.jpg"}} />
-            </View>
-            <View>
-                <Text style={styles.subTXT}>Mathematics</Text>
-            </View>
-        </View>
-
-        <View style={styles.perSubjUI}>
-            <View>
-                <Image style={styles.subIcon} source={{uri: "https://iili.io/JZMQ9M7.jpg"}} />
-            </View>
-            <View>
-                <Text style={styles.subTXT}>English</Text>
-            </View>
-        </View>
-
-        <View style={styles.perSubjUI}>
-            <View>
-                <Image style={styles.subIcon} source={{uri: "https://iili.io/JZMmAjj.jpg"}} />
-            </View>
-            <View>
-                <Text style={styles.subTXT}>Biology</Text>
-            </View>
-        </View>
-
-        <View style={styles.perSubjUI}>
-            <View>
-                <Image style={styles.subIcon} source={{uri: "https://iili.io/JZVJBdN.jpg"}} />
-            </View>
-            <View>
-                <Text style={styles.subTXT}>Chemistry</Text>
-            </View>
-        </View>
-
-      </View>
-
-      {/* Add margin top to the second row */}
-      <View style={[styles.allSubjUI, styles.secondRow]}>
-        <View style={styles.perSubjUI}>
-            <View>
-                <Image style={styles.subIcon} source={{uri: "https://iili.io/JZVc4v2.jpg"}} />
-            </View>
-            <View>
-                <Text style={styles.subTXT}>Physics</Text>
-            </View>
-        </View>
-
-         <View style={styles.perSubjUI}>
-            <View>
-                <Image style={styles.subIcon} source={{uri: "https://iili.io/JZVKLLF.jpg"}} />
-            </View>
-            <View>
-                <Text style={styles.subTXT}>Economics</Text>
-            </View>
-        </View>
-
-        <View style={styles.perSubjUI}>
-            <View>
-                <Image style={styles.subIcon} source={{uri: "https://iili.io/JZVw6yg.jpg"}} />
-            </View>
-            <View>
-                <Text style={styles.subTXT}>Government</Text>
-            </View>
-        </View>
-
-        <View style={styles.perSubjUI}>
-            <View>
-                <Image style={styles.subIcon} source={{uri: "https://iili.io/JZVGJUJ.jpg"}} />
-            </View>
-            <View>
-                <Text style={styles.subTXT}>Account</Text>
-            </View>
-        </View>
-
+      {renderSubjectRow(0, 4)}
+      <View style={styles.secondRow}>
+        {renderSubjectRow(4, 8)}
       </View>
 
       <View style={styles.seemoreUI}>
-        <TouchableOpacity style={styles.mainseemoreUI}>
+        <TouchableOpacity onPress={()=> {navigation.navigate("ViewAllScreen")}} style={styles.mainseemoreUI}>
           <Text style={styles.txtseemoreUI}>See All</Text>
         </TouchableOpacity>
       </View>
-
     </View>
   )
-}
+}                                                       
 
 export default SubjSS;
 
@@ -116,9 +103,9 @@ const styles = StyleSheet.create({
         marginLeft: wp("4%"),
     },
     subIcon: {
-        height: wp("15%"),
-        width: wp("15%"),
-        borderRadius: 30,
+        height: wp("15.5%"),
+        width: wp("15.5%"),
+        borderRadius: 40,
     },
     allSubjUI: {
         display: 'flex',
@@ -138,7 +125,7 @@ const styles = StyleSheet.create({
         fontSize: wp("3%"),
     },
     secondRow: {
-        marginTop: wp("5%"),  // Adds space above the second row of subjects
+        marginTop: wp("2%"),  // Adds space above the second row of subjects
     },
     seemoreUI: {
         marginTop: wp("4%"),
@@ -156,4 +143,4 @@ const styles = StyleSheet.create({
         color: Colors.bgprimary,
         fontFamily: Fonts.secondary,
     }
-})
+});

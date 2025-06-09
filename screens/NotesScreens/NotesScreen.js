@@ -12,7 +12,7 @@ import BottomMenu from '../../components/NotesScreenComponents/BottomMenu'
 
 const NotesScreen = ({navigation}) => {
 
-  const [currentTab, setCurrentTab] = useState("TAB2");
+  const [currentTab, setCurrentTab] = useState("TAB1");
 
   useFocusEffect(
     useCallback(() => {
@@ -53,13 +53,13 @@ const NotesScreen = ({navigation}) => {
 
         {currentTab === "TAB1" && (
           <>
-          <Tab1/>
+          <Tab1 navigation={navigation} />
           </>
         )}
 
         {currentTab === "TAB2" && (
           <>
-          <Tab2/>
+          <Tab2 navigation={navigation} />
           </>
         )}
 
