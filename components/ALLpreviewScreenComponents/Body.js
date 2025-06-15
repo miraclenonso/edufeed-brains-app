@@ -48,16 +48,19 @@ const Body = ({
   };
 
   const handleClick = () => {
-    if ( level === "Higher Institution" || exam === "WAEC" || exam === "NECO" || exam === "BECE" || exam === "NCEE" ) {
+    const subjectsArray = selectedSubjects;
+  
+    if (subjectsArray.length === 1) {
       navigation.navigate("ALLpracticeScreen");
     } else {
       const reorderedSubjects = [
         "English Language",
-        ...selectedSubjects.filter(subj => subj !== "english language")
+        ...subjectsArray.filter(subj => subj.toLowerCase() !== "english language"),
       ];
       navigation.navigate("ALL2practiceScreen", { selectedSubjects: reorderedSubjects });
     }
   };
+  
 
   return (
     <View style={styles.container}>

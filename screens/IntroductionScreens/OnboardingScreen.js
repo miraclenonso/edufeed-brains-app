@@ -26,7 +26,7 @@ const OnboardingScreen = ({navigation}) => {
 
   const nextScreen = () => {
     try {
-      navigation.replace('SignuponeScreen');
+      navigation.replace('SignuponeScreens');
     } catch (error) {
       console.log("Navigation Error", error)
     }

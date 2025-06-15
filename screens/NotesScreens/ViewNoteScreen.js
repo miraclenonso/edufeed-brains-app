@@ -1,4 +1,4 @@
-import { StatusBar, Text, View, StyleSheet } from 'react-native'
+import { StatusBar, Text, View, StyleSheet, BackHandler } from 'react-native'
 import React, { useCallback, useEffect, useState } from 'react'
 import { useFocusEffect } from '@react-navigation/native'
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
@@ -27,6 +27,19 @@ const ViewNoteScreen = ({ navigation, route }) => {
 
       setNavBarColor();
     }, [])
+  );
+
+  //FOR MOVING BACK
+
+  useFocusEffect(
+    useCallback(() => {
+      const onBackPress = () => {
+        navigation.goBack(); // Go back to the previous screen
+        return true; // Indicate we handled the back press
+      };
+      const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress);
+      return () => subscription.remove();
+    }, [navigation])
   );
 
   return (

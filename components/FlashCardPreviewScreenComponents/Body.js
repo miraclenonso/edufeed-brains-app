@@ -5,7 +5,7 @@ import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
 import Modal from 'react-native-modal'
 
-const Body = ({subject, setSubject, topic, setTopic}) => {
+const Body = ({navigation, subject, setSubject, topic, setTopic, question, setQuestion}) => {
 
     const scaleAnim = useRef(new Animated.Value(1)).current;
     
@@ -26,7 +26,7 @@ const Body = ({subject, setSubject, topic, setTopic}) => {
       };
 
       const nextScreen = () => {
-        console.log("fuck");
+        navigation.navigate("FlashcardScreen");
       }
 
     const utmesubjects = [
@@ -83,10 +83,19 @@ const Body = ({subject, setSubject, topic, setTopic}) => {
         ];
     }
 
+    const questioncategories = [
+      { id: '5', label: '5' },
+      { id: '10', label: '10' },
+      { id: '15', label: '15' },
+      { id: '20', label: '20' },
+    ]
+
     const [isModalVisibleSubject, setModalVisibleSubject] = useState(false);
     const [isModalVisibleTopic, setModalVisibleTopic] = useState(false);
+    const [isModalVisibleQuestion, setModalVisibleQuestion] = useState(false);
     const [selectedSubject, setSelectedSubject] = useState("English Language");
     const [selectedTopic, setSelectedTopic] = useState("Comprehension");
+    const [selectedQuestion, setSelectedQuestion] = useState("20");
 
     const handleConfirmSubject = () => {
         setSubject(selectedSubject);
@@ -139,22 +148,43 @@ const Body = ({subject, setSubject, topic, setTopic}) => {
         setModalVisibleTopic(false);
     }
 
+    const handleConfirmQuestion = () => {
+      setQuestion(selectedQuestion);
+      setModalVisibleQuestion(false);
+    }
+
     return (
         <View style={{width: '100%'}}>
             <View>
-                <Text style={styles.titleTXT}>Select Subject</Text>
-                <Pressable onPress={()=> setModalVisibleSubject(true)} style={styles.selectContainer}>
-                    <View><Text style={styles.txt}>{subject}</Text></View>
-                    <View><Image style={styles.icon} source={require('../../images/down-chevron.png')}/></View>
-                </Pressable>
+              <Text style={styles.titleTXT}>Select Subject</Text>
+              <Pressable onPress={()=> setModalVisibleSubject(true)} style={styles.selectContainer}>
+                <View>
+                  <Text style={styles.txt}>{subject}</Text></View>
+                <View>
+                  <Image style={styles.icon} source={require('../../images/down-chevron.png')}/></View>
+              </Pressable>
             </View>
 
             <View>
-                <Text style={styles.titleTXT}>Select Topic</Text>
-                <Pressable onPress={()=> setModalVisibleTopic(true)} style={styles.selectContainer}>
-                    <View><Text style={styles.txt}>{topic}</Text></View>
-                    <View><Image style={styles.icon} source={require('../../images/down-chevron.png')}/></View>
-                </Pressable>
+              <Text style={styles.titleTXT}>Select Topic</Text>
+              <Pressable onPress={()=> setModalVisibleTopic(true)} style={styles.selectContainer}>
+                <View>
+                  <Text style={styles.txt}>{topic}</Text></View>
+                <View>
+                  <Image style={styles.icon} source={require('../../images/down-chevron.png')}/></View>
+              </Pressable>
+            </View>
+
+            <View>
+              <Text style={styles.titleTXT}>Select Question</Text>
+              <Pressable onPress={()=> setModalVisibleQuestion(true)} style={styles.selectContainer}>
+                <View>
+                  <Text style={styles.txt}>{question}</Text>
+                </View>
+                <View>
+                  <Image style={styles.icon} source={require('../../images/down-chevron.png')}/>
+                </View>
+              </Pressable>
             </View>
 
             {/* Subject Modal */}
@@ -244,6 +274,70 @@ const Body = ({subject, setSubject, topic, setTopic}) => {
                     </View>
                 </Modal>
             </View>
+            
+      {/* FOR THE QUESTION MODAL */}
+
+      <View style={styles.container}>
+        <Modal
+          isVisible={isModalVisibleQuestion}
+          onBackdropPress={() => setModalVisibleQuestion(false)}
+          backdropColor="#000"
+          backdropOpacity={0.4}
+          animationIn="zoomIn"
+          animationOut="zoomOut"
+          style={styles.modal}
+         >
+          <View style={styles.popupBox}>
+             {/* Close Button */}
+             <TouchableOpacity
+              style={styles.closeButton}
+              onPress={() => setModalVisibleQuestion(false)}
+             >
+               <Text style={styles.closeButtonText}>✕</Text>
+             </TouchableOpacity>
+      
+             <Text style={styles.popupTitle}>Select Question</Text>
+      
+             <FlatList
+               data={questioncategories}
+               keyExtractor={(item) => item.id}
+               renderItem={({ item }) => {
+                const isSelected = selectedQuestion === item.id
+                 return (
+                  <TouchableOpacity
+                    style={[
+                      styles.categoryItem,
+                      isSelected && styles.categorySelected,
+                    ]}
+                    onPress={() => setSelectedQuestion(item.id)}
+                   >
+                     <Text
+                      style={[
+                        styles.categoryText,
+                        isSelected && styles.categoryTextSelected,
+                       ]}
+                     >
+                       {item.label}
+                     </Text>
+                  </TouchableOpacity>
+                 )
+               }}
+            />
+      
+             <TouchableOpacity
+              style={[
+                styles.confirmButton,
+                !selectedQuestion && { opacity: 0.5 },
+              ]}
+               disabled={!selectedQuestion}
+               onPress={handleConfirmQuestion}
+             >
+              <Text style={styles.confirmButtonText}>Confirm</Text>
+             </TouchableOpacity>
+           </View>
+         </Modal>
+      </View>
+
 
           <View style={styles.buttonContainer}>
             <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>

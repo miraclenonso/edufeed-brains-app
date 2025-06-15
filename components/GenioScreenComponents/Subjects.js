@@ -12,9 +12,9 @@ const subjectsData = [
   { name: 'Biology', color: '#A7F3D0' }, // Soft mint
   { name: 'Economics', color: '#FEF9C3' }, // Soft yellow
   { name: 'Government', color: '#D1D5FB' }, // Soft purple
-  { name: 'Literature', color: '#F5D0FE' }, // Soft lavender
+  { name: 'Account', color: '#F5D0FE' }, // Soft lavender
   { name: 'Geography', color: '#BAE6FD' }, // Soft sky
-  { name: 'Computer Science', color: '#D9F99D' }, // Soft lime
+  { name: 'CRS', color: '#D9F99D' }, // Soft lime
 ];
 
 const SubjectSelector = ({userInput, setUserInput}) => {

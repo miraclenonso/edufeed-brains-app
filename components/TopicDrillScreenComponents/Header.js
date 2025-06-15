@@ -1,39 +1,101 @@
-import {
-  Image,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  Animated,
-} from 'react-native'
-import React from 'react'
+import { Image, Pressable, StyleSheet, Text, View, Animated } from 'react-native'
+import React, {useEffect, useRef, useState } from 'react'
 import Fonts from '../../themes/font'
 import Colors from '../../themes/colors'
-import {
-  widthPercentageToDP as wp,
-  heightPercentageToDP as hp,
-} from 'react-native-responsive-screen'
+import { widthPercentageToDP as wp } from 'react-native-responsive-screen'
 
-const Header = ({ navigation }) => {
+const Header = ({ navigation, duration, onTimeUp, clicked, setClicked }) => {
+  const scaleAnim = useRef(new Animated.Value(1)).current
+
+  const onPressIn = () => {
+    Animated.spring(scaleAnim, {
+      toValue: 0.95,
+      useNativeDriver: true,
+    }).start()
+  }
+
+  const onPressOut = () => {
+    Animated.spring(scaleAnim, {
+      toValue: 1,
+      friction: 3,
+      tension: 40,
+      useNativeDriver: true,
+    }).start()
+  }
+
+  const finishPressed = () => {
+    global.openConfirmation?.()
+    setClicked("Finish");
+  }
+
+  const backPressed = () => {
+    global.openConfirmation?.()
+    setClicked("Back");
+  }
+
+  // THIS IS FOR THE TIMER 
+
+  const [secondsLeft, setSecondsLeft] = useState(duration);
+  const intervalRef = useRef(null);
+
+  useEffect(() => {
+    setSecondsLeft(duration); // Reset timer if duration changes
+
+    intervalRef.current = setInterval(() => {
+      setSecondsLeft((prev) => {
+        if (prev <= 1) {
+          clearInterval(intervalRef.current);
+          if (onTimeUp) onTimeUp();
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(intervalRef.current);
+  }, [duration]);
+
+  const formatTime = (totalSeconds) => {
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60)
+    .toString()
+    .padStart(2, '0');
+  const seconds = (totalSeconds % 60).toString().padStart(2, '0');
+
+  return hours > 0
+    ? `${hours.toString().padStart(2, '0')}:${minutes}:${seconds}`
+    : `${minutes}:${seconds}`;
+  };
 
   return (
-    <View style={styles.mainBG}>
+    <View>
       <View style={styles.allsections}>
+        {/* Back Button and UTME Text */}
         <View style={styles.sectionOne}>
-          <Pressable onPress={() => {
-            if (navigation.canGoBack()) {
-              navigation.goBack();
-            } else {
-              navigation.navigate('HomeScreen');
-            }}}>
+          <Pressable onPress={backPressed}>
             <Image
               style={styles.iconUI}
               source={require('../../images/arrow-left.png')}
             />
           </Pressable>
-          <View>
-            <Text style={styles.txtOneUI}>Topic Drill</Text>
-          </View>
+          <Text style={styles.txtOneUI}>Topic Drill</Text>
+        </View>
+
+        {/* Timer + Finish Button */}
+        
+        <View style={styles.rightSection}>
+          {/*<Text style={styles.timerText}>{formatTime(secondsLeft)}</Text>*/}
+
+          <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
+            <Pressable
+              onPressIn={onPressIn}
+              onPressOut={onPressOut}
+              onPress={()=> navigation.navigate("TopicDrillresultpreviewScreen")}
+              style={styles.sectionTwo}
+            >
+              <Text style={styles.txtTwoUI}>Finish</Text>
+            </Pressable>
+          </Animated.View>
         </View>
       </View>
     </View>
@@ -56,23 +118,36 @@ const styles = StyleSheet.create({
     marginLeft: wp('3%'),
   },
   sectionOne: {
-    display: 'flex',
     flexDirection: 'row',
     alignItems: 'center',
   },
-  dropdowniconUI: {
-    height: wp('6%'),
-    width: wp('6%'),
-    tintColor: 'white',
-    resizeMode: 'contain',
+  sectionTwo: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Colors.orangespecial,
+    width: wp('21%'),
+    paddingVertical: 2.5,
+    borderRadius: 8,
+    marginLeft: wp('3%'),
+  },
+  txtTwoUI: {
+    color: 'white',
+    fontFamily: Fonts.primary,
+    fontSize: wp('3.5%'),
+    paddingVertical: 3.5,
   },
   allsections: {
-    display: 'flex',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  mainBG: {
-    marginBottom: wp("10%"),
-  }
+  rightSection: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  timerText: {
+    fontSize: wp('4.5%'),
+    color: Colors.fontprimary,
+    fontFamily: Fonts.primary,
+  },
 })

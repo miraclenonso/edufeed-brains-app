@@ -1,5 +1,3 @@
-import 'react-native-reanimated'
-
 import { StyleSheet } from 'react-native'
 import { NavigationContainer } from '@react-navigation/native'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
@@ -20,7 +18,6 @@ import ViewAllScreen from './screens/HomeScreens/ViewAllScreen';
 import ViewAllEachScreen from './screens/HomeScreens/ViewAllEachScreen';
 import SyllabusScreen from './screens/HomeScreens/SyllabusScreen';
 import ViewSyllabusScreen from './screens/HomeScreens/ViewSyllabusScreen';
-import TopicDrillScreen from './screens/HomeScreens/TopicDrillScreen';
 
 //PRACTICE SCREENS
 import PracticeScreen from './screens/ExampracticeScreens/PracticeScreen'
@@ -50,9 +47,21 @@ import PrivacyScreen from './screens/PolicyScreens/PrivacyScreen'
 import NotificationScreen from './screens/NotificationScreens/NotificationScreen'
 import ViewNotificationScreen from './screens/NotificationScreens/ViewNotificationScreen'
 
+//TOPIC DRILL SCREENS
+import TopicDrillPreviewScreen from './screens/TopicDrillScreens/TopicDrillPreviewScreen';
+import TopicDrillScreen from './screens/TopicDrillScreens/TopicDrillScreen';
+import TopicDrillresultpreviewScreen from './screens/TopicDrillScreens/TopicDrillresultpreviewScreen';
+
+//FLASHCARD SCREENS
+import FlashcardScreen from './screens/FlashCardScreens/FlashcardScreen'
+import FlashcardPreviewScreen from './screens/FlashCardScreens/FlashcardPreviewScreen';
+
+//EXTRA SCREEN
+import NoInternetConnectionScreen from './screens/ExtraScreens/NoInternetConnectionScreen';
+import BlockUserScreen from './screens/ExtraScreens/BlockUserScreen';
+
 import GenioScreen from './screens/GenioScreens/GenioScreen'
 import MoreScreen from './screens/MoreScreen'
-import FlashcardScreen from './screens/FlashCardScreens/FlashcardScreen'
 
 const Stack = createNativeStackNavigator();
 
@@ -77,7 +86,6 @@ const App = () => {
           <Stack.Screen name="ViewAllEachScreen" component={ViewAllEachScreen} />
           <Stack.Screen name="SyllabusScreen" component={SyllabusScreen} />
           <Stack.Screen name="ViewSyllabusScreen" component={ViewSyllabusScreen} />
-          <Stack.Screen name="TopicDrillScreen" component={TopicDrillScreen} />
 
           {/* PRACTICE SCREENS */}
           <Stack.Screen name="PracticeScreen" component={PracticeScreen} />
@@ -107,8 +115,20 @@ const App = () => {
           <Stack.Screen name="TermsScreen" component={TermsScreen} />
           <Stack.Screen name="PrivacyScreen" component={PrivacyScreen} />
 
-          <Stack.Screen name="GenioScreen" component={GenioScreen} />
+          {/* TOPIC DRILL SCREEN */}
+          <Stack.Screen name="TopicDrillPreviewScreen" component={TopicDrillPreviewScreen} />
+          <Stack.Screen name="TopicDrillScreen" component={TopicDrillScreen} />
+          <Stack.Screen name="TopicDrillresultpreviewScreen" component={TopicDrillresultpreviewScreen} />
+
+          {/* FLASHCARD SCREEN */}
           <Stack.Screen name="FlashcardScreen" component={FlashcardScreen} />
+          <Stack.Screen name="FlashcardPreviewScreen" component={FlashcardPreviewScreen} />
+
+          {/* EXTRA SCREEN */}
+          <Stack.Screen name="NoInternetConnectionScreen" component={NoInternetConnectionScreen} />
+          <Stack.Screen name="BlockUserScreen" component={BlockUserScreen} />
+
+          <Stack.Screen name="GenioScreen" component={GenioScreen} />
           <Stack.Screen name="MoreScreen" component={MoreScreen} />
           
         </Stack.Navigator>

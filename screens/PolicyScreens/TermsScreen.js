@@ -1,11 +1,11 @@
-import { StyleSheet, Text, View, StatusBar } from 'react-native'
+import { StyleSheet, Text, View, StatusBar, BackHandler } from 'react-native'
 import React, { useCallback } from 'react'
 import { useFocusEffect } from '@react-navigation/native';
 import Colors from '../../themes/colors';
 import {WebView} from 'react-native-webview';
 import changeNavigationBarColor from 'react-native-navigation-bar-color';
 
-const TermsScreen = () => {
+const TermsScreen = ({navigation}) => {
 
   useFocusEffect(
   useCallback(() => {
@@ -19,7 +19,20 @@ const TermsScreen = () => {
 
     setNavBarColor();
   }, [])
-);
+ );
+
+ //FOR MOVING BACK
+
+ useFocusEffect(
+  useCallback(() => {
+    const onBackPress = () => {
+      navigation.goBack(); // Go back to the previous screen
+      return true; // Indicate we handled the back press
+    };
+    const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress);
+    return () => subscription.remove();
+  }, [navigation])
+ );
    
     const htmlContent = `<!DOCTYPE html>
 <html lang="en">

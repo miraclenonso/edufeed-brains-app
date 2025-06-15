@@ -7,7 +7,7 @@ import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-nat
 const More = ({ navigation }) => {
   // Create animated values array
   const scaleRefs = useRef(
-    Array(5).fill(0).map(() => new Animated.Value(1))
+    Array(1).fill(0).map(() => new Animated.Value(1))
   ).current;
 
   const pressIn = (index) => {
@@ -33,23 +33,7 @@ const More = ({ navigation }) => {
       icon: require("../../images/flash-cards-icons.png"),
       color: '#F5F5F7',
       textColor: '#333',
-      screen: "FlashcardScreen"
-    },
-    {
-      id: 2,
-      title: "Topic Drill",
-      icon: require("../../images/topic-drill.png"),
-      color: '#F5F5F7',
-      textColor: '#333',
-      screen: "TopicDrillScreen"
-    },
-    {
-      id: 3,
-      title: "Genio",
-      icon: require("../../images/genio-white.png"),
-      color: '#F5F5F7',
-      textColor: '#333',
-      screen: "GenioScreen"
+      screen: "FlashcardPreviewScreen"
     }
   ];
 

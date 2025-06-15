@@ -8,7 +8,8 @@ import Colors from '../../themes/colors';
 
 import BottomMenu from '../../components/PracticeComponents/BottomMenu';
 import Header from '../../components/PracticeComponents/Header';
-import MainView1 from '../../components/PracticeComponents/MainView1';
+import UTMEView from '../../components/PracticeComponents/UTMEView';
+import PostUTMEView from '../../components/PracticeComponents/PostUTMEView';
 import MainView2 from '../../components/PracticeComponents/MainView2';
 import MainView3 from '../../components/PracticeComponents/MainView3';
 import MainView4 from '../../components/PracticeComponents/MainView4';
@@ -45,7 +46,7 @@ const PracticeScreen = ({ navigation }) => {
     return () => backHandler.remove(); // Clean up
   }, []);
 
-  const theClass = "HI";
+  const theClass = "UTME";
 
   return (
     <View style={styles.mainBG}>
@@ -57,9 +58,9 @@ const PracticeScreen = ({ navigation }) => {
           contentContainerStyle={{ flexGrow: 1 }}
         >
           <Header />
-          {theClass == "UTME/post-UTME" && (
+          {theClass == "UTME" && (
             <>
-            <MainView1 navigation={navigation} />
+            <UTMEView navigation={navigation} />
             </>
           )}
           {theClass == "SSS" && (

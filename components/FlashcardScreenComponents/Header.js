@@ -5,7 +5,7 @@ import Colors from '../../themes/colors'
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen'
 
 
-const Header = ({ navigation, onFilterPress }) => {
+const Header = ({ navigation }) => {
 
   const scaleAnim = useRef(new Animated.Value(1)).current
 
@@ -44,22 +44,7 @@ const Header = ({ navigation, onFilterPress }) => {
             <Text style={styles.txtOneUI}>Flash Cards</Text>
           </View>
         </View>
-
-        {/* Animated Forum Button */}
-        <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
-          <Pressable
-            onPressIn={onPressIn}
-            onPressOut={onPressOut}
-            onPress={onFilterPress}
-            style={styles.sectionTwo}
-          >
-            <Text style={styles.txtTwoUI}>Filter</Text>
-            <Image
-              style={styles.dropdowniconUI}
-              source={require('../../images/caret-down.png')}
-            />
-          </Pressable>
-        </Animated.View>
+        
       </View>
 
     </View>
@@ -85,29 +70,6 @@ const styles = StyleSheet.create({
     display: 'flex',
     flexDirection: 'row',
     alignItems: 'center',
-  },
-  dropdowniconUI: {
-    height: wp('6%'),
-    width: wp('6%'),
-    tintColor: 'white',
-    resizeMode: 'contain',
-  },
-  sectionTwo: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: Colors.fontprimary,
-    width: wp('23%'),
-    paddingVertical: 1.5,
-    borderRadius: 8,
-  },
-  txtTwoUI: {
-    color: 'white',
-    fontFamily: Fonts.secondary,
-    fontSize: wp('3.5%'),
-    marginLeft: wp('3%'),
-    paddingVertical: 3.5,
   },
   allsections: {
     display: 'flex',

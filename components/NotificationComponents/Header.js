@@ -72,7 +72,7 @@ const Header = ({ navigation }) => {
         </View>
 
         {/* Animated Forum Button */}
-        <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
+        {/*<Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
           <Pressable
             onPressIn={onPressIn}
             onPressOut={onPressOut}
@@ -84,7 +84,7 @@ const Header = ({ navigation }) => {
               source={require('../../images/caret-down.png')}
             />
           </Pressable>
-        </Animated.View>
+        </Animated.View>*/}
       </View>
 
 

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useRef, useEffect, useCallback, } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, Animated, TouchableOpacity,
   Dimensions, StatusBar, BackHandler

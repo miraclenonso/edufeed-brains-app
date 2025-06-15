@@ -19,7 +19,6 @@ import Animated, {
 import Fonts from '../../themes/font';
 import Tts from 'react-native-tts';
 import ShimmerLoading from './ShimmerLoading';
-import NetInfo from "@react-native-community/netinfo";
 
 const { width, height } = Dimensions.get('window');
 
@@ -151,128 +150,32 @@ const Card = ({ question, answer, isActive }) => {
   );
 };
 
-const FlashCardList = ({ selectedSubject, selectedTopic, filterClicked, onFilterComplete }) => {
+const FlashCardList = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [flashcards, setFlashcards] = useState([]);
-  const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [isConnected, setIsConnected] = useState(true);
-  const [url, setUrl] = useState(null);
-  const [currentTopic, setCurrentTopic] = useState(null);
-  const [run, setRun] = useState(false);
   
-  const resetStates = useCallback(() => {
-    setFlashcards([]);
-    setError(null);
-    setIsLoading(true);
-    setActiveIndex(0);
-  }, []);
+  // Hardcoded flashcards data
+  const flashcards = [
+    { id: '1', q: 'What is the capital of France?', a: 'Paris' },
+    { id: '2', q: 'What is 2 + 2?', a: '4' },
+    { id: '3', q: 'What is the largest planet in our solar system?', a: 'Jupiter' },
+    { id: '4', q: 'Who painted the Mona Lisa?', a: 'Leonardo da Vinci' },
+    { id: '5', q: 'What is the chemical symbol for gold?', a: 'Au' },
+    { id: '6', q: 'What is the tallest mountain in the world?', a: 'Mount Everest' },
+    { id: '7', q: 'What is the main component of the Sun?', a: 'Hydrogen' },
+    { id: '8', q: 'How many continents are there?', a: '7' },
+    { id: '9', q: 'What is the largest ocean on Earth?', a: 'Pacific Ocean' },
+    { id: '10', q: 'Who wrote "Romeo and Juliet"?', a: 'William Shakespeare' }
+  ];
 
   useEffect(() => {
-    if (filterClicked) {
-      console.log("MAIN ONE");
-      setRun(true);
-      resetStates();
-      
-      if (selectedSubject === 'Chemistry') {
-        setUrl('https://mimimikerepo1.github.io/flashcard/chemistry.json');
-        setCurrentTopic(selectedTopic);
-      } else if (selectedSubject === 'Physics') {
-        setUrl('https://example.com/physics-data.json');
-        setCurrentTopic(selectedTopic);
-      }
-    } else if (selectedSubject && selectedTopic && !run) {
-      console.log("IT WORKED");
-      setRun(false);
-      resetStates();
-      
-      if (selectedSubject === 'Chemistry') {
-        setUrl('https://mimimikerepo1.github.io/flashcard/chemistry.json');
-        setCurrentTopic(selectedTopic);
-      } else if (selectedSubject === 'Physics') {
-        setUrl('https://example.com/physics-data.json');
-        setCurrentTopic(selectedTopic);
-      }
-    } else if (!selectedSubject) {
-      setUrl('https://mimimikerepo1.github.io/flashcard/default.json');
-      setCurrentTopic('Default');
-      onFilterComplete?.();
-    } 
-  }, [filterClicked]);
-
-  const fetchFlashcards = useCallback(async () => {
-    if (!url || !currentTopic) {
-      setTimeout(()=> setIsLoading(false) , 2000);
-      onFilterComplete?.();
-      return;
-    }
+    // Show shimmer for 3 seconds before displaying flashcards
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 3000);
     
-    try {
-      const response = await fetch(url);
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-      const data = await response.json();
-      
-      const Topic = data.find(topic => topic.topic === currentTopic);
-
-      if (Topic && Topic.questions) {
-        const shuffledQuestions = [...Topic.questions].sort(() => 0.5 - Math.random());
-        const uniqueQuestions = [];
-        const usedIds = new Set();
-        
-        for (const question of shuffledQuestions) {
-          if (!usedIds.has(question.id)) {
-            uniqueQuestions.push({
-              id: `${currentTopic}-${question.id}`,
-              q: question.question,
-              a: question.answer
-            });
-            usedIds.add(question.id);
-            
-            if (uniqueQuestions.length >= 10) break;
-          }
-        }
-        
-        setFlashcards(uniqueQuestions);
-      } else {
-        setError("No questions found for this topic");
-      }
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setTimeout(()=> setIsLoading(false) , 2000);
-      onFilterComplete?.();
-    }
-  }, [url, currentTopic, onFilterComplete]);
-
-  useEffect(() => {
-    const checkNetworkAndFetch = async () => {
-      try {
-        const netInfoState = await NetInfo.fetch();
-        const connected = netInfoState.isConnected && netInfoState.isInternetReachable;
-        setIsConnected(connected);
-        
-        if (!connected) {
-          setError("No internet connection");
-          setIsLoading(true);
-          onFilterComplete?.();
-          return;
-        }
-        
-        await fetchFlashcards();
-      } catch (err) {
-        setError(err.message);
-        setIsLoading(true);
-        onFilterComplete?.();
-        console.error('Network check failed:', err);
-      }
-    };
-
-    if (url && currentTopic) {
-      checkNetworkAndFetch();
-    }
-  }, [url, currentTopic, fetchFlashcards, onFilterComplete]);
+    return () => clearTimeout(timer);
+  }, []);
 
   const onViewableItemsChanged = React.useRef(({ viewableItems }) => {
     if (viewableItems.length > 0) {
@@ -284,34 +187,8 @@ const FlashCardList = ({ selectedSubject, selectedTopic, filterClicked, onFilter
     itemVisiblePercentThreshold: 50,
   }).current;
 
-  const retryFetch = useCallback(() => {
-    resetStates();
-    NetInfo.fetch().then(state => {
-      setIsConnected(state.isConnected);
-      if (state.isConnected) {
-        fetchFlashcards();
-      }
-    });
-  }, [fetchFlashcards, resetStates]);
-
-  if (!isConnected || error) {
-    return (
-      <View>
-        setIsLoading(true);
-      </View>
-    );
-  }
-
   if (isLoading) {
     return <ShimmerLoading />;
-  }
-
-  if (flashcards.length === 0 && !isLoading) {
-    return (
-      <View style={[styles.container, styles.center]}>
-        <Text style={styles.errorText}>No flashcards available</Text>
-      </View>
-    );
   }
 
   return (

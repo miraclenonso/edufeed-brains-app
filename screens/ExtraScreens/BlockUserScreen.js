@@ -1,17 +1,14 @@
 import { StatusBar, View, StyleSheet, ScrollView } from 'react-native'
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import { useFocusEffect } from '@react-navigation/native'
 import Colors from '../../themes/colors'
 import changeNavigationBarColor from 'react-native-navigation-bar-color'
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-native-responsive-screen";
-import Header from '../../components/TopicDrillScreenComponents/Header'
-import Description from '../../components/TopicDrillScreenComponents/Description'
-import Body from '../../components/TopicDrillScreenComponents/Body'
+import Body1 from '../../components/BlockUserScreenComponents/Body1'
+import Body2 from '../../components/BlockUserScreenComponents/Body2'
+import Body3 from '../../components/BlockUserScreenComponents/Body3'
 
-const TopicDrillScreen = ({ navigation }) => {
-
-    const [subject, setSubject] = useState("English Language");
-    const [topic, setTopic] = useState("Comprehension");
+const BlockUserScreen = ({navigation}) => {
 
   useFocusEffect(
     useCallback(() => {
@@ -30,20 +27,21 @@ const TopicDrillScreen = ({ navigation }) => {
   return (
     <View style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
-      <Header navigation={navigation} />
-      <View style={{flex: 1}}>
-        <Description/>
-        <Body subject={subject} setSubject={setSubject} topic={topic} setTopic={setTopic} />
-      </View>
+      <Body1/>
+      <Body2/>
+      <Body3/>
     </View>
   )
 }
 
-export default TopicDrillScreen;
+export default BlockUserScreen;
 
 const styles = StyleSheet.create({
   mainBG: {
         flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+        display: 'flex',
         backgroundColor: Colors.bgprimary,
         paddingTop: wp("1.5%"),
         paddingHorizontal: wp("6%"),

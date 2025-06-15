@@ -1,4 +1,4 @@
-import { Image, StatusBar, Text, View } from 'react-native'
+import { Image, StatusBar, Text, View, BackHandler } from 'react-native'
 import React, { useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import Colors from '../../themes/colors'
@@ -22,6 +22,19 @@ const ViewNotificationScreen = ({navigation}) => {
 
     setNavBarColor();
   }, [])
+ );
+
+ // FOR MOVING BACK
+
+ useFocusEffect(
+  useCallback(() => {
+    const onBackPress = () => {
+      navigation.goBack(); // Go back to the previous screen
+      return true; // Indicate we handled the back press
+    };
+    const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress);
+    return () => subscription.remove();
+  }, [navigation])
 );
 
   return (

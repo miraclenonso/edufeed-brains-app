@@ -5,7 +5,7 @@ import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
 import BouncyCheckbox from "react-native-bouncy-checkbox";
 
-const POSTUTMEside2 = ({ modep, institution, navigation, timep, exam}) => {
+const POSTUTMEside2 = ({ modep, institution, navigation, timep }) => {
   const [selectedSubjects, setSelectedSubjects] = useState(['English Language']);
   const [selectedSubject, setSelectedSubject] = useState('');
 
@@ -78,7 +78,7 @@ const POSTUTMEside2 = ({ modep, institution, navigation, timep, exam}) => {
     navigation.navigate("ALLpreviewScreen", {
       mode: modep,
       time: timep,
-      exam: exam,
+      exam: 'Post-UTME',
       selectedSubjects: subjects, // or pass whatever is appropriate
     });
     return;
@@ -91,7 +91,7 @@ const POSTUTMEside2 = ({ modep, institution, navigation, timep, exam}) => {
         mode: modep,
         time: timep,
         time2: 'mins',
-        exam: exam,
+        exam: 'Post-UTME',
         question: 40,
         level: "Exam Prep",
         selectedSubject: selectedSubject,

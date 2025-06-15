@@ -72,9 +72,9 @@ const Sections = ({navigation}) => {
 
         <View style={styles.divider} />
 
-        <TouchableOpacity style={styles.sectionRow}>
-          <Image style={styles.icon} source={require('../../images/history.png')} />
-          <Text style={styles.sectionText}>History</Text>
+        <TouchableOpacity onPress={()=> navigation.navigate("NotificationScreen")} style={styles.sectionRow}>
+          <Image style={styles.icon} source={require('../../images/notification-2.png')} />
+          <Text style={styles.sectionText}>Notification</Text>
           <Image style={styles.arrowIcon} source={require('../../images/right-arrow.png')} />
         </TouchableOpacity>
       </View>

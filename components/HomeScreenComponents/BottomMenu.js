@@ -35,12 +35,12 @@ const BottomMenu = ({navigation}) => {
         </View>
       </Pressable>
 
-      <Pressable onPress={()=> navigation.replace("GenioScreen")} style={styles.menuUI}>
+      <Pressable onPress={()=> navigation.replace("TopicDrillPreviewScreen")} style={styles.menuUI}>
         <View>
-            <Image style={styles.iconUI} source={require("../../images/Genio-icon.png")}/>
+            <Image style={styles.iconUI} source={require("../../images/Topic-Drill-3.png")}/>
         </View>
         <View>
-            <Text style={styles.txtUI}>Genio</Text>
+            <Text style={styles.txtUI}>Drills</Text>
         </View>
       </Pressable>
 
@@ -60,28 +60,31 @@ const BottomMenu = ({navigation}) => {
 export default BottomMenu
 
 const styles = StyleSheet.create({
-    bottomUI: {
-        display: 'flex',
-        flexDirection: 'row',
-        height: hp("8%"),
-        backgroundColor: 'white',
-        justifyContent: 'space-between',
-        paddingHorizontal: wp("6.5%"),
-    },
-    iconUI: {
-        width: wp("6.5%"),
-        height: hp("6.5%"),
-        resizeMode: 'contain',
-        tintColor: "#CDCDCD",
-    },
-    menuUI: {
-        alignItems: 'center',
-        height: hp("6%"),
-    },
-    txtUI: {
-        color: "#CDCDCD",
-        fontFamily: Fonts.secondary,
-        fontSize: wp("3%"),
-        marginTop: hp("-1%"),
-    }
+  bottomUI: {
+    display: 'flex',
+    flexDirection: 'row',
+    height: hp("8%"),
+    backgroundColor: 'white',
+    justifyContent: 'space-between',
+    paddingHorizontal: wp("6.5%"),
+  },
+  iconUI: {
+    width: wp("6.5%"),
+    height: hp("6.5%"),
+    resizeMode: 'contain',
+    tintColor: "#CDCDCD",
+  },
+  menuUI: {
+    alignItems: 'center',
+    height: wp("6%"),
+    width: wp("11%"),
+    marginLeft: wp("-1.2%"),
+    marginRight: wp("-1.2%"),
+  },
+  txtUI: {
+    color: "#CDCDCD",
+    fontFamily: Fonts.secondary,
+    fontSize: wp("3%"),
+    marginTop: hp("-1%"),
+  }
 })

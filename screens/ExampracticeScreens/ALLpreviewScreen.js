@@ -1,4 +1,4 @@
-import { StatusBar, Text, View, StyleSheet, ScrollView } from 'react-native'
+import { StatusBar, Text, View, StyleSheet, ScrollView, BackHandler } from 'react-native'
 import React, { useCallback } from 'react'
 import { useFocusEffect } from '@react-navigation/native'
 import Colors from '../../themes/colors'
@@ -25,13 +25,35 @@ const ALLpreviewScreen = ({navigation, route}) => {
     }, [])
   );
 
+  //FOR MOVING BACK
+
+  useFocusEffect(
+    useCallback(() => {
+      const onBackPress = () => {
+        navigation.goBack(); // Go back to the previous screen
+        return true; // Indicate we handled the back press
+      };
+      const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress);
+      return () => subscription.remove();
+    }, [navigation])
+  );
+
   return (
     <View style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
       <View style={{flex: 1}}>
         <Header navigation={navigation}/>
         <ScrollView contentContainerStyle={{paddingBottom: 40}} showsVerticalScrollIndicator={false}>
-          <Body navigation={navigation} mode={mode} level={level} time={time} time2={time2} question={question} exam={exam} selectedSubjects={( level === "Higher Institution" || exam === "WAEC" || exam === "NECO" || exam === "BECE" || exam === "NCEE") ? [selectedSubject] : selectedSubjects} />
+          <Body 
+            navigation={navigation} 
+            mode={mode} 
+            level={level} 
+            time={time} 
+            time2={time2} 
+            question={question} 
+            exam={exam} 
+            selectedSubjects={selectedSubjects || (selectedSubject ? [selectedSubject] : [])}
+          />
         </ScrollView>
       </View>
     </View>

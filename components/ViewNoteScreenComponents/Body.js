@@ -74,10 +74,11 @@ const Body = () => {
       lineHeight: 24,
     },
     h2: {
-      color: '#111111',
+      color: '#222222',
       fontSize: 22,
       lineHeight: 28,
       marginBottom: 8,
+      fontWeight: 'bold',
     },
     h3: {
       color: '#222222',
@@ -85,6 +86,7 @@ const Body = () => {
       lineHeight: 24,
       marginTop: 12,
       marginBottom: 4,
+      fontWeight: 'bold',
     },
     li: {
       marginBottom: 8,
@@ -92,6 +94,10 @@ const Body = () => {
     },
     p: {
       marginBottom: 12,
+    },
+    strong: {
+      fontWeight: 'bold',
+      color: '#222222',
     },
   };
 

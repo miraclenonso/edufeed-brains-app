@@ -5,7 +5,7 @@ import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
 import BouncyCheckbox from "react-native-bouncy-checkbox";
 
-const UTMEside2 = ({ mode, navigation, time, exam }) => {
+const UTMEside2 = ({ mode, navigation, time }) => {
   const [selectedSubjects, setSelectedSubjects] = useState(['English Language']);
   const [selectedSubject, setSelectedSubject] = useState('');
 
@@ -69,7 +69,7 @@ const UTMEside2 = ({ mode, navigation, time, exam }) => {
           mode: mode,
           time: time,
           time2: 'mins',
-          exam: exam,
+          exam: 'UTME',
           question: 40,
           selectedSubject: selectedSubject,
         });
@@ -91,7 +91,7 @@ const UTMEside2 = ({ mode, navigation, time, exam }) => {
           mode: mode,
           time: '2',
           time2: 'hrs',
-          exam: exam,
+          exam: 'UTME',
           question: 180,
           level: "Exam Prep",
           selectedSubjects: selectedSubjects,

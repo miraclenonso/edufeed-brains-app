@@ -1,14 +1,11 @@
-import { StyleSheet, Text, View, ScrollView, TouchableOpacity, ToastAndroid } from 'react-native';
+import { StyleSheet, Text, View, ScrollView, TouchableOpacity, ToastAndroid, Image } from 'react-native';
 import React, { useRef, useEffect } from 'react';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { GoogleGenAI } from '@google/genai';
 import Fonts from '../../themes/font';
 import Colors from '../../themes/colors';
 
-// ✨ Your API key (keep it secret in production!)
 const GEMINI_API_KEY = 'AIzaSyCSYIvOUyc_me_5K4KKm2d68OZQbdt_XDw';
-
-// Initialize Gemini
 const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
 
 const ChatAI = ({ messages, loading, onSendMessage }) => {
@@ -19,7 +16,7 @@ const ChatAI = ({ messages, loading, onSendMessage }) => {
   }, [messages]);
 
   const handleCopy = (text) => {
-    Clipboard.setString(text); // ✅ Correct usage
+    Clipboard.setString(text);
     ToastAndroid.show("Message copied to clipboard", ToastAndroid.SHORT);
   };
 
@@ -32,9 +29,12 @@ const ChatAI = ({ messages, loading, onSendMessage }) => {
         contentContainerStyle={styles.scrollContent}
       >
         {messages.map((msg, index) => (
-          <TouchableOpacity
-            key={index}
-            onLongPress={() => handleCopy(msg.text)}
+          <View 
+            key={index} 
+            style={[
+              styles.messageContainer,
+              msg.sender === 'user' ? styles.userContainer : styles.botContainer
+            ]}
           >
             <View
               style={[
@@ -43,13 +43,24 @@ const ChatAI = ({ messages, loading, onSendMessage }) => {
               ]}
             >
               <Text style={styles.messageText}>{msg.text}</Text>
+              <TouchableOpacity 
+                style={styles.copyIcon} 
+                onPress={() => handleCopy(msg.text)}
+              >
+                <Image
+                  source={require('../../images/copy-icon.png')}
+                  style={styles.iconImage}
+                />
+              </TouchableOpacity>
             </View>
-          </TouchableOpacity>
+          </View>
         ))}
 
         {loading && (
-          <View style={styles.thinking}>
-            <Text style={styles.messageText}>Genio Thinking...</Text>
+          <View style={[styles.messageContainer, styles.botContainer]}>
+            <View style={styles.thinking}>
+              <Text style={styles.messageText}>Genio Thinking...</Text>
+            </View>
           </View>
         )}
       </ScrollView>
@@ -71,30 +82,48 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingBottom: '13%',
   },
+  messageContainer: {
+    marginVertical: 5,
+    width: '100%',
+  },
+  userContainer: {
+    alignItems: 'flex-end',
+  },
+  botContainer: {
+    alignItems: 'flex-start',
+  },
   messageBubble: {
     padding: 10,
-    marginVertical: 5,
     maxWidth: '80%',
     borderRadius: 15,
+    position: 'relative',
   },
   userBubble: {
     backgroundColor: '#C8E6C9',
-    alignSelf: 'flex-end',
   },
   botBubble: {
     backgroundColor: '#FFFFFF',
-    alignSelf: 'flex-start',
   },
   messageText: {
     fontSize: 16,
     color: Colors.fontprimary,
+    marginBottom: 20, // Space for copy icon
   },
   thinking: {
     backgroundColor: '#FFFFFF',
-    alignSelf: 'flex-start',
     padding: 10,
-    marginVertical: 5,
-    maxWidth: '80%',
     borderRadius: 15,
+    maxWidth: '80%',
+  },
+  copyIcon: {
+    position: 'absolute',
+    bottom: 5,
+    right: 5,
+    padding: 5,
+  },
+  iconImage: {
+    width: 18,
+    height: 18,
+    tintColor: Colors.fontsecondary,
   },
 });

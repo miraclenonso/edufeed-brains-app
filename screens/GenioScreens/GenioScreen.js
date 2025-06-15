@@ -7,7 +7,7 @@ import changeNavigationBarColor from 'react-native-navigation-bar-color';
 import Header from '../../components/GenioScreenComponents/Header';
 import ChatAI from '../../components/GenioScreenComponents/ChatAI';
 import Input from '../../components/GenioScreenComponents/Input';
-import BottomMenu from '../../components/GenioScreenComponents/BottomMenu';
+import BottomMenu from '../../components/TopicDrillPreviewScreenComponents/BottomMenu';
 import Greeting from '../../components/GenioScreenComponents/Greeting';
 import SubjectSelector from '../../components/GenioScreenComponents/Subjects';
 import { GoogleGenAI } from '@google/genai';
@@ -23,6 +23,15 @@ const systemInstruction = {
     {
       text: "Please avoid using markdown syntax. If you want to write headings, use capital letters but make sure it's only used for headings."
     },
+    {
+      text: "Answer all questions in a UTME (JAMB) format by being brief, direct, and objective. Provide only what is necessary to correctly answer the question, and explain in a way that reflects the typical UTME logic or reasoning style."
+    },
+    {
+      text: "Use simple, exam-appropriate English. Avoid conversational tone or unnecessary elaboration unless specifically asked."
+    },
+    {
+      text: "If the question has options (A, clearly indicate the correct one by letter and explain briefly why it's correct using UTME-style justifications."
+    },    
     {
       text: "Provide clear and precise answers. Avoid unnecessary jargon or overly complex language."
     },
