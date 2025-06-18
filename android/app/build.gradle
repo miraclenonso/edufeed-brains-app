@@ -77,9 +77,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.edufeedbrains.app"
+    namespace "com.edufeedbrains.test"
     defaultConfig {
-        applicationId "com.edufeedbrains.app"
+        applicationId "com.edufeedbrains.test"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
@@ -122,6 +122,7 @@ dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
 
+
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")
     } else {
@@ -131,4 +132,10 @@ dependencies {
     implementation(project(":react-native-splash-screen")) {
     exclude group: 'com.android.support', module: 'support-compat'
     }
+
+    //FOR CREDENTIAL MANAGER
+    implementation 'androidx.credentials:credentials:1.2.0-alpha01'  
+    implementation 'androidx.credentials:credentials-play-services-auth:1.2.0-alpha01'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.0'
+
 }

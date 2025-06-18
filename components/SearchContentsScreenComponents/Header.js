@@ -14,18 +14,13 @@ import {
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen'
 
-const Header = ({ navigation }) => {
+const Header = ({ navigation, handleBackPress }) => {
 
   return (
     <View style={styles.mainBG}>
       <View style={styles.allsections}>
         <View style={styles.sectionOne}>
-          <Pressable onPress={() => {
-            if (navigation.canGoBack()) {
-              navigation.goBack();
-            } else {
-              navigation.navigate('HomeScreen');
-            }}}>
+          <Pressable onPress={handleBackPress}>
             <Image
               style={styles.iconUI}
               source={require('../../images/arrow-left.png')}

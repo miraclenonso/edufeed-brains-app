@@ -1,70 +1,26 @@
-import { StyleSheet, Text, View, Image, TextInput, Animated, Pressable, PanResponder, TouchableOpacity, Dimensions } from 'react-native'
-import React, { useState, useRef } from 'react'
+// Body.js
+import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity } from 'react-native'
+import React, { useState } from 'react'
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen'
 import Colors from '../../themes/colors'
 import Fonts from '../../themes/font'
 import Header from './Header'
+import BottomSheet from './BottomSheet'
 
-const Body = ({navigation}) => {
+const Body = ({ navigation }) => {
   const [username, setUsername] = useState('miracle_nonso');
   const [name, setName] = useState('Miracle Nonso');
   const [gender, setGender] = useState('Male');
-
-  // Get screen height
-  const screenHeight = Dimensions.get('window').height;
-
-  // FOR THE BOTTOM SHEET
   const [isVisible, setIsVisible] = useState(false);
-  const translateY = useRef(new Animated.Value(screenHeight)).current;
-
-  // PanResponder for dragging the bottom sheet
-  const panResponder = useRef(
-    PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
-      onMoveShouldSetPanResponder: () => true,
-      onPanResponderMove: (_, gesture) => {
-        if (gesture.dy > 0) {
-          translateY.setValue(gesture.dy);
-        }
-      },
-      onPanResponderRelease: (_, gesture) => {
-        if (gesture.dy > 50 || gesture.vy > 0.5) {
-          closeSheet();
-        } else {
-          openSheet();
-        }
-      },
-    })
-  ).current;
-
-  // Open Sheet Animation
-  const openSheet = () => {
-    setIsVisible(true);
-    Animated.spring(translateY, {
-      toValue: 0,
-      damping: 15,
-      stiffness: 120,
-      useNativeDriver: true,
-    }).start();
-  };
-
-  // Close Sheet Animation
-  const closeSheet = () => {
-    Animated.timing(translateY, {
-      toValue: screenHeight,
-      duration: 200,
-      useNativeDriver: true,
-    }).start(() => setIsVisible(false));
-  };
 
   const handleGenderSelect = (selectedGender) => {
     setGender(selectedGender);
-    closeSheet();
+    setIsVisible(false);
   };
 
   return (
     <View style={styles.mainBG}>
-      <Header navigation={navigation}/>
+      <Header navigation={navigation} />
       <View style={styles.profilePicUI}>
         <Image
           style={styles.profilePic}
@@ -85,7 +41,7 @@ const Body = ({navigation}) => {
 
         <View style={styles.divider} />
 
-        <View style={styles.sectionRow}> 
+        <View style={styles.sectionRow}>
           <Image style={styles.icon} source={require('../../images/name-icon.png')} />
           <View style={styles.sectionTextContainer}>
             <Text style={styles.labelText}>Name</Text>
@@ -102,7 +58,7 @@ const Body = ({navigation}) => {
 
         <View style={styles.divider} />
 
-        <TouchableOpacity onPress={openSheet} style={styles.sectionRow}>
+        <TouchableOpacity onPress={() => setIsVisible(true)} style={styles.sectionRow}>
           <Image style={styles.icon} source={require('../../images/gender-icon.png')} />
           <View style={styles.sectionTextContainer}>
             <Text style={styles.labelText}>Gender</Text>
@@ -112,46 +68,17 @@ const Body = ({navigation}) => {
         </TouchableOpacity>
       </View>
 
-      {/* Bottom Sheet */}
-      {isVisible && (
-        <>
-          <Pressable style={styles.overlay} onPress={closeSheet} />
-          <Animated.View
-            style={[
-              styles.bottomSheet,
-              {
-                transform: [{ translateY }],
-              },
-            ]}
-          >
-            <View style={styles.dragHandleContainer} {...panResponder.panHandlers}>
-              <View style={styles.dragHandle} />
-            </View>
-            
-            <TouchableOpacity 
-              style={styles.option} 
-              onPress={() => handleGenderSelect('Male')}
-            >
-              <Text style={styles.optionText}>Male</Text>
-            </TouchableOpacity>
-            
-            <View style={styles.optionDivider} />
-            
-            <TouchableOpacity 
-              style={styles.option} 
-              onPress={() => handleGenderSelect('Female')}
-            >
-              <Text style={styles.optionText}>Female</Text>
-            </TouchableOpacity>
-            
-          </Animated.View>
-        </>
-      )}
+      {/* BottomSheet as component */}
+      <BottomSheet
+        isVisible={isVisible}
+        closeSheet={() => setIsVisible(false)}
+        handleGenderSelect={handleGenderSelect}
+      />
     </View>
-  )
-}
+  );
+};
 
-export default Body
+export default Body;
 
 const styles = StyleSheet.create({
   mainBG: {
@@ -222,49 +149,4 @@ const styles = StyleSheet.create({
     marginVertical: wp('1.5%'),
     marginLeft: wp('10%'),
   },
-
-  // Bottom Sheet Styles
-  overlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    flex: 1,
-  },
-  bottomSheet: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: '#fff',
-    borderTopLeftRadius: wp('5%'),
-    borderTopRightRadius: wp('5%'),
-    paddingHorizontal: wp('5%'),
-    paddingBottom: hp('5%'),
-    paddingTop: hp('2%'),
-  },
-  dragHandleContainer: {
-    width: '100%',
-    alignItems: 'center',
-    paddingVertical: hp('1%'),
-  },
-  dragHandle: {
-    width: wp('15%'),
-    height: hp('0.5%'),
-    backgroundColor: '#ccc',
-    borderRadius: wp('0.5%'),
-  },
-  option: {
-    paddingVertical: hp('2%'),
-    width: '100%',
-  },
-  optionText: {
-    fontSize: wp('4.2%'),
-    fontFamily: Fonts.secondary,
-    color: Colors.fontprimary,
-    textAlign: 'center',
-  },
-  optionDivider: {
-    height: 1,
-    backgroundColor: '#E0E0E0',
-    width: '100%',
-  },
-})
+});

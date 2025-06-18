@@ -1,4 +1,4 @@
-package com.edufeedbrains.app
+package com.edufeedbrains.test
 
 import android.graphics.Color
 import android.os.Build

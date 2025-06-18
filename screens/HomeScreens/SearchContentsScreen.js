@@ -1,4 +1,4 @@
-import { StatusBar, View, StyleSheet, BackHandler } from 'react-native'
+import { StatusBar, View, StyleSheet, BackHandler, Keyboard } from 'react-native'
 import React, { useCallback } from 'react'
 import { useFocusEffect } from '@react-navigation/native'
 import Colors from '../../themes/colors'
@@ -8,6 +8,13 @@ import Header from '../../components/SearchContentsScreenComponents/Header'
 import Body from '../../components/SearchContentsScreenComponents/Body'
 
 const SearchContentsScreen = ({navigation}) => {
+
+  const handleBackPress = () => {
+    Keyboard.dismiss(); 
+    setTimeout(() => {
+      navigation.goBack(); 
+    }, 100); 
+  };
 
   useFocusEffect(
     useCallback(() => {
@@ -28,8 +35,8 @@ const SearchContentsScreen = ({navigation}) => {
   useFocusEffect(
     useCallback(() => {
       const onBackPress = () => {
-        navigation.goBack(); // Go back to the previous screen
-        return true; // Indicate we handled the back press
+        handleBackPress();
+        return true; 
       };
       const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress);
       return () => subscription.remove();
@@ -39,7 +46,7 @@ const SearchContentsScreen = ({navigation}) => {
   return (
     <View style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
-      <Header navigation={navigation} />
+      <Header navigation={navigation} handleBackPress={handleBackPress} />
       <View style={{flex: 1}}>
         <Body navigation={navigation} />
       </View>

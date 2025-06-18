@@ -1,71 +1,67 @@
-import React, { useRef, useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {
   View,
-  Text,
-  Animated,
-  PanResponder,
   StyleSheet,
   Dimensions,
   useWindowDimensions,
   ScrollView,
   Pressable,
-  TouchableWithoutFeedback,
+  Text,
+  TouchableOpacity,
 } from "react-native";
 import RenderHTML from "react-native-render-html";
 import Colors from "../../themes/colors";
 import Fonts from "../../themes/font";
+import { GestureDetector, Gesture } from "react-native-gesture-handler";
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withSpring,
+  withTiming,
+  runOnJS,
+} from "react-native-reanimated";
 
 const { height } = Dimensions.get("window");
 const MAX_HEIGHT = height * 0.7;
 
 const Explanation = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const translateY = useRef(new Animated.Value(MAX_HEIGHT)).current;
+  const translateY = useSharedValue(MAX_HEIGHT);
   const { width } = useWindowDimensions();
 
   const openSheet = () => {
     setIsVisible(true);
-    Animated.spring(translateY, {
-      toValue: 0,
-      useNativeDriver: true,
-      damping: 20,
-    }).start();
+    translateY.value = withSpring(0, { damping: 20 });
   };
 
   const closeSheet = () => {
-    Animated.timing(translateY, {
-      toValue: MAX_HEIGHT,
-      duration: 200,
-      useNativeDriver: true,
-    }).start(() => setIsVisible(false));
+    translateY.value = withTiming(MAX_HEIGHT, { duration: 200 });
+    setTimeout(() => setIsVisible(false), 200);
   };
 
   useEffect(() => {
     global.openExplanationSheet = openSheet;
   }, []);
 
-  const panResponder = useRef(
-    PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
-      onMoveShouldSetPanResponder: () => true,
-      onPanResponderMove: (_, gesture) => {
-        if (gesture.dy > 0) {
-          translateY.setValue(gesture.dy);
-        }
-      },
-      onPanResponderRelease: (_, gesture) => {
-        if (gesture.dy > 100) {
-          closeSheet();
-        } else {
-          Animated.spring(translateY, {
-            toValue: 0,
-            useNativeDriver: true,
-            damping: 20,
-          }).start();
-        }
-      },
+  const dragGesture = Gesture.Pan()
+    .onUpdate((e) => {
+      if (e.translationY > 0) {
+        translateY.value = e.translationY;
+      }
     })
-  ).current;
+    .onEnd((e) => {
+      if (e.translationY > 100) {
+        runOnJS(closeSheet)();
+      } else {
+        translateY.value = withSpring(0, { damping: 20 });
+      }
+    });
+
+  const animatedStyle = useAnimatedStyle(() => {
+    return {
+      transform: [{ translateY: translateY.value }],
+    };
+  });
 
   const explanationHTML = {
     html: `
@@ -81,7 +77,7 @@ const Explanation = () => {
         <p><strong><sup>3</sup>&frasl;<sub>6</sub> + <sup>2</sup>&frasl;<sub>6</sub> = <sup>5</sup>&frasl;<sub>6</sub></strong></p>
         <p>So, the answer is <strong style="color: green;"><sup>5</sup>&frasl;<sub>6</sub></strong>.</p>
       </div>
-    `
+    `,
   };
 
   const tagsStyles = {
@@ -138,36 +134,34 @@ const Explanation = () => {
     span: {
       fontFamily: Fonts.primary,
     },
-  };  
+  };
 
   return (
     <>
       {isVisible && (
         <View style={StyleSheet.absoluteFill}>
-          {/* Tapping the overlay closes the sheet */}
           <Pressable style={styles.overlay} onPress={closeSheet} />
 
-          {/* Touchable content (prevents sheet closing when tapped) */}
-          <Animated.View
-            style={[styles.sheet, { transform: [{ translateY }] }]}
-          >
-            {/* Only drag from this handle */}
-            <View {...panResponder.panHandlers} style={styles.dragHandle} />
+          <Animated.View style={[styles.sheet, animatedStyle]}>
+            {/* Drag Handle with gesture */}
+            <GestureDetector gesture={dragGesture}>
+              <View style={styles.dragHandle} />
+            </GestureDetector>
 
-            {/* <Text style={styles.title}>Explanation</Text> */}
-
-            <ScrollView
-              style={styles.scrollArea}
-              contentContainerStyle={{ paddingBottom: 40 }}
-              showsVerticalScrollIndicator={true}
-              nestedScrollEnabled
-            >
-              <RenderHTML
-                contentWidth={width}
-                tagsStyles={tagsStyles}
-                source={explanationHTML}
-              />
-            </ScrollView>
+            <View style={{ flex: 1 }}>
+              <ScrollView
+                style={{ flex: 1 }}
+                contentContainerStyle={{ paddingBottom: 40 }}
+                showsVerticalScrollIndicator
+                nestedScrollEnabled
+              >
+                <RenderHTML
+                  contentWidth={width}
+                  tagsStyles={tagsStyles}
+                  source={explanationHTML}
+                />
+              </ScrollView>
+            </View>
           </Animated.View>
         </View>
       )}
@@ -188,6 +182,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     maxHeight: MAX_HEIGHT,
+    height: MAX_HEIGHT,
     backgroundColor: "#fff",
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
@@ -202,13 +197,14 @@ const styles = StyleSheet.create({
     borderRadius: 3,
     marginBottom: 20,
   },
-  title: {
-    fontSize: 20,
-    fontFamily: Fonts.bold || Fonts.primary,
-    color: Colors.darkText || "#000",
-    marginBottom: 15,
+  closeButton: {
+    position: "absolute",
+    top: 10,
+    right: 15,
+    zIndex: 10,
   },
-  scrollArea: {
-    flexGrow: 1,
+  closeText: {
+    fontSize: 22,
+    color: "#999",
   },
 });

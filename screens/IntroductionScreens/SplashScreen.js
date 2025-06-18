@@ -32,7 +32,7 @@ const Splash = ({navigation}) => {
 
   const NextScreen = () => {
     try {
-      navigation.replace('NoInternetConnectionScreen');
+      navigation.replace('SignuptwoScreen');
       } catch (error) {
         console.log("Navigation Error", error)
     }

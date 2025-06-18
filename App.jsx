@@ -2,6 +2,7 @@ import { StyleSheet } from 'react-native'
 import { NavigationContainer } from '@react-navigation/native'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 // INTRODUCTION SCREENS
 import Splash from './screens/IntroductionScreens/SplashScreen';
@@ -68,7 +69,8 @@ const Stack = createNativeStackNavigator();
 const App = () => {
 
   return (
-    <SafeAreaProvider>
+    <GestureHandlerRootView>
+      <SafeAreaProvider>
       <NavigationContainer>
         <Stack.Navigator initialRouteName='Splash' screenOptions={{headerShown: false, animation: 'fade', }}>
           {/* INTRODUCTION SCREENS */}
@@ -133,7 +135,8 @@ const App = () => {
           
         </Stack.Navigator>
       </NavigationContainer>
-    </SafeAreaProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   )
 }
 

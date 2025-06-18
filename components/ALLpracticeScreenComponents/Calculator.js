@@ -1,63 +1,62 @@
-import React, { useRef, useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
   TouchableOpacity,
-  Animated,
-  PanResponder,
   StyleSheet,
   Pressable,
   Dimensions,
 } from "react-native";
+import { Gesture, GestureDetector } from "react-native-gesture-handler";
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withSpring,
+  withTiming,
+  runOnJS,
+} from "react-native-reanimated";
 
 const Calculator = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const translateY = useRef(new Animated.Value(300)).current;
+  const translateY = useSharedValue(300);
 
   const [input, setInput] = useState('');
   const [result, setResult] = useState('');
 
-  // Open Sheet
   const openSheet = () => {
     setIsVisible(true);
-    Animated.spring(translateY, {
-      toValue: 0,
-      useNativeDriver: true,
-    }).start();
+    translateY.value = withSpring(0, { damping: 15, stiffness: 150 });
   };
 
-  // Close Sheet
   const closeSheet = () => {
-    Animated.timing(translateY, {
-      toValue: 300,
-      duration: 200,
-      useNativeDriver: true,
-    }).start(() => setIsVisible(false));
+    translateY.value = withTiming(300, { duration: 200 }, () => {
+      runOnJS(setIsVisible)(false);
+    });
   };
 
-  // Expose to global
   useEffect(() => {
     global.openCalculator = openSheet;
   }, []);
 
-  // PanResponder
-  const panResponder = useRef(
-    PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
-      onMoveShouldSetPanResponder: () => true,
-      onPanResponderMove: (_, gesture) => {
-        const newY = Math.max(0, gesture.dy);
-        translateY.setValue(newY);
-      },
-      onPanResponderRelease: (_, gesture) => {
-        if (gesture.dy > 100) {
-          closeSheet();
-        } else {
-          openSheet();
-        }
-      },
+  const dragGesture = Gesture.Pan()
+    .onUpdate((e) => {
+      if (e.translationY > 0) {
+        translateY.value = e.translationY;
+      }
     })
-  ).current;
+    .onEnd((e) => {
+      if (e.translationY > 100) {
+        runOnJS(closeSheet)();
+      } else {
+        translateY.value = withSpring(0, { damping: 15, stiffness: 100 });
+      }
+    });
+
+  const animatedStyle = useAnimatedStyle(() => {
+    return {
+      transform: [{ translateY: translateY.value }],
+    };
+  });
 
   const handlePress = (value) => {
     if (value === 'C') {
@@ -86,34 +85,32 @@ const Calculator = () => {
     <>
       {isVisible && (
         <Pressable style={styles.overlay} onPress={closeSheet}>
-          <Animated.View
-            {...panResponder.panHandlers}
-            style={[styles.bottomSheet, { transform: [{ translateY }] }]}
-          >
-            <View style={styles.dragHandle} />
+          <GestureDetector gesture={dragGesture}>
+            <Animated.View style={[styles.bottomSheet, animatedStyle]}>
+              <View style={styles.dragHandle} />
 
-            {/* Calculator Logic */}
-            <View style={{ width: '100%' }}>
-              <View style={styles.displayContainer}>
-                <Text style={styles.inputText}>{input}</Text>
-                <Text style={styles.resultText}>{result}</Text>
-              </View>
-
-              {buttons.map((row, rowIndex) => (
-                <View key={rowIndex} style={styles.row}>
-                  {row.map((btn) => (
-                    <TouchableOpacity
-                      key={btn}
-                      style={styles.button}
-                      onPress={() => handlePress(btn)}
-                    >
-                      <Text style={styles.buttonText}>{btn}</Text>
-                    </TouchableOpacity>
-                  ))}
+              <View style={{ width: '100%' }}>
+                <View style={styles.displayContainer}>
+                  <Text style={styles.inputText}>{input}</Text>
+                  <Text style={styles.resultText}>{result}</Text>
                 </View>
-              ))}
-            </View>
-          </Animated.View>
+
+                {buttons.map((row, rowIndex) => (
+                  <View key={rowIndex} style={styles.row}>
+                    {row.map((btn) => (
+                      <TouchableOpacity
+                        key={btn}
+                        style={styles.button}
+                        onPress={() => handlePress(btn)}
+                      >
+                        <Text style={styles.buttonText}>{btn}</Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                ))}
+              </View>
+            </Animated.View>
+          </GestureDetector>
         </Pressable>
       )}
     </>

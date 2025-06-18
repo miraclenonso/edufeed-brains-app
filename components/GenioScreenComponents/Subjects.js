@@ -13,7 +13,7 @@ const subjectsData = [
   { name: 'Economics', color: '#FEF9C3' }, // Soft yellow
   { name: 'Government', color: '#D1D5FB' }, // Soft purple
   { name: 'Account', color: '#F5D0FE' }, // Soft lavender
-  { name: 'Geography', color: '#BAE6FD' }, // Soft sky
+  { name: 'G', color: '#BAE6FD' }, // Soft sky
   { name: 'CRS', color: '#D9F99D' }, // Soft lime
 ];
 

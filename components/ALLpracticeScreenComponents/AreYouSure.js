@@ -1,63 +1,64 @@
-import React, { useRef, useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
   TouchableOpacity,
-  Animated,
-  PanResponder,
   StyleSheet,
   Pressable,
   Dimensions,
 } from "react-native";
 import Colors from "../../themes/colors";
 import Fonts from "../../themes/font";
+import { GestureDetector, Gesture } from "react-native-gesture-handler";
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withSpring,
+  withTiming,
+  runOnJS,
+} from "react-native-reanimated";
 
-const AreYouSure = ({navigation, clicked}) => {
+const AreYouSure = ({ navigation, clicked }) => {
   const [isVisible, setIsVisible] = useState(false);
-  const translateY = useRef(new Animated.Value(300)).current;
+  const translateY = useSharedValue(300);
 
   const openSheet = () => {
     setIsVisible(true);
-    Animated.spring(translateY, {
-      toValue: 0,
-      damping: 15,
-      useNativeDriver: true,
-    }).start();
+    translateY.value = withSpring(0, { damping: 15, stiffness: 100 });
   };
 
   const closeSheet = () => {
-    Animated.timing(translateY, {
-      toValue: 300,
-      duration: 200,
-      useNativeDriver: true,
-    }).start(() => setIsVisible(false));
+    translateY.value = withTiming(300, { duration: 200 });
+    setTimeout(() => setIsVisible(false), 200);
   };
 
   useEffect(() => {
     global.openConfirmation = openSheet;
   }, []);
 
-  const panResponder = useRef(
-    PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
-      onMoveShouldSetPanResponder: () => true,
-      onPanResponderMove: (_, gesture) => {
-        const newY = Math.max(0, gesture.dy);
-        translateY.setValue(newY);
-      },
-      onPanResponderRelease: (_, gesture) => {
-        if (gesture.dy > 100) {
-          closeSheet();
-        } else {
-          openSheet();
-        }
-      },
+  const dragGesture = Gesture.Pan()
+    .onUpdate((e) => {
+      if (e.translationY > 0) {
+        translateY.value = e.translationY;
+      }
     })
-  ).current;
+    .onEnd((e) => {
+      if (e.translationY > 100) {
+        runOnJS(closeSheet)();
+      } else {
+        translateY.value = withSpring(0, { damping: 15, stiffness: 100 });
+      }
+    });
+
+  const animatedStyle = useAnimatedStyle(() => {
+    return {
+      transform: [{ translateY: translateY.value }],
+    };
+  });
 
   const NextScreen = () => {
-    setTimeout(()=> navigation.navigate("ALLresultpreviewScreen") , 100);
-  }
+    setTimeout(() => navigation.navigate("ALLresultpreviewScreen"), 100);
+  };
 
   const handleYes = () => {
     closeSheet();
@@ -66,32 +67,40 @@ const AreYouSure = ({navigation, clicked}) => {
 
   const goBack = () => {
     navigation.replace("PracticeScreen");
-  }
+  };
 
   return (
     <>
       {isVisible && (
         <Pressable style={styles.overlay} onPress={closeSheet}>
-          <Animated.View
-            {...panResponder.panHandlers}
-            style={[styles.bottomSheet, { transform: [{ translateY }] }]}
-          >
-            <View style={styles.dragHandle} />
-
-            <Text style={styles.title}>{clicked == "Finish"? "Submit Answers?" : "Exit Practice?"}</Text>
-            <Text style={styles.subtitle}>
-              {clicked == "Finish"? "Are you sure you want to submit your answers? You won’t be able to change them afterward." : "You haven't finished this practice. Going back now will clear your progress. Are you sure you want to exit?" }
-            </Text>
-
-            <View style={styles.buttonRow}>
-              <TouchableOpacity style={styles.noButton} onPress={closeSheet}>
-                <Text style={styles.noText}>{clicked == "Finish"? "No" : "Stay"}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.yesButton} onPress={clicked == "Finish"? handleYes : goBack}>
-                <Text style={styles.yesText}>{clicked == "Finish"? "Yes, Submit" : "Exit Anyway"}</Text>
-              </TouchableOpacity>
-            </View>
-          </Animated.View>
+          <GestureDetector gesture={dragGesture}>
+            <Animated.View style={[styles.bottomSheet, animatedStyle]}>
+              <View style={styles.dragHandle} />
+              <Text style={styles.title}>
+                {clicked == "Finish" ? "Submit Answers?" : "Exit Practice?"}
+              </Text>
+              <Text style={styles.subtitle}>
+                {clicked == "Finish"
+                  ? "Are you sure you want to submit your answers? You won’t be able to change them afterward."
+                  : "You haven't finished this practice. Going back now will clear your progress. Are you sure you want to exit?"}
+              </Text>
+              <View style={styles.buttonRow}>
+                <TouchableOpacity style={styles.noButton} onPress={closeSheet}>
+                  <Text style={styles.noText}>
+                    {clicked == "Finish" ? "No" : "Stay"}
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.yesButton}
+                  onPress={clicked == "Finish" ? handleYes : goBack}
+                >
+                  <Text style={styles.yesText}>
+                    {clicked == "Finish" ? "Yes, Submit" : "Exit Anyway"}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </Animated.View>
+          </GestureDetector>
         </Pressable>
       )}
     </>
