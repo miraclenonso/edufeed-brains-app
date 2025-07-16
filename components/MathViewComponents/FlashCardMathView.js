@@ -39,7 +39,7 @@ export default function FlashCardMathView({ latex }) {
                 width: 100%;
                 height: 100%;
                 display: flex;
-                justify-content: flex-start;
+                justify-content: center;
                 align-items: center;
                 box-sizing: border-box;
               }
@@ -50,7 +50,7 @@ export default function FlashCardMathView({ latex }) {
                 overflow-y: visible !important;
                 font-size: 24px;
                 color: #ffffff;
-                text-align: left;
+                text-align: center;
                 -webkit-overflow-scrolling: touch;
                 white-space: normal !important;
                 word-break: keep-all !important;
@@ -59,10 +59,14 @@ export default function FlashCardMathView({ latex }) {
               mjx-container[jax="CHTML"][display="true"] {
                 display: inline-block !important;
                 width: 100% !important;
-                text-align: left;
+                text-align: center;
               }
               mjx-math {
                 white-space: normal !important;
+                text-align: center !important;
+              }
+              mjx-mtext {
+                text-align: center !important;
               }
             </style>
           </head>
