@@ -12,7 +12,7 @@ const SearchContentsScreen = ({navigation}) => {
   const handleBackPress = () => {
     Keyboard.dismiss(); 
     setTimeout(() => {
-      navigation.goBack(); 
+      navigation.navigate("HomeScreen");
     }, 100); 
   };
 

@@ -8,7 +8,9 @@ import styles from '../../styles/NotificationScreenStyles/ViewNotificationStyles
 import changeNavigationBarColor from 'react-native-navigation-bar-color'
 import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
-const ViewNotificationScreen = ({navigation}) => {
+const ViewNotificationScreen = ({navigation, route}) => {
+
+  const { title, message, image_url, created_at } = route.params;
 
   useFocusEffect(
   useCallback(() => {
@@ -41,7 +43,7 @@ const ViewNotificationScreen = ({navigation}) => {
     <View style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
       <Header navigation={navigation}/>
-      <Body/>
+      <Body title={title} message={message} image_url={image_url} created_at={created_at} />
     </View>
   )
 }

@@ -7,7 +7,18 @@ import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-nat
 
  const Color = Colors.orangespecial;
  
-const Body = ({navigation}) => {
+const Body = ({
+  navigation, 
+  score, 
+  timeTaken, 
+  attempted, 
+  skipped, 
+  questionsList, 
+  selectedOptions, 
+  topicBreakdown, 
+  timeData 
+}) => {
+
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const progressAnim = useRef(new Animated.Value(0)).current;
   const scaleAnim = useRef(new Animated.Value(0.9)).current;
@@ -15,13 +26,19 @@ const Body = ({navigation}) => {
   const circleProgressAnim = useRef(new Animated.Value(0)).current;
 
   // ✅ Replace these values when needed
-  const correctAnswers = 50;
-  const attemptedQuestions = 47;
+  const correctAnswers = score;
+  const incorrect = 40-score;
 
   const accuracyPercentage =
-    attemptedQuestions > 0
-      ? Math.round((attemptedQuestions / correctAnswers) * 100)
+    score > 0
+      ? Math.round((score / 40) * 100)
       : 0;
+
+  const formatTime = (seconds) => {
+    const min = Math.floor(seconds / 60).toString().padStart(2, '0');
+    const sec = (seconds % 60).toString().padStart(2, '0');
+    return `${min}:${sec}`;
+  };
 
   useEffect(() => {
     Animated.parallel([
@@ -70,7 +87,11 @@ const Body = ({navigation}) => {
   });
 
   const handleClick =()=> {
-    navigation.navigate("ALLsolutionScreen");
+    navigation.navigate("ALLsolutionScreen", {
+      questionsList: questionsList,
+      selectedOptions: selectedOptions,
+      timeData: timeData,
+    });
   };
 
   return (
@@ -79,19 +100,19 @@ const Body = ({navigation}) => {
 
       <Animated.View style={[styles.metricsGrid, { transform: [{ scale: scaleAnim }] }]}>
         <View style={styles.metricCard}>
-          <Text style={styles.metricValue}>{correctAnswers} / 50</Text>
+          <Text style={styles.metricValue}>{correctAnswers} / 40</Text>
           <Text style={styles.metricLabel}>Score</Text>
         </View>
         <View style={styles.metricCard}>
-          <Text style={styles.metricValue}>12:30</Text>
+          <Text style={styles.metricValue}>{formatTime(timeTaken)}</Text>
           <Text style={styles.metricLabel}>Time Taken</Text>
         </View>
         <View style={styles.metricCard}>
-          <Text style={styles.metricValue}>{attemptedQuestions}</Text>
+          <Text style={styles.metricValue}>{attempted}</Text>
           <Text style={styles.metricLabel}>Attempted</Text>
         </View>
         <View style={styles.metricCard}>
-          <Text style={styles.metricValue}>{50 - attemptedQuestions}</Text>
+          <Text style={styles.metricValue}>{skipped}</Text>
           <Text style={styles.metricLabel}>Skipped</Text>
         </View>
       </Animated.View>
@@ -104,12 +125,12 @@ const Body = ({navigation}) => {
             <Text style={styles.accuracyLabel}>Correct</Text>
           </View>
           <View style={styles.accuracyItem}>
-            <Text style={styles.accuracyValue}>{50 - correctAnswers}</Text>
+            <Text style={styles.accuracyValue}>{incorrect}</Text>
             <Text style={styles.accuracyLabel}>Incorrect</Text>
           </View>
           <View style={styles.accuracyItem}>
             <CircularProgress
-              value={90}
+              value={accuracyPercentage}
               radius={25}
               progressValueColor={Color}
               activeStrokeColor={Color}
@@ -128,18 +149,14 @@ const Body = ({navigation}) => {
 
       <Text style={styles.sectionTitle}>Topic Breakdown</Text>
       <View style={styles.topicContainer}>
-        <View style={styles.topicCard}>
-          <Text style={styles.topicText}>Organic Chemistry</Text>
-          <Text style={styles.topicPercent}>4/5 (80%)</Text>
+      {topicBreakdown.map((topicItem, i) => (
+        <View key={i} style={styles.topicCard}>
+          <Text style={styles.topicText}>{topicItem.topic}</Text>
+          <Text style={styles.topicPercent}>
+            {topicItem.correct}/{topicItem.total} ({topicItem.percentage}%)
+          </Text>
         </View>
-        <View style={styles.topicCard}>
-          <Text style={styles.topicText}>Electrolysis</Text>
-          <Text style={styles.topicPercent}>8/8 (100%)</Text>
-        </View>
-        <View style={styles.topicCard}>
-          <Text style={styles.topicText}>Acids & Bases</Text>
-          <Text style={styles.topicPercent}>3/5 (60%)</Text>
-        </View>
+      ))}
       </View>
 
       <View style={styles.buttonContainer}>

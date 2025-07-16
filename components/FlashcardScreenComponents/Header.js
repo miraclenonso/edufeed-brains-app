@@ -1,12 +1,20 @@
-import { Image, Pressable, StyleSheet, Text, View, Animated } from 'react-native'
-import React, { useRef } from 'react'
+import {
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  Animated,
+} from 'react-native'
+import React, { useState, useRef } from 'react'
 import Fonts from '../../themes/font'
 import Colors from '../../themes/colors'
-import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen'
-
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen'
 
 const Header = ({ navigation }) => {
-
   const scaleAnim = useRef(new Animated.Value(1)).current
 
   const onPressIn = () => {
@@ -29,12 +37,7 @@ const Header = ({ navigation }) => {
     <View>
       <View style={styles.allsections}>
         <View style={styles.sectionOne}>
-          <Pressable onPress={() => {
-            if (navigation.canGoBack()) {
-              navigation.goBack();
-            } else {
-              navigation.navigate('HomeScreen');
-            }}}>
+          <Pressable onPress={() => navigation.goBack()}>
             <Image
               style={styles.iconUI}
               source={require('../../images/arrow-left.png')}
@@ -44,9 +47,23 @@ const Header = ({ navigation }) => {
             <Text style={styles.txtOneUI}>Flash Cards</Text>
           </View>
         </View>
-        
-      </View>
 
+        {/* Animated Forum Button */}
+        <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
+          <Pressable
+            onPressIn={onPressIn}
+            onPressOut={onPressOut}
+            onPress={() => global.openConfirmation?.()}
+            style={styles.sectionTwo}
+          >
+            <Text style={styles.txtTwoUI}>Options</Text>
+            <Image
+              style={styles.dropdowniconUI}
+              source={require('../../images/caret-down.png')}
+            />
+          </Pressable>
+        </Animated.View>
+      </View>
     </View>
   )
 }
@@ -70,6 +87,29 @@ const styles = StyleSheet.create({
     display: 'flex',
     flexDirection: 'row',
     alignItems: 'center',
+  },
+  dropdowniconUI: {
+    height: wp('6%'),
+    width: wp('6%'),
+    tintColor: 'white',
+    resizeMode: 'contain',
+  },
+  sectionTwo: {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Colors.fontprimary,
+    width: wp('23%'),
+    paddingVertical: 1.5,
+    borderRadius: 8,
+  },
+  txtTwoUI: {
+    color: 'white',
+    fontFamily: Fonts.secondary,
+    fontSize: wp('3.5%'),
+    marginLeft: wp('3%'),
+    paddingVertical: 3.5,
   },
   allsections: {
     display: 'flex',

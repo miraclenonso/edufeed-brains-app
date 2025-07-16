@@ -1,13 +1,24 @@
-import { StyleSheet, Text, View, Image, Pressable, ScrollView } from 'react-native'
-import React, { useState } from 'react'
-import Fonts from '../../themes/font'
-import Colors from '../../themes/colors'
-import { widthPercentageToDP as wp } from 'react-native-responsive-screen'
+import { StyleSheet, Text, View, Image, Pressable, ScrollView } from 'react-native';
+import React, { useState, useRef, useEffect } from 'react';
+import Fonts from '../../themes/font';
+import Colors from '../../themes/colors';
+import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 
 const Header2 = ({ totalQuestions = 40, onQuestionSelect, selected = 1, open }) => {
+  const scrollRef = useRef(null);
+
   const handleSelect = (num) => {
     onQuestionSelect?.(num);
   };
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTo({
+        x: (selected - 1) * (wp("9%") + wp("3.2%")),
+        animated: true,
+      });
+    }
+  }, [selected]);
 
   const renderQuestionIndicators = () => {
     const circles = [];
@@ -31,7 +42,12 @@ const Header2 = ({ totalQuestions = 40, onQuestionSelect, selected = 1, open }) 
 
   return (
     <View style={styles.main}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.subMainOne}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={styles.subMainOne}
+        ref={scrollRef}
+      >
         {renderQuestionIndicators()}
       </ScrollView>
       <Pressable onPress={open} style={styles.subMainTwo}>
@@ -41,7 +57,7 @@ const Header2 = ({ totalQuestions = 40, onQuestionSelect, selected = 1, open }) 
   );
 };
 
-export default Header2
+export default Header2;
 
 const styles = StyleSheet.create({
   main: {
@@ -76,4 +92,4 @@ const styles = StyleSheet.create({
     fontSize: wp("4.5%"),
     fontFamily: Fonts.secondary,
   },
-})
+});

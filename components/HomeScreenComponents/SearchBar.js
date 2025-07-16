@@ -31,7 +31,7 @@ const SearchBar = ({navigation}) => {
 
   return (
     <View style={styles.mainUI}>
-      <Pressable onPress={()=> navigation.navigate("SearchContentsScreen")} style={styles.searchUI}>
+      <Pressable onPress={()=> navigation.replace("SearchContentsScreen")} style={styles.searchUI}>
         <View>
           <Text style={styles.txtUI}>{displayText}|</Text>
         </View>

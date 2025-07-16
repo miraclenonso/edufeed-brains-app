@@ -3,16 +3,11 @@ import {
   View,
   StyleSheet,
   Dimensions,
-  useWindowDimensions,
-  ScrollView,
   Pressable,
-  Text,
-  TouchableOpacity,
 } from "react-native";
-import RenderHTML from "react-native-render-html";
-import Colors from "../../themes/colors";
-import Fonts from "../../themes/font";
+import { WebView } from "react-native-webview";
 import { GestureDetector, Gesture } from "react-native-gesture-handler";
+import ShimmerLoading from "./ShimmerLoading";
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -24,12 +19,13 @@ import Animated, {
 const { height } = Dimensions.get("window");
 const MAX_HEIGHT = height * 0.7;
 
-const Explanation = () => {
+const Explanation = ({ questionsList, index }) => {
   const [isVisible, setIsVisible] = useState(false);
+  const [isWebViewLoading, setIsWebViewLoading] = useState(true);
   const translateY = useSharedValue(MAX_HEIGHT);
-  const { width } = useWindowDimensions();
 
   const openSheet = () => {
+    setIsWebViewLoading(true);
     setIsVisible(true);
     translateY.value = withSpring(0, { damping: 20 });
   };
@@ -41,7 +37,7 @@ const Explanation = () => {
 
   useEffect(() => {
     global.openExplanationSheet = openSheet;
-  }, []);
+  }, [index]);
 
   const dragGesture = Gesture.Pan()
     .onUpdate((e) => {
@@ -63,78 +59,98 @@ const Explanation = () => {
     };
   });
 
-  const explanationHTML = {
-    html: `
-      <div style="text-align: justify;">
-        <p><strong>Problem:</strong> What is <span style="color: blue;"><sup>1</sup>&frasl;<sub>2</sub> + <sup>1</sup>&frasl;<sub>3</sub></span>?</p>
-        <p>To add fractions with different denominators, we need to find a <strong>common denominator</strong>.</p>
-        <p>The denominators are 2 and 3. The <strong>Least Common Denominator (LCD)</strong> of 2 and 3 is 6.</p>
-        <p>Convert both fractions to have 6 as the denominator:</p>
-        <ul>
-          <li><sup>1</sup>&frasl;<sub>2</sub> = <sup>3</sup>&frasl;<sub>6</sub></li>
-          <li><sup>1</sup>&frasl;<sub>3</sub> = <sup>2</sup>&frasl;<sub>6</sub></li>
-        </ul>
-        <p><strong><sup>3</sup>&frasl;<sub>6</sub> + <sup>2</sup>&frasl;<sub>6</sub> = <sup>5</sup>&frasl;<sub>6</sub></strong></p>
-        <p>So, the answer is <strong style="color: green;"><sup>5</sup>&frasl;<sub>6</sub></strong>.</p>
-      </div>
-    `,
-  };
+  const explanationHTML = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Explanation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9fbfc;
+      color: #333;
+      padding: 24px;
+      line-height: 1.7;
+      font-size: 16px;
+    }
 
-  const tagsStyles = {
-    body: {
-      color: Colors.fontprimary,
-      fontSize: 16,
-      lineHeight: 26,
-      fontFamily: Fonts.primary,
-      paddingHorizontal: 4,
-    },
-    p: {
-      marginBottom: 14,
-      fontSize: 16,
-      lineHeight: 26,
-      fontFamily: Fonts.primary,
-      backgroundColor: Colors.bgsecondary,
-      borderRadius: 5,
-      padding: 5,
-    },
-    strong: {
-      fontWeight: "bold",
-      color: Colors.fontprimary,
-    },
-    em: {
-      fontStyle: "italic",
-      color: Colors.secondaryText || "#555",
-    },
-    ul: {
-      paddingLeft: 18,
-      marginBottom: 14,
-    },
-    li: {
-      marginBottom: 8,
-      fontSize: 16,
-      lineHeight: 26,
-      fontFamily: Fonts.primary,
-    },
-    h2: {
-      fontSize: 20,
-      lineHeight: 28,
-      fontWeight: "bold",
-      color: Colors.fontprimary,
-      marginTop: 20,
-      marginBottom: 10,
-    },
-    h3: {
-      fontSize: 18,
-      lineHeight: 26,
-      fontWeight: "600",
-      color: Colors.fontprimary,
-      marginTop: 18,
-      marginBottom: 8,
-    },
-    span: {
-      fontFamily: Fonts.primary,
-    },
-  };
+    h1, h2, h3 {
+      color: #E97051;
+      font-weight: 600;
+    }
+
+    h1 { font-size: 28px; }
+    h2 { font-size: 24px; margin-top: 28px; }
+    h3 { font-size: 20px; margin-top: 20px; }
+
+    p {
+      margin: 16px 0;
+      font-size: 16px;
+    }
+
+    .math-block {
+      background: #eef3fa;
+      border-left: 4px solid #E97051;
+      padding: 12px 16px;
+      margin: 20px 0;
+      font-size: 18px;
+      overflow-x: auto;
+    }
+
+    .note {
+      background: #fff8e1;
+      border-left: 4px solid #ffc107;
+      padding: 10px 14px;
+      margin: 20px 0;
+      color: #795548;
+      font-style: italic;
+    }
+
+    pre {
+      background: #f4f4f4;
+      padding: 10px;
+      overflow-x: auto;
+      font-size: 15px;
+      border-left: 4px solid #2196F3;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f0f0f0;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      margin: 16px 0;
+    }
+
+    strong {
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  ${questionsList[index]?.explanation || "<p>No explanation provided.</p>"}
+</body>
+</html>
+`;
 
   return (
     <>
@@ -143,25 +159,23 @@ const Explanation = () => {
           <Pressable style={styles.overlay} onPress={closeSheet} />
 
           <Animated.View style={[styles.sheet, animatedStyle]}>
-            {/* Drag Handle with gesture */}
             <GestureDetector gesture={dragGesture}>
               <View style={styles.dragHandle} />
             </GestureDetector>
 
-            <View style={{ flex: 1 }}>
-              <ScrollView
-                style={{ flex: 1 }}
-                contentContainerStyle={{ paddingBottom: 40 }}
-                showsVerticalScrollIndicator
-                nestedScrollEnabled
-              >
-                <RenderHTML
-                  contentWidth={width}
-                  tagsStyles={tagsStyles}
-                  source={explanationHTML}
-                />
-              </ScrollView>
-            </View>
+            {isWebViewLoading && <ShimmerLoading />}
+
+            <WebView
+              originWhitelist={["*"]}
+              source={{ html: explanationHTML }}
+              style={{ height: isWebViewLoading? 0 : MAX_HEIGHT - 100, marginHorizontal: 20 }}
+              onLoadEnd={() => setIsWebViewLoading(false)}
+              key={`explanation-${index}`}
+              nestedScrollEnabled
+              showsVerticalScrollIndicator
+              javaScriptEnabled={true}
+              domStorageEnabled={true}
+            />
           </Animated.View>
         </View>
       )}
@@ -182,29 +196,17 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     maxHeight: MAX_HEIGHT,
-    height: MAX_HEIGHT,
     backgroundColor: "#fff",
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
-    paddingHorizontal: 30,
-    paddingTop: 20,
+    overflow: "hidden",
   },
   dragHandle: {
     alignSelf: "center",
-    width: 50,
-    height: 6,
+    width: 70,
+    height: 7,
     backgroundColor: "#ccc",
     borderRadius: 3,
-    marginBottom: 20,
-  },
-  closeButton: {
-    position: "absolute",
-    top: 10,
-    right: 15,
-    zIndex: 10,
-  },
-  closeText: {
-    fontSize: 22,
-    color: "#999",
+    marginVertical: 12,
   },
 });

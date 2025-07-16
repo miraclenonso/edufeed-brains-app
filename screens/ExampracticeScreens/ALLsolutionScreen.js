@@ -1,20 +1,26 @@
-import { StatusBar, View, StyleSheet, ScrollView, BackHandler } from 'react-native'
-import React, { useCallback } from 'react'
-import { useFocusEffect } from '@react-navigation/native'
-import Colors from '../../themes/colors'
-import Header from '../../components/ALLsolutionScreenComponents/Header'
-import changeNavigationBarColor from 'react-native-navigation-bar-color'
-import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-native-responsive-screen";
-import PreviousNext from '../../components/ALLsolutionScreenComponents/PreviousNext'
-import Explanation from '../../components/ALLsolutionScreenComponents/Explanation'
+import { StatusBar, View, StyleSheet, ScrollView, BackHandler } from 'react-native';
+import React, { useCallback, useState } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
+import Colors from '../../themes/colors';
+import Header from '../../components/ALLsolutionScreenComponents/Header';
+import changeNavigationBarColor from 'react-native-navigation-bar-color';
+import { widthPercentageToDP as wp } from "react-native-responsive-screen";
+import PreviousNext from '../../components/ALLsolutionScreenComponents/PreviousNext';
+import Header2 from '../../components/ALLsolutionScreenComponents/Header2';
+import QuestionAnswer from '../../components/ALLsolutionScreenComponents/QuestionAnswer';
+import Explanation from '../../components/ALLsolutionScreenComponents/Explanation';
 
-const ALLsolutionScreen = ({navigation}) => {
+const ALLsolutionScreen = ({ navigation, route }) => {
+  const { questionsList, selectedOptions, timeData } = route.params;
+
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [score, setScore] = useState(0);
 
   useFocusEffect(
     useCallback(() => {
       const setNavBarColor = async () => {
         try {
-          await changeNavigationBarColor(Colors.bgprimary, false); // Or whatever color Home should have
+          await changeNavigationBarColor(Colors.bgprimary, false);
         } catch (error) {
           console.log('Failed to set navigation bar color:', error);
         }
@@ -24,41 +30,72 @@ const ALLsolutionScreen = ({navigation}) => {
     }, [])
   );
 
-  //FOR MOVING BACK
-
   useFocusEffect(
     useCallback(() => {
       const onBackPress = () => {
-        navigation.goBack(); // Go back to the previous screen
-        return true; // Indicate we handled the back press
+        navigation.goBack();
+        return true;
       };
       const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress);
       return () => subscription.remove();
     }, [navigation])
   );
 
+  const handleNext = () => {
+    if (currentQuestionIndex < questionsList.length - 1) {
+      setCurrentQuestionIndex((prev) => prev + 1);
+    }
+  };
+
+  const handlePrevious = () => {
+    if (currentQuestionIndex > 0) {
+      setCurrentQuestionIndex((prev) => prev - 1);
+    }
+  };
+
   return (
     <View style={styles.mainBG}>
-      <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
-      <View style={{flex: 1}}>
-        <Header navigation={navigation}/>
-        <ScrollView contentContainerStyle={{paddingBottom: 40}} showsVerticalScrollIndicator={false}>
-          {/* Body */}
-          <PreviousNext/>
+      <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"} />
+      <View style={{ flex: 1 }}>
+        <Header navigation={navigation} />
+        <Header2
+          totalQuestions={questionsList.length}
+          selected={currentQuestionIndex + 1}
+          onQuestionSelect={(index) => setCurrentQuestionIndex(index - 1)}
+        />
+        <ScrollView contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
+          <QuestionAnswer
+            questionsList={questionsList}
+            index={currentQuestionIndex}
+            score={score}
+            selectedOptions={selectedOptions}
+            setSelectedOptions={() => {}}
+            setScore={() => {}}
+            timeData={timeData}
+          />
         </ScrollView>
       </View>
-      <Explanation/>
+      <PreviousNext
+        onNext={handleNext}
+        onPrevious={handlePrevious}
+        currentIndex={currentQuestionIndex + 1}
+        totalQuestions={questionsList.length}
+      />
+      <Explanation
+        questionsList={questionsList}
+        index={currentQuestionIndex}
+      />
     </View>
-  )
-}
+  );
+};
 
 export default ALLsolutionScreen;
 
 const styles = StyleSheet.create({
   mainBG: {
-        flex: 1,
-        backgroundColor: Colors.bgprimary,
-        paddingTop: wp("1.5%"),
-        paddingHorizontal: wp("6%"),
-    },
-})
+    flex: 1,
+    backgroundColor: Colors.bgprimary,
+    paddingTop: wp("1.5%"),
+    paddingHorizontal: wp("6%"),
+  },
+});

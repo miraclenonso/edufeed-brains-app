@@ -47,19 +47,33 @@ const Body = ({
     }).start();
   };
 
+  const getTableNameFromSubject = (subject) => {
+    return `utme_${subject.toLowerCase().replace(/\s+/g, '_')}_questions`;
+  };
+
   const handleClick = () => {
     const subjectsArray = selectedSubjects;
   
+    let reorderedSubjects;
+  
     if (subjectsArray.length === 1) {
-      navigation.navigate("ALLpracticeScreen");
+      reorderedSubjects = subjectsArray;
     } else {
-      const reorderedSubjects = [
+      reorderedSubjects = [
         "English Language",
         ...subjectsArray.filter(subj => subj.toLowerCase() !== "english language"),
       ];
-      navigation.navigate("ALL2practiceScreen", { selectedSubjects: reorderedSubjects });
     }
-  };
+
+    const tableNames = reorderedSubjects.map(getTableNameFromSubject);
+  
+    navigation.navigate("PreparingQuestionsScreen", {
+      selectedSubjects: reorderedSubjects,
+      mode: mode,
+      time: time,
+      tableNames: tableNames,
+    });
+  };  
   
 
   return (

@@ -4,7 +4,7 @@ import LinearGradient from 'react-native-linear-gradient'
 import Colors from '../../themes/colors'
 import Fonts from '../../themes/font'
 import LottieView from 'lottie-react-native'
-import FastImage from 'react-native-fast-image'
+import FastImage from '@d11/react-native-fast-image'
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen'
 import { noteSearchData } from '../../data/noteSearchData'
 

@@ -4,9 +4,8 @@ import { useFocusEffect } from '@react-navigation/native';
 import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Colors from '../../themes/colors'
 import LottieView from 'lottie-react-native';
-import SplashScreen from 'react-native-splash-screen';
 import changeNavigationBarColor from 'react-native-navigation-bar-color';
-
+import { checkSessionAndRedirect } from '../../utils/Authentication/checkSessionAndRedirect';
 
 const Splash = ({navigation}) => {
 
@@ -14,7 +13,7 @@ const Splash = ({navigation}) => {
   useCallback(() => {
     const setNavBarColor = async () => {
       try {
-        await changeNavigationBarColor(Colors.bgprimary, false); // Or whatever color Home should have
+        await changeNavigationBarColor("#020202", false); // Or whatever color Home should have
       } catch (error) {
         console.log('Failed to set navigation bar color:', error);
       }
@@ -22,37 +21,16 @@ const Splash = ({navigation}) => {
 
     setNavBarColor();
   }, [])
-);
+); 
 
-  const holdTimer = useRef(null);
-
-  const startTimer = () => {
-    holdTimer.current = setTimeout( () => {NextScreen()}, 3000);
-  };
-
-  const NextScreen = () => {
-    try {
-      navigation.replace('SignuptwoScreen');
-      } catch (error) {
-        console.log("Navigation Error", error)
-    }
-  };
-
-  useEffect( ()=> {
-    SplashScreen.hide();
-    startTimer();
-
-    return () => {
-      if (holdTimer.current) {
-        clearTimeout(holdTimer.current);
-      };
-    };
-  }, []);
+useEffect(() => {
+  checkSessionAndRedirect(navigation);
+}, []);
 
 
   return (
     <View style={styles.bg}>
-      <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
+      <StatusBar backgroundColor="#020202" barStyle={"light-content"}/>
       <View style={styles.bg1}>
         <Image style={styles.imglogo} source={require('../../images/eblogoo.png')} />
       </View>
@@ -91,7 +69,7 @@ const styles = StyleSheet.create({
       marginTop: hp('12%'),
     },
     lot: {
-      height: hp('12%'),
+      height: wp('12%'),
       width: wp('12%'),
       marginTop: hp('3%')
     }

@@ -7,38 +7,7 @@ import Fonts from '../../themes/font';
 import BouncyCheckbox from "react-native-bouncy-checkbox";
 import changeNavigationBarColor from 'react-native-navigation-bar-color';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
-import { signUpWithGoogle, type GoogleCredential } from 'react-native-credentials-manager';
-import supabase from '../../supabase/supabase';
-
-const WEB_CLIENT_ID =
-  '631047687699-a53cr2raghsieg37rq3kv82qkg53320e.apps.googleusercontent.com';
-
-const registerWithGoogleOnAndroid = async (): Promise<GoogleCredential | null> => {
-  if (Platform.OS !== 'android') {
-    console.warn('Google Sign-In is only available on Android.');
-    return null;
-  }
-
-  try {
-    const credential = await signUpWithGoogle({
-      serverClientId: WEB_CLIENT_ID,
-      autoSelectEnabled: false,
-      nonce: 'OPTIONAL_NONCE_FOR_SECURITY',
-    });
-
-    if (credential.type === 'google-signin') {
-      const { id, idToken, displayName } = credential;
-      console.log('✅ Google Sign-In successful:', { id, idToken, displayName });
-      return credential;
-    } else {
-      console.warn('Unexpected credential type:', credential.type);
-      return null;
-    }
-  } catch (error) {
-    console.error('❌ Google Sign-In failed:', error);
-    return null;
-  }
-};
+import { handleGoogleSignIn } from '../../utils/Authentication/googleSignIn.js';
 
 const SignuponeScreen = ({ navigation }) => {
   useFocusEffect(
@@ -65,11 +34,7 @@ const SignuponeScreen = ({ navigation }) => {
 
   const nextScreen = () => {
     if (isChecked) {
-      try {
-        handleGoogleSignIn();
-      } catch (error) {
-        console.log("Navigation Error", error);
-      }
+      handleGoogleSignIn({ navigation, setLoading, setIdToken });
     } else {
       ShowToast();
     }
@@ -105,38 +70,6 @@ const SignuponeScreen = ({ navigation }) => {
       toValue: 1,
       useNativeDriver: true,
     }).start();
-  };
-
-  // ✅ Google Sign-In + Supabase Auth
-  const handleGoogleSignIn = async () => {
-    setLoading(true);
-    try {
-      const result = await registerWithGoogleOnAndroid();
-      if (result?.idToken) {
-        setIdToken(result.idToken);
-        ToastAndroid.show(`Welcome ${result.displayName || 'User'}!`, ToastAndroid.SHORT);
-
-        // ✅ Sign in to Supabase with Google ID Token
-        const { error } = await supabase.auth.signInWithIdToken({
-          provider: 'google',
-          token: result.idToken,
-        });
-
-        if (error) {
-          console.log("Supabase Sign-In Error:", error.message);
-          ToastAndroid.show('We couldn’t sign you in. Please check your connection and try again.', ToastAndroid.SHORT);
-        } else {
-          navigation.replace('SignuptwoScreen');
-        }
-      } else {
-        ToastAndroid.show('We couldn’t sign you in. Please check your connection and try again.', ToastAndroid.LONG);
-      }
-    } catch (e) {
-      console.error('Google Sign-In Error:', e);
-      ToastAndroid.show('We couldn’t sign you in. Please check your connection and try again.', ToastAndroid.LONG);
-    } finally {
-      setLoading(false);
-    }
   };
 
   return (

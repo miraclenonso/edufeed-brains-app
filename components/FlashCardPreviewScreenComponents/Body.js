@@ -1,282 +1,205 @@
-import { StyleSheet, Text, View, Pressable, Image, Animated, TouchableOpacity, FlatList } from 'react-native'
-import React, { useState, useRef } from 'react'
+import { StyleSheet, Text, View, Pressable, Image, Animated, TouchableOpacity, FlatList } from 'react-native';
+import React, { useState, useRef } from 'react';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
-import Modal from 'react-native-modal'
+import Modal from 'react-native-modal';
+import {
+  utmeSubjects,
+  utmeTopicsBySubject,
+  utmeQuestionCategories
+} from '../../utils/FlashCards/flashcardDataUTME';
+import {
+  handleConfirmSubject,
+  handleConfirmTopic,
+  handleConfirmQuestion
+} from '../../utils/FlashCards/flashcardHandlers';
 
-const Body = ({navigation, subject, setSubject, topic, setTopic, question, setQuestion}) => {
+const Body = ({ navigation, subject, setSubject, topic, setTopic, question, setQuestion }) => {
+  const utmetopics = utmeTopicsBySubject[subject] || utmeTopicsBySubject.default;
 
-    const scaleAnim = useRef(new Animated.Value(1)).current;
-    
-      const onPressIn = () => {
-        Animated.spring(scaleAnim, {
-          toValue: 0.95,
-          useNativeDriver: true,
-        }).start();
-      };
-    
-      const onPressOut = () => {
-        Animated.spring(scaleAnim, {
-          toValue: 1,
-          friction: 3,
-          tension: 40,
-          useNativeDriver: true,
-        }).start();
-      };
+  const scaleAnim = useRef(new Animated.Value(1)).current;
 
-      const nextScreen = () => {
-        navigation.navigate("FlashcardScreen");
-      }
+  const onPressIn = () => {
+    Animated.spring(scaleAnim, {
+      toValue: 0.95,
+      useNativeDriver: true,
+    }).start();
+  };
 
-    const utmesubjects = [
-        { id: 'English Language', label: 'English Language' },
-        { id: 'Mathematics', label: 'Mathematics' },
-        { id: 'Biology', label: 'Biology' },
-        { id: 'Chemistry', label: 'Chemistry' },
-        { id: 'Physics', label: 'Physics' },
-        { id: 'Literature in English', label: 'Literature in English' },
-        { id: 'Government', label: 'Government' },
-        { id: 'CRS', label: 'CRS' },
-        { id: 'IRS', label: 'IRS' },
-        { id: 'Commerce', label: 'Commerce' },
-        { id: 'Accounting', label: 'Accounting' },
-        { id: 'Economics', label: 'Economics' },
-        { id: 'Geography', label: 'Geography' },
-        { id: 'Agricultural Science', label: 'Agricultural Science' },
-    ];  
+  const onPressOut = () => {
+    Animated.spring(scaleAnim, {
+      toValue: 1,
+      friction: 3,
+      tension: 40,
+      useNativeDriver: true,
+    }).start();
+  };
 
-    let utmetopics = [];
+  const subjectTableMap = {
+    "English Language": "flashcards_utme_english",
+    "Mathematics": "flashcards_utme_mathematics",
+    "Biology": "flashcards_utme_biology",
+    "Chemistry": "flashcards_utme_chemistry",
+    "Physics": "flashcards_utme_physics",
+    "Literature in English": "flashcards_utme_literature",
+    "Government": "flashcards_utme_government",
+    "CRS": "flashcards_utme_crs",
+    "IRS": "flashcards_utme_irs",
+    "Commerce": "flashcards_utme_commerce",
+    "Accounting": "flashcards_utme_accounting",
+    "Economics": "flashcards_utme_economics",
+    "Geography": "flashcards_utme_geography",
+    "Agricultural Science": "flashcards_utme_agriculture",
+  };
 
-    if (subject === "English Language") {
-        utmetopics = [
-            { id: 'Comprehension', label: 'Comprehension' },
-            { id: 'Lexis and Structure', label: 'Lexis and Structure' },
-            { id: 'Oral English', label: 'Oral English' },
-            { id: 'Summary', label: 'Summary' },
-        ];
-    } else if (subject === "Chemistry") {
-        utmetopics = [
-            { id: 'Atomic Structure', label: 'Atomic Structure' },
-            { id: 'Periodic Table', label: 'Periodic Table' },
-            { id: 'Chemical Bonding', label: 'Chemical Bonding' },
-            { id: 'Organic Chemistry', label: 'Organic Chemistry' },
-        ];
-    } else if (subject === "Biology") {
-        utmetopics = [
-            { id: 'Cell Structure', label: 'Cell Structure' },
-            { id: 'Reproduction', label: 'Reproduction' },
-            { id: 'Ecology', label: 'Ecology' },
-            { id: 'Evolution', label: 'Evolution' },
-        ];
-    } else if (subject === "Mathematics") {
-        utmetopics = [
-            { id: 'Algebra', label: 'Algebra' },
-            { id: 'Geometry', label: 'Geometry' },
-            { id: 'Statistics', label: 'Statistics' },
-            { id: 'Trigonometry', label: 'Trigonometry' },
-        ];
-    } else {
-        utmetopics = [
-            { id: 'General Topic 1', label: 'General Topic 1' },
-            { id: 'General Topic 2', label: 'General Topic 2' },
-        ];
-    }
+  const nextScreen = () => {
+    const tableName = subjectTableMap[subject];
+    navigation.navigate("FlashcardScreen", {
+      tableName,
+      subject,
+      topic,
+      questionCount: question,
+    });
+  };
 
-    const questioncategories = [
-      { id: '5', label: '5' },
-      { id: '10', label: '10' },
-      { id: '15', label: '15' },
-      { id: '20', label: '20' },
-    ]
+  const [isModalVisibleSubject, setModalVisibleSubject] = useState(false);
+  const [isModalVisibleTopic, setModalVisibleTopic] = useState(false);
+  const [isModalVisibleQuestion, setModalVisibleQuestion] = useState(false);
+  const [selectedSubject, setSelectedSubject] = useState("English Language");
+  const [selectedTopic, setSelectedTopic] = useState("Comprehension");
+  const [selectedQuestion, setSelectedQuestion] = useState("20");
 
-    const [isModalVisibleSubject, setModalVisibleSubject] = useState(false);
-    const [isModalVisibleTopic, setModalVisibleTopic] = useState(false);
-    const [isModalVisibleQuestion, setModalVisibleQuestion] = useState(false);
-    const [selectedSubject, setSelectedSubject] = useState("English Language");
-    const [selectedTopic, setSelectedTopic] = useState("Comprehension");
-    const [selectedQuestion, setSelectedQuestion] = useState("20");
+  return (
+    <View style={{ width: '100%' }}>
+      <View>
+        <Text style={styles.titleTXT}>Select Subject</Text>
+        <Pressable onPress={() => setModalVisibleSubject(true)} style={styles.selectContainer}>
+          <View><Text style={styles.txt}>{subject}</Text></View>
+          <View><Image style={styles.icon} source={require('../../images/down-chevron.png')} /></View>
+        </Pressable>
+      </View>
 
-    const handleConfirmSubject = () => {
-        setSubject(selectedSubject);
-        setModalVisibleSubject(false);
+      <View>
+        <Text style={styles.titleTXT}>Select Topic</Text>
+        <Pressable onPress={() => setModalVisibleTopic(true)} style={styles.selectContainer}>
+          <View><Text style={styles.txt}>{topic}</Text></View>
+          <View><Image style={styles.icon} source={require('../../images/down-chevron.png')} /></View>
+        </Pressable>
+      </View>
 
-        // Determine topic list based on selectedSubject
-        let newTopics = [];
-        if (selectedSubject === "English Language") {
-            newTopics = [
-                { id: 'Comprehension', label: 'Comprehension' },
-                { id: 'Lexis and Structure', label: 'Lexis and Structure' },
-                { id: 'Oral English', label: 'Oral English' },
-                { id: 'Summary', label: 'Summary' },
-            ];
-        } else if (selectedSubject === "Chemistry") {
-            newTopics = [
-                { id: 'Atomic Structure', label: 'Atomic Structure' },
-                { id: 'Periodic Table', label: 'Periodic Table' },
-                { id: 'Chemical Bonding', label: 'Chemical Bonding' },
-                { id: 'Organic Chemistry', label: 'Organic Chemistry' },
-            ];
-        } else if (selectedSubject === "Biology") {
-            newTopics = [
-                { id: 'Cell Structure', label: 'Cell Structure' },
-                { id: 'Reproduction', label: 'Reproduction' },
-                { id: 'Ecology', label: 'Ecology' },
-                { id: 'Evolution', label: 'Evolution' },
-            ];
-        } else if (selectedSubject === "Mathematics") {
-            newTopics = [
-                { id: 'Algebra', label: 'Algebra' },
-                { id: 'Geometry', label: 'Geometry' },
-                { id: 'Statistics', label: 'Statistics' },
-                { id: 'Trigonometry', label: 'Trigonometry' },
-            ];
-        } else {
-            newTopics = [
-                { id: 'General Topic 1', label: 'General Topic 1' },
-                { id: 'General Topic 2', label: 'General Topic 2' },
-            ];
-        }
+      <View>
+        <Text style={styles.titleTXT}>Select Question</Text>
+        <Pressable onPress={() => setModalVisibleQuestion(true)} style={styles.selectContainer}>
+          <View><Text style={styles.txt}>{question}</Text></View>
+          <View><Image style={styles.icon} source={require('../../images/down-chevron.png')} /></View>
+        </Pressable>
+      </View>
 
-        const firstTopic = newTopics[0]?.id || "";
-        setTopic(firstTopic);
-        setSelectedTopic(firstTopic);
-    }
+      {/* Subject Modal */}
+      <View style={styles.container}>
+        <Modal
+          isVisible={isModalVisibleSubject}
+          onBackdropPress={() => setModalVisibleSubject(false)}
+          backdropColor="#000"
+          backdropOpacity={0.4}
+          animationIn="zoomIn"
+          animationOut="zoomOut"
+          style={styles.modal}
+        >
+          <View style={styles.popupBox}>
+            <TouchableOpacity style={styles.closeButton} onPress={() => setModalVisibleSubject(false)}>
+              <Text style={styles.closeButtonText}>✕</Text>
+            </TouchableOpacity>
+            <Text style={styles.popupTitle}>Select Subject</Text>
+            <FlatList
+              data={utmeSubjects}
+              keyExtractor={(item) => item.id}
+              renderItem={({ item }) => {
+                const isSelected = selectedSubject === item.id;
+                return (
+                  <TouchableOpacity
+                    style={[styles.categoryItem, isSelected && styles.categorySelected]}
+                    onPress={() => setSelectedSubject(item.id)}
+                  >
+                    <Text style={[styles.categoryText, isSelected && styles.categoryTextSelected]}>
+                      {item.label}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              }}
+            />
+            <TouchableOpacity
+              style={[styles.confirmButton, !selectedSubject && { opacity: 0.5 }]}
+              disabled={!selectedSubject}
+              onPress={() =>
+                handleConfirmSubject({
+                  selectedSubject,
+                  setSubject,
+                  setModalVisibleSubject,
+                  setTopic,
+                  setSelectedTopic,
+                  topicMap: utmeTopicsBySubject,
+                })
+              }
+            >
+              <Text style={styles.confirmButtonText}>Confirm</Text>
+            </TouchableOpacity>
+          </View>
+        </Modal>
+      </View>
 
-    const handleConfirmTopic = () => {
-        setTopic(selectedTopic);
-        setModalVisibleTopic(false);
-    }
+      {/* Topic Modal */}
+      <View style={styles.container}>
+        <Modal
+          isVisible={isModalVisibleTopic}
+          onBackdropPress={() => setModalVisibleTopic(false)}
+          backdropColor="#000"
+          backdropOpacity={0.4}
+          animationIn="zoomIn"
+          animationOut="zoomOut"
+          style={styles.modal}
+        >
+          <View style={styles.popupBox}>
+            <TouchableOpacity style={styles.closeButton} onPress={() => setModalVisibleTopic(false)}>
+              <Text style={styles.closeButtonText}>✕</Text>
+            </TouchableOpacity>
+            <Text style={styles.popupTitle}>Select Topic</Text>
+            <FlatList
+              data={utmetopics}
+              keyExtractor={(item) => item.id}
+              renderItem={({ item }) => {
+                const isSelected = selectedTopic === item.id;
+                return (
+                  <TouchableOpacity
+                    style={[styles.categoryItem, isSelected && styles.categorySelected]}
+                    onPress={() => setSelectedTopic(item.id)}
+                  >
+                    <Text style={[styles.categoryText, isSelected && styles.categoryTextSelected]}>
+                      {item.label}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              }}
+            />
+            <TouchableOpacity
+              style={[styles.confirmButton, !selectedTopic && { opacity: 0.5 }]}
+              disabled={!selectedTopic}
+              onPress={() =>
+                handleConfirmTopic({
+                  selectedTopic,
+                  setTopic,
+                  setModalVisibleTopic,
+                })
+              }
+            >
+              <Text style={styles.confirmButtonText}>Confirm</Text>
+            </TouchableOpacity>
+          </View>
+        </Modal>
+      </View>
 
-    const handleConfirmQuestion = () => {
-      setQuestion(selectedQuestion);
-      setModalVisibleQuestion(false);
-    }
-
-    return (
-        <View style={{width: '100%'}}>
-            <View>
-              <Text style={styles.titleTXT}>Select Subject</Text>
-              <Pressable onPress={()=> setModalVisibleSubject(true)} style={styles.selectContainer}>
-                <View>
-                  <Text style={styles.txt}>{subject}</Text></View>
-                <View>
-                  <Image style={styles.icon} source={require('../../images/down-chevron.png')}/></View>
-              </Pressable>
-            </View>
-
-            <View>
-              <Text style={styles.titleTXT}>Select Topic</Text>
-              <Pressable onPress={()=> setModalVisibleTopic(true)} style={styles.selectContainer}>
-                <View>
-                  <Text style={styles.txt}>{topic}</Text></View>
-                <View>
-                  <Image style={styles.icon} source={require('../../images/down-chevron.png')}/></View>
-              </Pressable>
-            </View>
-
-            <View>
-              <Text style={styles.titleTXT}>Select Question</Text>
-              <Pressable onPress={()=> setModalVisibleQuestion(true)} style={styles.selectContainer}>
-                <View>
-                  <Text style={styles.txt}>{question}</Text>
-                </View>
-                <View>
-                  <Image style={styles.icon} source={require('../../images/down-chevron.png')}/>
-                </View>
-              </Pressable>
-            </View>
-
-            {/* Subject Modal */}
-            <View style={styles.container}>
-                <Modal
-                    isVisible={isModalVisibleSubject}
-                    onBackdropPress={() => setModalVisibleSubject(false)}
-                    backdropColor="#000"
-                    backdropOpacity={0.4}
-                    animationIn="zoomIn"
-                    animationOut="zoomOut"
-                    style={styles.modal}
-                >
-                    <View style={styles.popupBox}>
-                        <TouchableOpacity style={styles.closeButton} onPress={() => setModalVisibleSubject(false)}>
-                            <Text style={styles.closeButtonText}>✕</Text>
-                        </TouchableOpacity>
-                        <Text style={styles.popupTitle}>Select Subject</Text>
-                        <FlatList
-                            data={utmesubjects}
-                            keyExtractor={(item) => item.id}
-                            renderItem={({ item }) => {
-                                const isSelected = selectedSubject === item.id
-                                return (
-                                    <TouchableOpacity
-                                        style={[styles.categoryItem, isSelected && styles.categorySelected]}
-                                        onPress={() => setSelectedSubject(item.id)}
-                                    >
-                                        <Text style={[styles.categoryText, isSelected && styles.categoryTextSelected]}>
-                                            {item.label}
-                                        </Text>
-                                    </TouchableOpacity>
-                                )
-                            }}
-                        />
-                        <TouchableOpacity
-                            style={[styles.confirmButton, !selectedSubject && { opacity: 0.5 }]}
-                            disabled={!selectedSubject}
-                            onPress={handleConfirmSubject}
-                        >
-                            <Text style={styles.confirmButtonText}>Confirm</Text>
-                        </TouchableOpacity>
-                    </View>
-                </Modal>
-            </View>
-
-            {/* Topic Modal */}
-            <View style={styles.container}>
-                <Modal
-                    isVisible={isModalVisibleTopic}
-                    onBackdropPress={() => setModalVisibleTopic(false)}
-                    backdropColor="#000"
-                    backdropOpacity={0.4}
-                    animationIn="zoomIn"
-                    animationOut="zoomOut"
-                    style={styles.modal}
-                >
-                    <View style={styles.popupBox}>
-                        <TouchableOpacity style={styles.closeButton} onPress={() => setModalVisibleTopic(false)}>
-                            <Text style={styles.closeButtonText}>✕</Text>
-                        </TouchableOpacity>
-                        <Text style={styles.popupTitle}>Select Topic</Text>
-                        <FlatList
-                            data={utmetopics}
-                            keyExtractor={(item) => item.id}
-                            renderItem={({ item }) => {
-                                const isSelected = selectedTopic === item.id
-                                return (
-                                    <TouchableOpacity
-                                        style={[styles.categoryItem, isSelected && styles.categorySelected]}
-                                        onPress={() => setSelectedTopic(item.id)}
-                                    >
-                                        <Text style={[styles.categoryText, isSelected && styles.categoryTextSelected]}>
-                                            {item.label}
-                                        </Text>
-                                    </TouchableOpacity>
-                                )
-                            }}
-                        />
-                        <TouchableOpacity
-                            style={[styles.confirmButton, !selectedTopic && { opacity: 0.5 }]}
-                            disabled={!selectedTopic}
-                            onPress={handleConfirmTopic}
-                        >
-                            <Text style={styles.confirmButtonText}>Confirm</Text>
-                        </TouchableOpacity>
-                    </View>
-                </Modal>
-            </View>
-            
-      {/* FOR THE QUESTION MODAL */}
-
+      {/* Question Modal */}
       <View style={styles.container}>
         <Modal
           isVisible={isModalVisibleQuestion}
@@ -286,74 +209,60 @@ const Body = ({navigation, subject, setSubject, topic, setTopic, question, setQu
           animationIn="zoomIn"
           animationOut="zoomOut"
           style={styles.modal}
-         >
+        >
           <View style={styles.popupBox}>
-             {/* Close Button */}
-             <TouchableOpacity
-              style={styles.closeButton}
-              onPress={() => setModalVisibleQuestion(false)}
-             >
-               <Text style={styles.closeButtonText}>✕</Text>
-             </TouchableOpacity>
-      
-             <Text style={styles.popupTitle}>Select Question</Text>
-      
-             <FlatList
-               data={questioncategories}
-               keyExtractor={(item) => item.id}
-               renderItem={({ item }) => {
-                const isSelected = selectedQuestion === item.id
-                 return (
+            <TouchableOpacity style={styles.closeButton} onPress={() => setModalVisibleQuestion(false)}>
+              <Text style={styles.closeButtonText}>✕</Text>
+            </TouchableOpacity>
+            <Text style={styles.popupTitle}>Select Question</Text>
+            <FlatList
+              data={utmeQuestionCategories}
+              keyExtractor={(item) => item.id}
+              renderItem={({ item }) => {
+                const isSelected = selectedQuestion === item.id;
+                return (
                   <TouchableOpacity
-                    style={[
-                      styles.categoryItem,
-                      isSelected && styles.categorySelected,
-                    ]}
+                    style={[styles.categoryItem, isSelected && styles.categorySelected]}
                     onPress={() => setSelectedQuestion(item.id)}
-                   >
-                     <Text
-                      style={[
-                        styles.categoryText,
-                        isSelected && styles.categoryTextSelected,
-                       ]}
-                     >
-                       {item.label}
-                     </Text>
+                  >
+                    <Text style={[styles.categoryText, isSelected && styles.categoryTextSelected]}>
+                      {item.label}
+                    </Text>
                   </TouchableOpacity>
-                 )
-               }}
+                );
+              }}
             />
-      
-             <TouchableOpacity
-              style={[
-                styles.confirmButton,
-                !selectedQuestion && { opacity: 0.5 },
-              ]}
-               disabled={!selectedQuestion}
-               onPress={handleConfirmQuestion}
-             >
+            <TouchableOpacity
+              style={[styles.confirmButton, !selectedQuestion && { opacity: 0.5 }]}
+              disabled={!selectedQuestion}
+              onPress={() =>
+                handleConfirmQuestion({
+                  selectedQuestion,
+                  setQuestion,
+                  setModalVisibleQuestion,
+                })
+              }
+            >
               <Text style={styles.confirmButtonText}>Confirm</Text>
-             </TouchableOpacity>
-           </View>
-         </Modal>
+            </TouchableOpacity>
+          </View>
+        </Modal>
       </View>
 
-
-          <View style={styles.buttonContainer}>
-            <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
-              <Pressable
-                onPressIn={onPressIn}
-                onPressOut={onPressOut}
-                onPress={nextScreen}
-                style={styles.nextBtn}
-              >
-                <Text style={styles.nextText}>NEXT</Text>
-              </Pressable>
-            </Animated.View>
-          </View>
-            
-        </View>
-    );
+      <View style={styles.buttonContainer}>
+        <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
+          <Pressable
+            onPressIn={onPressIn}
+            onPressOut={onPressOut}
+            onPress={nextScreen}
+            style={styles.nextBtn}
+          >
+            <Text style={styles.nextText}>NEXT</Text>
+          </Pressable>
+        </Animated.View>
+      </View>
+    </View>
+  );
 };
 
 export default Body;

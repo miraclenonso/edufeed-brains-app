@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Pressable, Image } from 'react-native'
+import { StyleSheet, Text, View, Pressable, Keyboard, Image } from 'react-native'
 import React from 'react'
 import Fonts from '../../themes/font'
 import Colors from '../../themes/colors'
@@ -7,9 +7,9 @@ import { widthPercentageToDP as wp, heightPercentageToDP as hp,} from 'react-nat
 const SelectFeild = ({ grade, level, department, examPrep, Institution, course, gender, gradeClicked, levelClicked, departmentClicked, examprepClicked, institutionClicked, courseClicked, genderClicked }) => {
   return (
     <View>
-      <Pressable onPress={gradeClicked} style={styles.selectContainer} >
+      <Pressable onPress={()=> {Keyboard.dismiss(); gradeClicked();}} style={styles.selectContainer} >
         <View>
-          <Text style={styles.txt}>{grade}</Text>
+          <Text style={grade == 'Select your grade'? styles.txt : styles.txt2}>{grade}</Text>
         </View>
         <View>
           <Image style={styles.icon} source={require('../../images/down-chevron.png')}/>
@@ -18,9 +18,9 @@ const SelectFeild = ({ grade, level, department, examPrep, Institution, course, 
 
       {(grade!=="Exam Preparation" && grade!=="Select your grade") && (
         <>
-        <Pressable onPress={levelClicked} style={styles.selectContainer}>
+        <Pressable onPress={()=> {Keyboard.dismiss(); levelClicked();}} style={styles.selectContainer}>
           <View>
-            <Text style={styles.txt}>{level}</Text>
+            <Text style={level == 'Select your level'? styles.txt : styles.txt2}>{level}</Text>
           </View>
           <View>
             <Image style={styles.icon} source={require('../../images/down-chevron.png')}/>
@@ -31,9 +31,9 @@ const SelectFeild = ({ grade, level, department, examPrep, Institution, course, 
 
       {grade=='Senior Secondary' && (
         <>
-        <Pressable onPress={departmentClicked} style={styles.selectContainer}>
+        <Pressable onPress={()=> {Keyboard.dismiss(); departmentClicked();}} style={styles.selectContainer}>
           <View>
-            <Text style={styles.txt}>{department}</Text>
+            <Text style={department == 'Select your department'? styles.txt : styles.txt2}>{department}</Text>
           </View>
           <View>
             <Image style={styles.icon} source={require('../../images/down-chevron.png')}/>
@@ -44,9 +44,9 @@ const SelectFeild = ({ grade, level, department, examPrep, Institution, course, 
 
       {grade=='Exam Preparation' && (
         <>
-        <Pressable onPress={examprepClicked} style={styles.selectContainer}>
+        <Pressable onPress={()=> {Keyboard.dismiss(); examprepClicked();}} style={styles.selectContainer}>
           <View>
-            <Text style={styles.txt}>{examPrep}</Text>
+            <Text style={examPrep == 'Select exam'? styles.txt : styles.txt2}>{examPrep}</Text>
           </View>
           <View>
             <Image style={styles.icon} source={require('../../images/down-chevron.png')}/>
@@ -57,18 +57,18 @@ const SelectFeild = ({ grade, level, department, examPrep, Institution, course, 
 
       {grade=='Higher Institution' && (
         <>
-        <Pressable onPress={institutionClicked} style={styles.selectContainer}>
+        <Pressable onPress={()=> {Keyboard.dismiss(); institutionClicked();}} style={styles.selectContainer}>
           <View>
-            <Text style={styles.txt}>{Institution}</Text>
+            <Text style={Institution == 'Select your institution'? styles.txt : styles.txt2}>{Institution}</Text>
           </View>
           <View>
             <Image style={styles.icon} source={require('../../images/down-chevron.png')}/>
           </View>
         </Pressable>
 
-        <Pressable onPress={courseClicked} style={styles.selectContainer}>
+        <Pressable onPress={()=> {Keyboard.dismiss(); courseClicked();}} style={styles.selectContainer}>
           <View>
-            <Text style={styles.txt}>{course}</Text>
+            <Text style={course == 'Select your course'? styles.txt : styles.txt2}>{course}</Text>
           </View>
           <View>
             <Image style={styles.icon} source={require('../../images/down-chevron.png')}/>
@@ -77,9 +77,9 @@ const SelectFeild = ({ grade, level, department, examPrep, Institution, course, 
         </>
       )}
 
-      <Pressable onPress={genderClicked} style={styles.selectContainer}>
+      <Pressable onPress={()=> {Keyboard.dismiss(); genderClicked();}} style={styles.selectContainer}>
         <View>
-          <Text style={styles.txt}>{gender}</Text>
+          <Text style={gender == 'Select your gender'? styles.txt : styles.txt2}>{gender}</Text>
         </View>
         <View>
           <Image style={styles.icon} source={require('../../images/down-chevron.png')}/>
@@ -115,5 +115,10 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.secondary,
     fontSize: wp('4.5%'),
     color: Colors.fontsecondary,
+  },
+  txt2: {
+    fontFamily: Fonts.secondary,
+    fontSize: wp('4.5%'),
+    color: Colors.fontprimary,
   },
 })

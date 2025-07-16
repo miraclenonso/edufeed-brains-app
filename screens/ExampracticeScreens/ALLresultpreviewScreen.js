@@ -6,9 +6,14 @@ import changeNavigationBarColor from 'react-native-navigation-bar-color'
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-native-responsive-screen";
 import Header from '../../components/ALLresultpreviewScreenComponents/Header'
 import Body from '../../components/ALLresultpreviewScreenComponents/Body'
+import generateTopicBreakdown from '../../utils/ExamPractice/generateTopicBreakdown'
 
-const ALLresultpreviewScreen = ({navigation}) => {
+const ALLresultpreviewScreen = ({navigation, route}) => {
 
+  const { score, timeTaken, attempted, skipped, questionsList, selectedSubjects, selectedOptions, timeData } = route.params;
+
+  const topicBreakdown = generateTopicBreakdown(questionsList, selectedOptions, selectedSubjects);
+  
   useFocusEffect(
     useCallback(() => {
       const setNavBarColor = async () => {
@@ -46,7 +51,17 @@ const ALLresultpreviewScreen = ({navigation}) => {
       <View style={{flex: 1}}>
         <Header navigation={navigation}/>
         <ScrollView contentContainerStyle={{paddingBottom: 40}} showsVerticalScrollIndicator={false}>
-          <Body navigation={navigation} />
+          <Body 
+            navigation={navigation}
+            score={score}
+            timeTaken={timeTaken}
+            attempted={attempted}
+            skipped={skipped}
+            topicBreakdown={topicBreakdown}
+            questionsList={questionsList}
+            selectedOptions={selectedOptions}
+            timeData={timeData}
+          />
         </ScrollView>
       </View>
     </View>

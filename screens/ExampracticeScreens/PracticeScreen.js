@@ -6,14 +6,14 @@ import changeNavigationBarColor from 'react-native-navigation-bar-color';
 import styles from '../../styles/PracticeScreenStyles/PracticeScreenStyle';
 import Colors from '../../themes/colors';
 
-import BottomMenu from '../../components/PracticeComponents/BottomMenu';
-import Header from '../../components/PracticeComponents/Header';
-import UTMEView from '../../components/PracticeComponents/UTMEView';
-import PostUTMEView from '../../components/PracticeComponents/PostUTMEView';
-import MainView2 from '../../components/PracticeComponents/MainView2';
-import MainView3 from '../../components/PracticeComponents/MainView3';
-import MainView4 from '../../components/PracticeComponents/MainView4';
-import MainView5 from '../../components/PracticeComponents/MainView5';
+import BottomMenu from '../../components/PracticeScreenComponents/BottomMenu';
+import Header from '../../components/PracticeScreenComponents/Header';
+import UTMEView from '../../components/PracticeScreenComponents/UTMEView';
+import PostUTMEView from '../../components/PracticeScreenComponents/PostUTMEView';
+import MainView2 from '../../components/PracticeScreenComponents/MainView2';
+import MainView3 from '../../components/PracticeScreenComponents/MainView3';
+import MainView4 from '../../components/PracticeScreenComponents/MainView4';
+import MainView5 from '../../components/PracticeScreenComponents/MainView5';
 
 const PracticeScreen = ({ navigation }) => {
   useFocusEffect(

@@ -2,7 +2,7 @@ import { StyleSheet, Text, View, StatusBar, BackHandler } from 'react-native'
 import React, { useCallback } from 'react'
 import { useFocusEffect } from '@react-navigation/native';
 import Colors from '../../themes/colors'
-import {WebView} from 'react-native-webview';
+import WebView from 'react-native-webview';
 import changeNavigationBarColor from 'react-native-navigation-bar-color';
 
 const PrivacyScreen = ({navigation}) => {

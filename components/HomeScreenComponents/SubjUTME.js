@@ -3,7 +3,7 @@ import React from 'react'
 import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
-import FastImage from 'react-native-fast-image';
+import FastImage from '@d11/react-native-fast-image';
 
 const subjects = [
   {
@@ -47,7 +47,7 @@ const SubjUTME = ({navigation}) => {
         {subjects.slice(startIndex, endIndex).map((subject, index) => (
           <Pressable 
             key={subject.name}
-            onPress={() => navigation.navigate("ViewAllEachScreen", {
+            onPress={() => navigation.replace("ViewAllEachScreen", {
               Subject: subject.name,
               imgUrl: subject.imageUrl
             })} 
@@ -80,7 +80,7 @@ const SubjUTME = ({navigation}) => {
       </View>
 
       <View style={styles.seemoreUI}>
-        <TouchableOpacity onPress={()=> {navigation.navigate("ViewAllScreen")}} style={styles.mainseemoreUI}>
+        <TouchableOpacity onPress={()=> {navigation.replace("ViewAllScreen")}} style={styles.mainseemoreUI}>
           <Text style={styles.txtseemoreUI}>See All</Text>
         </TouchableOpacity>
       </View>

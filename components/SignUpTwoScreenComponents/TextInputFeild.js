@@ -11,9 +11,10 @@ const TextInputFeild = ({ userName, setUserName }) => {
         <TextInput
           style={styles.input}
           value={userName}
-          onChangeText={setUserName}
-          maxLength={8}
-          placeholder="Enter your nickname"
+          onChangeText={(text) => setUserName(text.toLowerCase())}
+          maxLength={15}
+          autoCapitalize="none"
+          placeholder="Enter your username"
           placeholderTextColor={Colors.fontsecondary}
         />
       </View>

@@ -34,7 +34,6 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     paddingHorizontal: 20,
-    marginTop: "7%",
   },
   shimmerCounter: {
     width: wp("85%"),

@@ -1,13 +1,12 @@
 import { StatusBar, View, ScrollView, BackHandler } from 'react-native';
 import React, { useCallback, useState, useEffect } from 'react';
+import supabase from '../../supabase/supabase';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import styles from '../../styles/HomeScreenStyles/HomeScreenStyle';
 import Colors from '../../themes/colors';
 import changeNavigationBarColor from 'react-native-navigation-bar-color';
 import Header from '../../components/HomeScreenComponents/Header';
-import ImageSliderBasic from '../../components/HomeScreenComponents/ImageSliderBasic';
-import ImageSliderJunior from '../../components/HomeScreenComponents/ImageSliderJunior';
-import ImageSliderSenior from '../../components/HomeScreenComponents/ImageSliderSenior';
-import ImageSliderHI from '../../components/HomeScreenComponents/ImageSliderHI';
+import ImageSlider from '../../components/HomeScreenComponents/ImageSlider';
 import SearchBar from '../../components/HomeScreenComponents/SearchBar';
 import ClassesBasic from '../../components/HomeScreenComponents/ClassesBasic';
 import ClassesJSS from '../../components/HomeScreenComponents/ClassesJSS';
@@ -26,6 +25,53 @@ import { useFocusEffect } from '@react-navigation/native';
 const HomeScreen = ({ navigation }) => {
 
   const [selectedSemester, setSelectedSemester] = useState('1st Sem');
+  const [name, setName] = useState('');
+  const [exam, setExam] = useState('');
+
+useFocusEffect(
+  useCallback(() => {
+    const fetchUserInfo = async () => {
+      try {
+        // ✅ Try getting from AsyncStorage first
+        const localData = await AsyncStorage.getItem('user_data');
+        if (localData) {
+          const parsed = JSON.parse(localData);
+          setName(parsed.name || '');
+          setExam(parsed.exam || '');
+          return; // Exit early since we got the data
+        }
+  
+        // ✅ Fallback: Fetch from Supabase if not in AsyncStorage
+        const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+  
+        if (sessionData?.session?.user) {
+          const userId = sessionData.session.user.id;
+  
+          const { data: userData, error: userError } = await supabase
+            .from('users')
+            .select('name, exam')
+            .eq('id', userId)
+            .single();
+  
+          if (!userError && userData) {
+            setName(userData.name || '');
+            setExam(userData.exam || '');
+  
+            // ✅ Save to AsyncStorage for next time
+            await AsyncStorage.setItem('user_data', JSON.stringify(userData));
+          } else {
+            console.error("❌ Supabase error loading user data:", userError?.message);
+          }
+        }
+      } catch (err) {
+        console.error("❌ Unexpected error fetching user info:", err);
+      }
+    };
+  
+    fetchUserInfo();
+  }, [])
+);
+
 
   useFocusEffect(
   useCallback(() => {
@@ -40,8 +86,6 @@ const HomeScreen = ({ navigation }) => {
     setNavBarColor();
   }, [])
 );
-
-  const username = "Miracle Nonso";
 
   //FOR MOVING BACK 
 
@@ -62,12 +106,12 @@ const HomeScreen = ({ navigation }) => {
   return (
     <View style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"} />
-      <Header navigation={navigation} name={username} />
+      <Header navigation={navigation} name={name} exam={exam} />
       <ScrollView
         contentContainerStyle={styles.verticalUI}
         showsVerticalScrollIndicator={false}
       >
-        <ImageSliderSenior/>
+        <ImageSlider />
         <SearchBar navigation={navigation} />
         <UTMEClasses navigation={navigation} />
         <SubjUTME navigation={navigation} />

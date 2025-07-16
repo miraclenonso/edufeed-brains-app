@@ -12,20 +12,14 @@ import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen'
-import FastImage from 'react-native-fast-image'
+import FastImage from '@d11/react-native-fast-image'
 
 const Header = ({ navigation, subject, imageUrl }) => {
   return (
     <View style={styles.mainBG}>
       <View style={styles.allsections}>
         <View style={styles.sectionOne}>
-          <Pressable onPress={() => {
-            if (navigation.canGoBack()) {
-              navigation.goBack();
-            } else {
-              navigation.navigate('HomeScreen');
-            }
-          }}>
+          <Pressable onPress={() => navigation.navigate('HomeScreen')}>
             <Image
               style={styles.iconUI}
               source={require('../../images/arrow-left.png')}

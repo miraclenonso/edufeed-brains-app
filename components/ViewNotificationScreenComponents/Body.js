@@ -3,22 +3,23 @@ import React, { useState } from 'react';
 import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import dayjs from 'dayjs';
+import relativeTime from 'dayjs/plugin/relativeTime';
 
-const Body = () => {
+dayjs.extend(relativeTime);
+
+const Body = ({title, message, created_at, image_url}) => {
   return (
     <View style={styles.mainBG}>
       <ScrollView showsVerticalScrollIndicator={false}>
-        <Text style={styles.titleTXT}>New Course Material Available</Text>
-        <ImageWithPlaceholder uri="https://iili.io/2nHLjkX.jpg" />
+      <Text style={styles.titleTXT}>{title || "Notification Title"}</Text>
+        {image_url ? <ImageWithPlaceholder uri={image_url} /> : null}
         <View style={styles.timeUI}>
           <Image style={styles.timeIcon} source={require("../../images/clock-icon.png")}/>
-          <Text style={styles.timeTxt}>3 sec ago</Text>
+          <Text style={styles.timeTxt}>{dayjs(created_at).fromNow()}</Text>
         </View>
         <Text style={styles.mainBodyTxt}>
-          {"Your Math 101 lecturer has just uploaded a fresh batch of learning materials to help guide you through this week's lectures. The content includes detailed explanations, solved examples, and extra resources to deepen your understanding of the current module.\n\nIt's highly recommended that you go through the material before the next class session. Doing so will not only give you a solid head start but also help you participate more confidently in class discussions and activities.\n\nTap here to view the documents and download them for offline access. Make sure to take notes and prepare any questions you might have — this is your chance to stay ahead and make the most out of your study time."}
-        </Text>
-        <Text style={styles.mainBodyTxt}>
-          {"Your Math 101 lecturer has just uploaded a fresh batch of learning materials to help guide you through this week's lectures. The content includes detailed explanations, solved examples, and extra resources to deepen your understanding of the current module.\n\nIt's highly recommended that you go through the material before the next class session. Doing so will not only give you a solid head start but also help you participate more confidently in class discussions and activities.\n\nTap here to view the documents and download them for offline access. Make sure to take notes and prepare any questions you might have — this is your chance to stay ahead and make the most out of your study time."}
+          {message || "Notification Body"}
         </Text>
       </ScrollView>
     </View>

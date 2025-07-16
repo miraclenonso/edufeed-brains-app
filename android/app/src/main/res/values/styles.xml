@@ -1,39 +1,40 @@
 <resources>
 
-    <!-- Splash Theme (Handles Splash Background + System Bar Colors + Android 12 Splash API) -->
-    <style name="SplashTheme" parent="Theme.AppCompat.Light.NoActionBar">
-        <!-- Splash background color -->
-        <item name="android:windowBackground">@drawable/splash_background</item> 
+    <!-- ✅ Splash Theme (native splash shown before JS loads) -->
+    <style name="RNSplashScreenTheme" parent="SplashScreen_SplashTheme">
+        <!-- Splash background -->
+        <item name="android:windowBackground">@drawable/splash_background</item>
 
-        <!-- System bar colors -->
-        <item name="android:statusBarColor">#FFEDEDEE</item> 
-        <item name="android:navigationBarColor">#FFEDEDEE</item> 
+        <!-- Status and nav bar colors -->
+        <item name="android:statusBarColor">#ededee</item>
+        <item name="android:navigationBarColor">#ededee</item>
 
-        <!-- Light icons for status and navigation bars -->
-        <item name="android:windowLightStatusBar">true</item>
+        <!-- Light icons for status and nav bars (on light bg) -->
         <item name="android:windowLightNavigationBar">true</item>
 
-        <!-- Disable window preview to avoid flickering -->
+        <!-- Disable preview window -->
         <item name="android:windowDisablePreview">true</item>
 
-        <!-- Android 12+ Splash API -->
-        <item name="android:windowSplashScreenBackground">#FFEDEDEE</item>
-        <!-- Optional: If you have a splash logo -->
+        <!-- Optional (for Android 12+ splash API support) -->
+        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+        <!-- Uncomment below if you want a logo for Android 12+ -->
         <!-- <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_logo</item> -->
     </style>
 
-    <!-- Base application theme -->
+    <!-- ✅ Base App Theme (used after JS loads) -->
     <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
-        <!-- Background for main app -->
-        <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
+        <!-- App background -->
         <item name="android:windowBackground">@drawable/splash_background</item>
         <item name="android:windowDisablePreview">true</item>
 
-        <!-- System bar colors for app -->
+        <!-- Customize other app styling -->
+        <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
+
+        <!-- Consistent status/nav bar colors -->
         <item name="android:statusBarColor">@color/splash_background</item>
         <item name="android:navigationBarColor">@color/splash_background</item>
 
-        <!-- Light icons in the app -->
+        <!-- Light icons on light background -->
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
     </style>

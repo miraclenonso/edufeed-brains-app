@@ -33,7 +33,7 @@ const NotificationScreen = ({navigation}) => {
   useFocusEffect(
     useCallback(() => {
       const onBackPress = () => {
-        navigation.goBack(); // Go back to the previous screen
+        navigation.navigate("HomeScreen"); // Go back to the previous screen
         return true; // Indicate we handled the back press
       };
       const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress);
@@ -41,20 +41,12 @@ const NotificationScreen = ({navigation}) => {
     }, [navigation])
   );
 
-  //TEMPORARY ..REMOVE  LATER
-
-  useEffect(()=>{
-    const timer = setTimeout(()=> setShow(true), 2500);
-    return ()=> clearTimeout(timer);
-  },[]);
-
-
   return (
     <View style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
       <Header navigation={navigation}/>
       {/* <Notification navigation={navigation}/> */}
-      {show? <Notification navigation={navigation}/> : <ShimmerLoading/>  }
+      <Notification navigation={navigation}/>
     </View>
   )
 }

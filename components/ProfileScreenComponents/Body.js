@@ -1,12 +1,77 @@
 import { StyleSheet, Text, View, Image, Pressable, Animated } from 'react-native'
-import React, { useRef } from 'react'
+import React, { useRef, useState, useEffect, useCallback } from 'react'
+import { useFocusEffect } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import supabase from '../../supabase/supabase';
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen'
 import Colors from '../../themes/colors'
 import Fonts from '../../themes/font'
 
-const Body = () => {
+const Body = ({navigation}) => {
 
-    const scaleAnim = useRef(new Animated.Value(1)).current;
+  const [name, setName] = useState('');
+  const [exam, setExam] = useState('');
+  const [username, setUsername] = useState('');
+  const [gender, setGender] = useState('');
+  const [grade, setGrade] = useState('');
+  const [email, setEmail] = useState('');  
+  const [profileUrl, setProfileUrl] = useState('');
+  
+  useFocusEffect(
+    useCallback(() => {
+      const fetchUserData = async () => {
+        try {
+          // ✅ Load from AsyncStorage first
+          const localData = await AsyncStorage.getItem('user_data');
+          if (localData) {
+            const parsed = JSON.parse(localData);
+            setName(parsed.name || '');
+            setExam(parsed.exam || '');
+            setUsername(parsed.username || '');
+            setGender(parsed.gender || '');
+            setGrade(parsed.grade || '');
+            setEmail(parsed.email || '');
+            setProfileUrl(parsed.profile_url || '');
+            return;
+          }
+  
+          // ✅ Fallback to Supabase
+          const { data: sessionData } = await supabase.auth.getSession();
+  
+          if (sessionData?.session?.user) {
+            const userId = sessionData.session.user.id;
+  
+            const { data: userData, error } = await supabase
+              .from('users')
+              .select('name, exam, username, gender, grade, email, profile_url')
+              .eq('id', userId)
+              .single();
+  
+            if (!error && userData) {
+              setName(userData.name || '');
+              setExam(userData.exam || '');
+              setUsername(userData.username || '');
+              setGender(userData.gender || '');
+              setGrade(userData.grade || '');
+              setEmail(userData.email || '');
+              setProfileUrl(userData.profile_url || '');
+  
+              // ✅ Save to AsyncStorage
+              await AsyncStorage.setItem('user_data', JSON.stringify(userData));
+            } else {
+              console.error("❌ Supabase error fetching user data:", error?.message);
+            }
+          }
+        } catch (err) {
+          console.error("❌ Unexpected error:", err);
+        }
+      };
+  
+      fetchUserData();
+    }, [])
+  );  
+
+  const scaleAnim = useRef(new Animated.Value(1)).current;
 
   const onPressIn = () => {
     Animated.spring(scaleAnim, {
@@ -30,11 +95,11 @@ const Body = () => {
     <View style={styles.mainBG}>
       <View style={styles.profilePicUI}>
         <Image
-          style={styles.profilePic}
-          source={{ uri: 'https://iili.io/3p12kyQ.md.jpg' }}
+          style={[  styles.profilePic, { tintColor: profileUrl ? undefined : '#B0B0B0' } ]}
+          source={  profileUrl? { uri: profileUrl } : require('../../images/profile-image.png') }
         />
-        <Text style={styles.nameText}>Miracle Nonso</Text>
-        <Text style={styles.subText}>Student | UTME Candidate</Text>
+        <Text style={styles.nameText}>{name || 'User'}</Text>
+        <Text style={styles.subText}>Student | {exam || 'N/A'} Candidate</Text>
       </View>
 
       <View style={styles.sectionUI}>
@@ -43,7 +108,7 @@ const Body = () => {
           <Image style={styles.icon} source={require('../../images/profile-icon.png')} />
           <View style={styles.sectionTextContainer}>
             <Text style={styles.labelText}>Username</Text>
-            <Text style={styles.sectionText}>miracle_nonso</Text>
+            <Text style={styles.sectionText}>@{username || 'username'}</Text>
           </View>
           <Image style={styles.arrowIcon} source={require('../../images/info-icon.png')} />
         </View>
@@ -54,7 +119,7 @@ const Body = () => {
           <Image style={styles.icon} source={require('../../images/class-icon.png')} />
           <View style={styles.sectionTextContainer}>
             <Text style={styles.labelText}>Class Level</Text>
-            <Text style={styles.sectionText}>Exam Prep</Text>
+            <Text style={styles.sectionText}>{grade || 'Not Set'}</Text>
           </View>
           <Image style={styles.arrowIcon} source={require('../../images/info-icon.png')} />
         </View>
@@ -65,7 +130,7 @@ const Body = () => {
           <Image style={styles.icon} source={require('../../images/share-icon.png')} />
           <View style={styles.sectionTextContainer}>
             <Text style={styles.labelText}>Exam Type</Text>
-            <Text style={styles.sectionText}>UTME</Text>
+            <Text style={styles.sectionText}>{exam || 'N/A'}</Text>
           </View>
           <Image style={styles.arrowIcon} source={require('../../images/info-icon.png')} />
         </View>
@@ -76,7 +141,7 @@ const Body = () => {
           <Image style={styles.icon} source={require('../../images/gender-icon.png')} />
           <View style={styles.sectionTextContainer}>
             <Text style={styles.labelText}>Gender</Text>
-            <Text style={styles.sectionText}>Male</Text>
+            <Text style={styles.sectionText}>{gender || 'Unknown'}</Text>
           </View>
           <Image style={styles.arrowIcon} source={require('../../images/info-icon.png')} />
         </View>
@@ -87,7 +152,7 @@ const Body = () => {
           <Image style={styles.icon} source={require('../../images/email.png')} />
           <View style={styles.sectionTextContainer}>
             <Text style={styles.labelText}>Email</Text>
-            <Text style={styles.sectionText}>miraclenonso@example.com</Text>
+            <Text style={styles.sectionText}>{email || 'Not Available'}</Text>
           </View>
           <Image style={styles.arrowIcon} source={require('../../images/info-icon.png')} />
         </View>
@@ -97,6 +162,7 @@ const Body = () => {
       <Pressable
       onPressIn={onPressIn}
       onPressOut={onPressOut}
+      onPress={() => global.openConfirmation?.()}
     >
       <Animated.View style={[styles.logoutButton, { transform: [{ scale: scaleAnim }] }]}>
         <Text style={styles.logoutText}>Logout</Text>

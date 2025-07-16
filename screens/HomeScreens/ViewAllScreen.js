@@ -28,7 +28,7 @@ const ViewAllScreen = ({navigation}) => {
   useFocusEffect(
     useCallback(() => {
       const onBackPress = () => {
-        navigation.goBack(); // Go back to the previous screen
+        navigation.navigate("HomeScreen"); // Go back to the previous screen
         return true; // Indicate we handled the back press
       };
       const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress);

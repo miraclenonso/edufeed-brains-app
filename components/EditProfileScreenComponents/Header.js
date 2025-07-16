@@ -14,7 +14,7 @@ import {
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen'
 
-const Header = ({ navigation }) => {
+const Header = ({ navigation, onSaveChanges }) => {
 
   const scaleAnim = useRef(new Animated.Value(1)).current
 
@@ -59,6 +59,7 @@ const Header = ({ navigation }) => {
           <Pressable
             onPressIn={onPressIn}
             onPressOut={onPressOut}
+            onPress={onSaveChanges}
             style={styles.sectionTwo}
           >
             <Text style={styles.txtTwoUI}>Save Changes</Text>

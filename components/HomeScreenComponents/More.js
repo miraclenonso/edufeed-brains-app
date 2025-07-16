@@ -49,7 +49,7 @@ const More = ({ navigation }) => {
         {moreItems.map((item, index) => (
           <Pressable
             key={item.id}
-            onPress={() => navigation.navigate(item.screen)}
+            onPress={() => navigation.replace(item.screen)}
             onPressIn={() => pressIn(index)}
             onPressOut={() => pressOut(index)}
           >

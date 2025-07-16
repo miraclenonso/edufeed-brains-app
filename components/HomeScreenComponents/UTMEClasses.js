@@ -37,7 +37,7 @@ const UTMEClasses = ({navigation}) => {
       // Temporarily show Syllabus as clicked before navigating
       setSelectedTerm(label);
       setTimeout(() => {
-        navigation.navigate('SyllabusScreen');
+        navigation.replace('SyllabusScreen');
       }, 150); // Small delay to show the click effect
     } else {
       setSelectedTerm(label);

@@ -11,20 +11,28 @@ import Calculator from '../../components/ALLpracticeScreenComponents/Calculator'
 import QuestionAnswer from '../../components/ALLpracticeScreenComponents/QuestionAnswer';
 import PreviousNext from '../../components/ALLpracticeScreenComponents/PreviousNext';
 import AreYouSure from '../../components/ALLpracticeScreenComponents/AreYouSure';
+import Passage from '../../components/ALLpracticeScreenComponents/Passage';
 
-const questions = Array.from({ length: 40 }, (_, index) => ({
-  question: `Sample Question ${index + 1}: What is the correct answer?`,
-  options: [
-    { key: 'A', text: 'Option A' },
-    { key: 'B', text: 'Option B' },
-    { key: 'C', text: 'Option C' },
-    { key: 'D', text: 'Option D' },
-  ],
-}));
+const ALLpracticeScreen = ({ navigation, route }) => {
+  const { selectedSubjects, mode, time, questionsList } = route.params;
 
-const ALLpracticeScreen = ({ navigation }) => {
+  const [score, setScore] = useState(0);
+  const [timeTaken, setTimeTaken] = useState(0);
+  const [selectedOptions, setSelectedOptions] = useState({});
+  const [questionTimers, setQuestionTimers] = useState({});
+  const [passage, setPassage] = useState("");
+
+  const parseMinutesToSeconds = (timeStr) => {
+    if (!timeStr) return 1800; // default to 30 minutes
+    const num = parseInt(timeStr.replace('min', '').trim());
+    return num * 60;
+  };
+
+  const duration = parseMinutesToSeconds(time);
+
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [clicked, setClicked] = useState("");
+  const [isModalVisible, setModalVisible] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -41,7 +49,7 @@ const ALLpracticeScreen = ({ navigation }) => {
   );
 
   const handleNext = () => {
-    if (currentQuestionIndex < questions.length - 1) {
+    if (currentQuestionIndex < questionsList.length - 1) {
       setCurrentQuestionIndex((prev) => prev + 1);
     }
   };
@@ -52,12 +60,10 @@ const ALLpracticeScreen = ({ navigation }) => {
     }
   };
 
-
   useEffect(() => {
     const backAction = () => {
-      global.openConfirmation?.()
+      global.openConfirmation?.();
       setClicked("Back");
-      // Return true to prevent default behavior (i.e., prevent going back)
       return true;
     };
 
@@ -66,31 +72,66 @@ const ALLpracticeScreen = ({ navigation }) => {
       backAction
     );
 
-    return () => backHandler.remove(); // Cleanup on unmount
+    return () => backHandler.remove();
   }, []);
 
   return (
     <View style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"} />
       <View style={{ flex: 1 }}>
-        <Header clicked={clicked} setClicked={setClicked} duration={1800} onTimeUp={() => console.log("Time's up!")} />
+        <Header
+          mode={mode}
+          time={time}
+          clicked={clicked}
+          setClicked={setClicked}
+          duration={duration}
+          onFinish={(taken) => setTimeTaken(taken)}
+        />
         <Header2
-          totalQuestions={questions.length}
+          totalQuestions={questionsList.length}
           selected={currentQuestionIndex + 1}
           onQuestionSelect={(index) => setCurrentQuestionIndex(index - 1)}
           open={() => global.openCalculator?.()}
         />
         <ScrollView contentContainerStyle={{ paddingBottom: 100 }} showsVerticalScrollIndicator={false}>
           <QuestionAnswer
-            question={questions[currentQuestionIndex]}
+            questionsList={questionsList}
             index={currentQuestionIndex}
-            total={questions.length}
+            score={score}
+            selectedOptions={selectedOptions}
+            setSelectedOptions={setSelectedOptions}
+            setScore={setScore}
+            questionTimers={questionTimers}
+            setModalVisible={setModalVisible}
+            setQuestionTimers={setQuestionTimers}
+            setPassage={setPassage}
           />
         </ScrollView>
       </View>
-      <PreviousNext onNext={handleNext} onPrevious={handlePrevious} />
-      <AreYouSure navigation={navigation} clicked={clicked} setClicked={setClicked} />
+      <PreviousNext 
+        onNext={handleNext}
+        onPrevious={handlePrevious}
+        currentIndex={currentQuestionIndex + 1}
+        totalQuestions={questionsList.length}
+      />
+      <AreYouSure
+        navigation={navigation} 
+        clicked={clicked} 
+        score={score}
+        setScore={setScore}
+        setClicked={setClicked}
+        timeTaken={timeTaken}
+        selectedOptions={selectedOptions}
+        questionsList={questionsList}
+        questionTimers={questionTimers}
+        selectedSubjects={selectedSubjects}
+      />
       <Calculator />
+      <Passage
+        isModalVisible={isModalVisible}
+        setModalVisible={setModalVisible}
+        passage={passage}
+      />
     </View>
   );
 };

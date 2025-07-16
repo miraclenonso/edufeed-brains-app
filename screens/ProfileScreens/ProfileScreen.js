@@ -6,6 +6,7 @@ import Header from '../../components/ProfileScreenComponents/Header'
 import Body from '../../components/ProfileScreenComponents/Body'
 import changeNavigationBarColor from 'react-native-navigation-bar-color'
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-native-responsive-screen";
+import AreYouSure from '../../components/ProfileScreenComponents/AreYouSure'
 
 const ProfileScreen = ({navigation}) => {
 
@@ -42,9 +43,10 @@ const ProfileScreen = ({navigation}) => {
       <View style={{flex: 1}}>
         <Header navigation={navigation}/>
         <ScrollView contentContainerStyle={{paddingBottom: 40}} showsVerticalScrollIndicator={false}>
-          <Body/>
+          <Body navigation={navigation}/>
         </ScrollView>
       </View>
+      <AreYouSure navigation={navigation}/>
     </View>
   )
 }

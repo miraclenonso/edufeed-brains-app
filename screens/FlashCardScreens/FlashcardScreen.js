@@ -6,8 +6,11 @@ import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-nativ
 import changeNavigationBarColor from 'react-native-navigation-bar-color';
 import Header from '../../components/FlashcardScreenComponents/Header';
 import FlashCardList from '../../components/FlashcardScreenComponents/Card';
+import Options from '../../components/FlashcardScreenComponents/Options';
 
-const FlashcardScreen = ({ navigation }) => {
+const FlashcardScreen = ({ navigation, route }) => {
+
+  const { tableName, subject, topic, questionCount } = route.params;
 
   useFocusEffect(
     useCallback(() => {
@@ -41,8 +44,9 @@ const FlashcardScreen = ({ navigation }) => {
       <View style={styles.mainBG}>
         <StatusBar backgroundColor={Colors.bgprimary} barStyle="dark-content" />
         <Header navigation={navigation} />
-        <FlashCardList/>
+        <FlashCardList tableName={tableName} subject={subject} topic={topic} questionCount={questionCount} />
       </View>
+      <Options/>
     </View>
   );
 };

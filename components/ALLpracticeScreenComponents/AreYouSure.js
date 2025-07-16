@@ -18,10 +18,19 @@ import Animated, {
   runOnJS,
 } from "react-native-reanimated";
 
-const AreYouSure = ({ navigation, clicked }) => {
+const AreYouSure = ({ 
+  navigation, 
+  clicked, 
+  score, 
+  questionsList, 
+  questionTimers, 
+  timeTaken, 
+  selectedOptions,
+  selectedSubjects,
+}) => {
   const [isVisible, setIsVisible] = useState(false);
   const translateY = useSharedValue(300);
-
+  
   const openSheet = () => {
     setIsVisible(true);
     translateY.value = withSpring(0, { damping: 15, stiffness: 100 });
@@ -55,10 +64,29 @@ const AreYouSure = ({ navigation, clicked }) => {
       transform: [{ translateY: translateY.value }],
     };
   });
+  const attempted = Object.keys(selectedOptions).length;
+  const skipped = questionsList.length - attempted;
 
   const NextScreen = () => {
-    setTimeout(() => navigation.navigate("ALLresultpreviewScreen"), 100);
+    if (global.practiceTimerInterval) {
+      clearInterval(global.practiceTimerInterval);
+    }
+    
+    setTimeout(() => navigation.navigate("ALLresultpreviewScreen", {
+      score: score,
+      timeTaken: timeTaken,
+      attempted: attempted,
+      skipped: skipped,
+      questionsList: questionsList,
+      selectedOptions: selectedOptions,
+      timeData: questionTimers,
+      selectedSubjects: selectedSubjects,
+    }), 100);
   };
+
+  useEffect(() => {
+    global.goToResultScreen = NextScreen;
+  }, []);
 
   const handleYes = () => {
     closeSheet();
@@ -66,6 +94,10 @@ const AreYouSure = ({ navigation, clicked }) => {
   };
 
   const goBack = () => {
+    if (global.practiceTimerInterval) {
+      clearInterval(global.practiceTimerInterval);
+    }
+
     navigation.replace("PracticeScreen");
   };
 

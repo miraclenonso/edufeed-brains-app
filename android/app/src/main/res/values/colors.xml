@@ -1,4 +1,3 @@
 <resources>
-    <!-- Add this line (matches your #EDEDEE) -->
     <color name="splash_background">#FFEDEDEE</color>
 </resources>

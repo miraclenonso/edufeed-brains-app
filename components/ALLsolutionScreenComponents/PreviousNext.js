@@ -1,25 +1,59 @@
-import { StyleSheet, Text, View, Image, Pressable } from 'react-native'
-import React from 'react'
-import { widthPercentageToDP as wp } from 'react-native-responsive-screen'
-import Colors from '../../themes/colors'
-import Fonts from '../../themes/font'
+import { StyleSheet, Text, View, Image, Pressable } from 'react-native';
+import React from 'react';
+import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
+import Colors from '../../themes/colors';
+import Fonts from '../../themes/font';
 
-const PreviousNext = () => {
+const PreviousNext = ({ onNext, onPrevious, currentIndex, totalQuestions }) => {
   return (
     <View style={styles.mainBG}>
-      <Pressable style={styles.firstUI}>
-        <Image style={styles.ICON} source={require("../../images/left-arrow.png")} />
-        <Text style={styles.TXT}>PREVIOUS</Text>
+      <Pressable
+        style={styles.firstUI}
+        onPress={onPrevious}
+        disabled={currentIndex === 1}
+      >
+        <Image
+          style={[
+            styles.ICON,
+            { opacity: currentIndex === 1 ? 0 : 1 }
+          ]}
+          source={require("../../images/left-arrow.png")}
+        />
+        <Text
+          style={[
+            styles.TXT,
+            { opacity: currentIndex === 1 ? 0 : 1 }
+          ]}
+        >
+          BACK
+        </Text>
       </Pressable>
 
       {/* Styled Solution Button */}
-      <Pressable style={styles.middleUI} onPress={() => global.openExplanationSheet?.()} >
+      <Pressable style={styles.middleUI} onPress={() => global.openExplanationSheet?.()}>
         <Text style={styles.solutionTXT}>VIEW EXPLANATION</Text>
       </Pressable>
 
-      <Pressable style={styles.thirdUI}>
-        <Text style={styles.TXT}>NEXT</Text>
-        <Image style={styles.ICON} source={require("../../images/right-arrow.png")} />
+      <Pressable
+        style={styles.thirdUI}
+        onPress={onNext}
+        disabled={currentIndex === totalQuestions}
+      >
+        <Text
+          style={[
+            styles.TXT,
+            { opacity: currentIndex === totalQuestions ? 0 : 1 }
+          ]}
+        >
+          NEXT
+        </Text>
+        <Image
+          style={[
+            styles.ICON,
+            { opacity: currentIndex === totalQuestions ? 0 : 1 }
+          ]}
+          source={require("../../images/right-arrow.png")}
+        />
       </Pressable>
     </View>
   );

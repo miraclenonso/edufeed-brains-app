@@ -1,4 +1,6 @@
 import { StyleSheet } from 'react-native'
+import React, { useEffect } from 'react';
+import SplashScreen from 'react-native-splash-screen';;
 import { NavigationContainer } from '@react-navigation/native'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -28,6 +30,7 @@ import ALLresultpreviewScreen from './screens/ExampracticeScreens/ALLresultprevi
 import ALL2resultpreviewScreen from './screens/ExampracticeScreens/ALL2resultpreviewScreen';
 import ALLsolutionScreen from './screens/ExampracticeScreens/ALLsolutionScreen';
 import ALL2practiceScreen from './screens/ExampracticeScreens/ALL2practiceScreen';
+import PreparingQuestionsScreen from './screens/ExampracticeScreens/PreparingQuestionsScreen';
 
 //NOTES SCREENS
 import NotesScreen from './screens/NotesScreens/NotesScreen'
@@ -68,6 +71,12 @@ const Stack = createNativeStackNavigator();
 
 const App = () => {
 
+  useEffect(() => {
+    setTimeout(() => {
+      SplashScreen.hide(); 
+    }, 100);
+  }, []);
+
   return (
     <GestureHandlerRootView>
       <SafeAreaProvider>
@@ -97,6 +106,7 @@ const App = () => {
           <Stack.Screen name="ALLresultpreviewScreen" component={ALLresultpreviewScreen} />
           <Stack.Screen name="ALL2resultpreviewScreen" component={ALL2resultpreviewScreen} />
           <Stack.Screen name="ALLsolutionScreen" component={ALLsolutionScreen} />
+          <Stack.Screen name="PreparingQuestionsScreen" component={PreparingQuestionsScreen} />
 
           {/* NOTE SCREENS */}
           <Stack.Screen name="NotesScreen" component={NotesScreen} />
