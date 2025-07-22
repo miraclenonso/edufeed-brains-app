@@ -17,7 +17,7 @@ const POSTUTMEside1 = ({modep, setModep, institution, setInstitution, timep, set
 
   const modecategories = [
     { id: 'Practice Mode', label: 'Practice Mode' },
-    { id: 'Full Exam Mode', label: 'Full Exam Mode' },
+    { id: 'Exam Mode', label: 'Exam Mode' },
   ]
 
   let timecategories = [];

@@ -1,31 +1,179 @@
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
+import QuizMathView from '../MathViewComponents/QuizMathView';
+import QuizOptionMathView from '../MathViewComponents/QuizOptionMathView';
 
-const QuestionAnswer = ({ question, index, total }) => {
-  const [selected, setSelected] = useState(null);
+const QuestionAnswer = ({
+  subject,
+  question,
+  index,
+  total,
+  selectedOptions,
+  setSelectedOptions,
+  setScore,
+  questionTimers,
+  setQuestionTimers,
+  setModalVisible,
+  setPassage,
+  activeSubject,
+  activeIndex,
+}) => {
+  const [correctIndexes, setCorrectIndexes] = useState([]);
+  const intervalRef = useRef(null);
+
+  const isLatex = (str) => {
+    if (typeof str !== 'string') return false;
+    const latexPatterns = [
+      /\\frac/,
+      /\\sqrt/,
+      /\\begin\{.*?\}/,
+      /\\end\{.*?\}/,
+      /\\[a-zA-Z]+/,
+      /\$.*?\$/,
+      /\\\(|\\\)/,
+      /\\\[|\\\]/,
+    ];
+    return latexPatterns.some((pattern) => pattern.test(str));
+  };
+
+  const selected = selectedOptions?.[subject]?.[index] || null;
+
+  const handleSelect = (optionKey) => {
+    const selectedKey = optionKey?.toLowerCase();
+    const correct = question.correct_option?.toLowerCase();
+    const prevSelected = selectedOptions?.[subject]?.[index]?.toLowerCase();
+
+    setSelectedOptions((prev) => ({
+      ...prev,
+      [subject]: {
+        ...(prev[subject] || {}),
+        [index]: optionKey,
+      },
+    }));
+
+    const isAlreadyCorrect = correctIndexes.includes(index);
+    const isNowCorrect = selectedKey === correct;
+
+    if (isNowCorrect && !isAlreadyCorrect) {
+      setScore((prev) => ({
+        ...prev,
+        [subject]: (prev[subject] || 0) + 1,
+      }));
+      setCorrectIndexes((prev) => [...prev, index]);
+    } else if (!isNowCorrect && isAlreadyCorrect) {
+      setScore((prev) => ({
+        ...prev,
+        [subject]: Math.max((prev[subject] || 1) - 1, 0),
+      }));
+      setCorrectIndexes((prev) => prev.filter((i) => i !== index));
+    }
+  };
+
+useFocusEffect(
+  useCallback(() => {
+    // Only set up timer for active question when screen is focused
+    if (subject !== activeSubject || index !== activeIndex) {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+      return;
+    }
+
+    intervalRef.current = setInterval(() => {
+      setQuestionTimers((prev) => ({
+        ...prev,
+        [subject]: {
+          ...(prev[subject] || {}),
+          [index]: ((prev[subject]?.[index] || 0) + 1),
+        },
+      }));
+    }, 1000);
+
+    return () => {
+      // Cleanup when screen loses focus or component unmounts
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+    };
+  }, [activeSubject, activeIndex, subject, index, setQuestionTimers])
+);
+
+  useEffect(() => {
+  console.log("Timers:", questionTimers);
+}, [questionTimers]);
+
+  // ✅ Normalize question structure if needed
+  const buildOptions = () => {
+    if (!question) return [];
+    if (Array.isArray(question.options)) return question.options;
+
+    // Handle case when options are in option_a, option_b...
+    const keys = ['A', 'B', 'C', 'D'];
+    return keys
+      .map((key) => {
+        const text = question[`option_${key.toLowerCase()}`];
+        if (!text) return null;
+        return { key, text };
+      })
+      .filter(Boolean);
+  };
+
+  const options = buildOptions();
+
+  if (!question || !question.question || options.length === 0) {
+    return (
+      <View style={styles.container}>
+        <Text style={styles.qNumber}>Loading question...</Text>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.wrapper}>
       <View style={styles.container}>
         <Text style={styles.qNumber}>Question {index + 1}/{total}</Text>
-        <Text style={styles.question}>{question.question}</Text>
 
-        {question.options.map((option) => {
+        {isLatex(question.question) ? (
+          <QuizMathView key={`math-${index}`} latex={question.question} />
+        ) : (
+          <>
+          {question.passage && (
+            <Text style={styles.viewPassage} onPress={()=> {
+              setModalVisible(true); 
+              setPassage(question.passage);
+            }}>View Passage</Text>
+          )}
+          <Text style={styles.question}>{question.question}</Text>
+          </>
+        )}
+
+        {options.map((option) => {
           const isSelected = selected === option.key;
           return (
             <TouchableOpacity
               key={option.key}
               style={[styles.option, isSelected && styles.selectedOption]}
-              onPress={() => setSelected(option.key)}
+              onPress={() => handleSelect(option.key)}
             >
               <View style={styles.optionContent}>
                 <View style={[styles.radioOuter, isSelected && styles.radioOuterSelected]}>
                   {isSelected && <View style={styles.radioInner} />}
                 </View>
-                <Text style={styles.optionText}>{option.text}</Text>
+                {isLatex(option.text) ? (
+                  <QuizOptionMathView
+                    key={`option-${index}-${option.key}`}
+                    latex={option.text}
+                    style={styles.optionMathText}
+                  />
+                ) : (
+                  <Text style={styles.optionText}>{option.text}</Text>
+                )}
               </View>
             </TouchableOpacity>
           );
@@ -56,6 +204,13 @@ const styles = StyleSheet.create({
     marginBottom: wp("2%"),
     fontFamily: Fonts.secondary,
     color: Colors.fontprimary,
+  },
+  viewPassage: {
+    fontSize: wp("4.5%"),
+    marginBottom: wp("2%"),
+    fontFamily: Fonts.secondary,
+    color: Colors.orangespecial,
+    textDecorationLine: 'underline',
   },
   question: {
     fontSize: wp("4.5%"),
@@ -105,5 +260,9 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     flex: 1,
     flexWrap: 'wrap',
-  },  
+  },
+  optionMathText: {
+    flex: 1,
+    marginLeft: 10,
+  },
 });

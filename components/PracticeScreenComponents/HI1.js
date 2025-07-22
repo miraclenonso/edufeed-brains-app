@@ -7,7 +7,7 @@ import Modal from 'react-native-modal'
 
 const modecategories = [
   { id: 'Practice Mode', label: 'Practice Mode' },
-  { id: 'Full Exam Mode', label: 'Full Exam Mode' },
+  { id: 'Exam Mode', label: 'Exam Mode' },
 ]
 
 const timecategories = [
@@ -78,7 +78,7 @@ const HI1 = ({mode, setMode, time, setTime, question, setQuestion}) => {
         </Pressable>
       </View>
 
-      {mode == "Full Exam Mode" && (
+      {mode == "Exam Mode" && (
         <>
         <View>
           <Text style={styles.titleTXT}>Select Time</Text>

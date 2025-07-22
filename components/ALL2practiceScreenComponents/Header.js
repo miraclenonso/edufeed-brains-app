@@ -4,7 +4,7 @@ import Fonts from '../../themes/font'
 import Colors from '../../themes/colors'
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen'
 
-const Header = ({ duration, onTimeUp, clicked, setClicked }) => {
+const Header = ({ duration, onTimeUp,  setTimeTaken, setClicked }) => {
   const scaleAnim = useRef(new Animated.Value(1)).current
 
   const onPressIn = () => {
@@ -43,6 +43,7 @@ const Header = ({ duration, onTimeUp, clicked, setClicked }) => {
 
     intervalRef.current = setInterval(() => {
       setSecondsLeft((prev) => {
+        console.log(prev);
         if (prev <= 1) {
           clearInterval(intervalRef.current);
           if (onTimeUp) onTimeUp();
@@ -50,7 +51,10 @@ const Header = ({ duration, onTimeUp, clicked, setClicked }) => {
         }
         return prev - 1;
       });
+      setTimeTaken((prev) => prev + 1);
     }, 1000);
+
+    global.practiceTimerInterval = intervalRef.current;
 
     return () => clearInterval(intervalRef.current);
   }, [duration]);
@@ -78,7 +82,7 @@ const Header = ({ duration, onTimeUp, clicked, setClicked }) => {
               source={require('../../images/arrow-left.png')}
             />
           </Pressable>
-          <Text style={styles.txtOneUI}>Practice Mode</Text>
+          <Text style={styles.txtOneUI}>Exam Mode</Text>
         </View>
 
         {/* Timer + Finish Button */}

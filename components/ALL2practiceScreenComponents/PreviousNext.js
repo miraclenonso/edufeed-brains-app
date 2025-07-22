@@ -4,18 +4,22 @@ import { widthPercentageToDP as wp } from 'react-native-responsive-screen'
 import Colors from '../../themes/colors'
 import Fonts from '../../themes/font'
 
-const PreviousNext = ({ onNext, onPrevious }) => {
+const PreviousNext = ({ onNext, onPrevious, hideBackButton, hideNextButton }) => {
   return (
     <View style={styles.mainBG}>
-      <Pressable style={styles.firstUI} onPress={onPrevious}>
-        <Image style={styles.ICON} source={require("../../images/left-arrow.png")} />
-        <Text style={styles.TXT}>PREVIOUS</Text>
-      </Pressable>
+      {!hideBackButton && (
+        <Pressable style={styles.firstUI} onPress={onPrevious}>
+          <Image style={styles.ICON} source={require("../../images/left-arrow.png")} />
+          <Text style={styles.TXT}>BACK</Text>
+        </Pressable>
+      )}
       <View style={styles.secondUI} />
-      <Pressable style={styles.thirdUI} onPress={onNext}>
-        <Text style={styles.TXT}>NEXT</Text>
-        <Image style={styles.ICON} source={require("../../images/right-arrow.png")} />
-      </Pressable>
+      {!hideNextButton && (
+        <Pressable style={styles.thirdUI} onPress={onNext}>
+          <Text style={styles.TXT}>NEXT</Text>
+          <Image style={styles.ICON} source={require("../../images/right-arrow.png")} />
+        </Pressable>
+      )}
     </View>
   );
 };

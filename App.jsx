@@ -29,6 +29,7 @@ import ALLpracticeScreen from './screens/ExampracticeScreens/ALLpracticeScreen';
 import ALLresultpreviewScreen from './screens/ExampracticeScreens/ALLresultpreviewScreen';
 import ALL2resultpreviewScreen from './screens/ExampracticeScreens/ALL2resultpreviewScreen';
 import ALLsolutionScreen from './screens/ExampracticeScreens/ALLsolutionScreen';
+import ALL2solutionScreen from './screens/ExampracticeScreens/ALL2solutionScreen';
 import ALL2practiceScreen from './screens/ExampracticeScreens/ALL2practiceScreen';
 import PreparingQuestionsScreen from './screens/ExampracticeScreens/PreparingQuestionsScreen';
 
@@ -106,6 +107,7 @@ const App = () => {
           <Stack.Screen name="ALLresultpreviewScreen" component={ALLresultpreviewScreen} />
           <Stack.Screen name="ALL2resultpreviewScreen" component={ALL2resultpreviewScreen} />
           <Stack.Screen name="ALLsolutionScreen" component={ALLsolutionScreen} />
+          <Stack.Screen name="ALL2solutionScreen" component={ALL2solutionScreen} />
           <Stack.Screen name="PreparingQuestionsScreen" component={PreparingQuestionsScreen} />
 
           {/* NOTE SCREENS */}

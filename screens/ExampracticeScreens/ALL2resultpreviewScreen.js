@@ -6,8 +6,15 @@ import changeNavigationBarColor from 'react-native-navigation-bar-color'
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-native-responsive-screen";
 import Header from '../../components/ALL2resultpreviewScreenComponents/Header'
 import Body from '../../components/ALL2resultpreviewScreenComponents/Body'
+import generateTopicBreakdownForFourSubjects from '../../utils/ExamPractice/generateTopicBreakdownForFourSubjects'
 
-const ALL2resultpreviewScreen = ({navigation}) => {
+const ALL2resultpreviewScreen = ({navigation, route}) => {
+
+  const {scores, timeTaken, attemptedSkipped, questionsList, selectedOptions, timeData, selectedSubjects} = route.params;
+
+  const topicBreakdown = generateTopicBreakdownForFourSubjects(questionsList, selectedSubjects, selectedOptions);
+
+  useEffect(()=> console.log(questionsList), []);
 
   useFocusEffect(
     useCallback(() => {
@@ -45,7 +52,17 @@ const ALL2resultpreviewScreen = ({navigation}) => {
       <View style={{flex: 1}}>
         <Header navigation={navigation}/>
         <ScrollView contentContainerStyle={{paddingBottom: 40}} showsVerticalScrollIndicator={false}>
-          <Body navigation={navigation} />
+          <Body 
+            navigation={navigation}
+            scores={scores}
+            timeTaken={timeTaken}
+            attemptedSkipped={attemptedSkipped}
+            questionsList={questionsList}
+            selectedOptions={selectedOptions}
+            selectedSubjects={selectedSubjects}
+            timeData={timeData}
+            topicBreakdown={topicBreakdown}
+          />
         </ScrollView>
       </View>
     </View>

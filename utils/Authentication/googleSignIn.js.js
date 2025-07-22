@@ -139,7 +139,7 @@ export const handleGoogleSignIn = async ({ navigation, setLoading, setIdToken })
 
   } catch (err) {
     console.error('Google Sign-In Error:', err);
-    ToastAndroid.show('Unexpected error. Please try again.', ToastAndroid.LONG);
+    ToastAndroid.show(`Error: ${err?.message || err}`, ToastAndroid.LONG);
   } finally {
     setLoading(false);
   }

@@ -85,7 +85,7 @@ const ALLpracticeScreen = ({ navigation, route }) => {
           clicked={clicked}
           setClicked={setClicked}
           duration={duration}
-          onFinish={(taken) => setTimeTaken(taken)}
+          setTimeTaken={setTimeTaken}
         />
         <Header2
           totalQuestions={questionsList.length}

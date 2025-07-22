@@ -9,12 +9,15 @@ import PreviousNext from '../../components/ALLsolutionScreenComponents/PreviousN
 import Header2 from '../../components/ALLsolutionScreenComponents/Header2';
 import QuestionAnswer from '../../components/ALLsolutionScreenComponents/QuestionAnswer';
 import Explanation from '../../components/ALLsolutionScreenComponents/Explanation';
+import Passage from '../../components/ALLsolutionScreenComponents/Passage';
 
 const ALLsolutionScreen = ({ navigation, route }) => {
   const { questionsList, selectedOptions, timeData } = route.params;
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [score, setScore] = useState(0);
+  const [passage, setPassage] = useState("");
+  const [isModalVisible, setModalVisible] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -68,6 +71,8 @@ const ALLsolutionScreen = ({ navigation, route }) => {
             questionsList={questionsList}
             index={currentQuestionIndex}
             score={score}
+            setPassage={setPassage}
+            setModalVisible={setModalVisible}
             selectedOptions={selectedOptions}
             setSelectedOptions={() => {}}
             setScore={() => {}}
@@ -84,6 +89,11 @@ const ALLsolutionScreen = ({ navigation, route }) => {
       <Explanation
         questionsList={questionsList}
         index={currentQuestionIndex}
+      />
+      <Passage
+        isModalVisible={isModalVisible}
+        setModalVisible={setModalVisible}
+        passage={passage}
       />
     </View>
   );

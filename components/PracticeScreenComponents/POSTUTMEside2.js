@@ -73,8 +73,8 @@ const POSTUTMEside2 = ({ modep, institution, navigation, timep }) => {
   };
 
  const nextScreen = () => {
-  // SPECIAL CASE: UNILAG or UNILORIN in Full Exam Mode — skip checks
-  if ((institution === "UNILAG" || institution === "UNILORIN") && modep === "Full Exam Mode") {
+  // SPECIAL CASE: UNILAG or UNILORIN in Exam Mode — skip checks
+  if ((institution === "UNILAG" || institution === "UNILORIN") && modep === "Exam Mode") {
     navigation.navigate("ALLpreviewScreen", {
       mode: modep,
       time: timep,
@@ -101,7 +101,7 @@ const POSTUTMEside2 = ({ modep, institution, navigation, timep }) => {
       ToastAndroid.show("Please select a subject", ToastAndroid.SHORT);
     }
   } else {
-    // Full Exam Mode for other institutions
+    // Exam Mode for other institutions
     const hasEnglish = selectedSubjects.includes('English Language');
     const total = selectedSubjects.length;
 
@@ -134,7 +134,7 @@ const POSTUTMEside2 = ({ modep, institution, navigation, timep }) => {
     <View style={{ width: '100%' }}>
       <View>
 
-        { !((institution === "UNILAG" || institution === "UNILORIN") && modep === "Full Exam Mode") && (
+        { !((institution === "UNILAG" || institution === "UNILORIN") && modep === "Exam Mode") && (
           <>
           <Text style={styles.titleTXT}>
             {modep === "Practice Mode" ? 'Select one subject' : 'Select four subjects'}

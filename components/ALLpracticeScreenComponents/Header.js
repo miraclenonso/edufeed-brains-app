@@ -4,7 +4,7 @@ import Fonts from '../../themes/font'
 import Colors from '../../themes/colors'
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen'
 
-const Header = ({ duration, setClicked, onFinish  }) => {
+const Header = ({ duration, setClicked, setTimeTaken }) => {
   const scaleAnim = useRef(new Animated.Value(1)).current
 
   const onPressIn = () => {
@@ -24,8 +24,6 @@ const Header = ({ duration, setClicked, onFinish  }) => {
   }
 
   const finishPressed = () => {
-    const timeTaken = duration - secondsLeft;
-    if (onFinish) onFinish(timeTaken);
     global.openConfirmation?.()
     setClicked("Finish");
   }
@@ -58,8 +56,8 @@ const Header = ({ duration, setClicked, onFinish  }) => {
   
         return prev - 1;
       });
+      setTimeTaken((prev) => prev + 1);
     }, 1000);
-
 
     global.practiceTimerInterval = intervalRef.current;
     

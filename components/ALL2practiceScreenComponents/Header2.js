@@ -1,18 +1,47 @@
-import { StyleSheet, Text, View, Image, Pressable, ScrollView } from 'react-native'
-import React, { useState } from 'react'
-import Fonts from '../../themes/font'
-import Colors from '../../themes/colors'
-import { widthPercentageToDP as wp } from 'react-native-responsive-screen'
+import { StyleSheet, Text, View, Image, Pressable, ScrollView } from 'react-native';
+import React, { useRef, useEffect } from 'react';
+import Fonts from '../../themes/font';
+import Colors from '../../themes/colors';
+import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 
-const Header2 = ({ totalQuestions = 40, onQuestionSelect, selected = 1, open }) => {
+const Header2 = ({ totalQuestions = 40, onQuestionSelect, selected = 1, open, subject = '' }) => {
+  const scrollRef = useRef(null);
+
+  const getQuestionCount = () => {
+    if (subject?.toLowerCase() === 'english') {
+      return 60;
+    }
+    return totalQuestions > 0 ? totalQuestions : 40; // fallback
+  };
+
+  const questionCount = getQuestionCount();
+
+  // Ensure selected is within bounds
+  const safeSelected = Math.min(Math.max(1, selected), questionCount);
+  if (safeSelected !== selected) {
+    // This will trigger a re-render with the corrected value
+    onQuestionSelect?.(safeSelected);
+    return null; // Skip rendering until corrected value comes back
+  }
+
   const handleSelect = (num) => {
     onQuestionSelect?.(num);
   };
 
+  useEffect(() => {
+    if (scrollRef.current && safeSelected > 0) {
+      const itemWidth = wp("9%") + wp("3.2%");
+      scrollRef.current.scrollTo({
+        x: (safeSelected - 1) * itemWidth,
+        animated: true,
+      });
+    }
+  }, [safeSelected, questionCount]); // Add questionCount to dependencies
+
   const renderQuestionIndicators = () => {
     const circles = [];
-    for (let i = 1; i <= totalQuestions; i++) {
-      const isActive = selected === i;
+    for (let i = 1; i <= questionCount; i++) {
+      const isActive = safeSelected === i;
       circles.push(
         <Pressable
           key={i}
@@ -31,7 +60,13 @@ const Header2 = ({ totalQuestions = 40, onQuestionSelect, selected = 1, open }) 
 
   return (
     <View style={styles.main}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.subMainOne}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={styles.subMainOne}
+        ref={scrollRef}
+        contentContainerStyle={{ paddingRight: wp("3.2%") }}
+      >
         {renderQuestionIndicators()}
       </ScrollView>
       <Pressable onPress={open} style={styles.subMainTwo}>
@@ -41,7 +76,7 @@ const Header2 = ({ totalQuestions = 40, onQuestionSelect, selected = 1, open }) 
   );
 };
 
-export default Header2
+export default Header2;
 
 const styles = StyleSheet.create({
   main: {
@@ -49,7 +84,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: wp("5s%"),
+    paddingHorizontal: wp("5%"),
   },
   subMainOne: {
     flexDirection: 'row',
@@ -76,4 +111,4 @@ const styles = StyleSheet.create({
     fontSize: wp("4.5%"),
     fontFamily: Fonts.secondary,
   },
-})
+});

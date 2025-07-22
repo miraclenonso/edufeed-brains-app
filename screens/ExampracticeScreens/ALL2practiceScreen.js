@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback, } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, Animated, TouchableOpacity,
   Dimensions, StatusBar, BackHandler
@@ -14,29 +14,51 @@ import Calculator from '../../components/ALL2practiceScreenComponents/Calculator
 import QuestionAnswer from '../../components/ALL2practiceScreenComponents/QuestionAnswer';
 import PreviousNext from '../../components/ALL2practiceScreenComponents/PreviousNext';
 import AreYouSure from '../../components/ALL2practiceScreenComponents/AreYouSure';
+import Passage from '../../components/ALL2practiceScreenComponents/Passage';
 
 const { width } = Dimensions.get('window');
 
 const ALL2practiceScreen = ({ navigation, route }) => {
-  const { selectedSubjects } = route.params;
+  const { selectedSubjects = [], questionsList = [], mode, time } = route.params || {};
 
-  const subjects = Object.fromEntries(
-    selectedSubjects.map(subject => [
-      subject,
-      Array.from({ length: 40 }, (_, i) => ({
-        question: `${subject.charAt(0).toUpperCase() + subject.slice(1)} Question ${i + 1}: What is the correct answer?`,
-        options: ['A', 'B', 'C', 'D'].map(key => ({ key, text: `Option ${key}` })),
-      }))
-    ])
-  );
+  const [passage, setPassage] = useState("");
+  const [isModalVisible, setModalVisible] = useState(false);
 
-  const subjectKeys = Object.keys(subjects);
+  // ✅ Build questionsPerSubject based only on selectedSubjects
+  const questionsPerSubject = selectedSubjects.reduce((acc, subject) => {
+    const subjectItem = questionsList.find(item => item.subject === subject);
+    acc[subject] = subjectItem?.questions || [];
+    return acc;
+  }, {});
+
+  const subjectKeys = selectedSubjects;
 
   const [clicked, setClicked] = useState('');
   const [questionIndices, setQuestionIndices] = useState(
     Object.fromEntries(subjectKeys.map(subject => [subject, 0]))
   );
+
+  useEffect(() => {
+    const subjectKey = subjectKeys[activeTab];
+    verticalScrollRefs.current[subjectKey]?.scrollTo({ y: 0, animated: false });
+  }, [questionIndices]);
+
+  const [selectedOptions, setSelectedOptions] = useState(
+    Object.fromEntries(subjectKeys.map(subject => [subject, {}]))
+  );
+
+  const [scores, setScores] = useState(
+    Object.fromEntries(subjectKeys.map(subject => [subject, 0]))
+  );
+
+  const [questionTimers, setQuestionTimers] = useState(
+    Object.fromEntries(subjectKeys.map(subject => [subject, {}]))
+  );
+
+  const [timeTaken, setTimeTaken] = useState(0);
+
   const scrollRef = useRef(null);
+  const verticalScrollRefs = useRef({});
   const scrollX = useRef(new Animated.Value(0)).current;
   const [activeTab, setActiveTab] = useState(0);
 
@@ -53,7 +75,7 @@ const ALL2practiceScreen = ({ navigation, route }) => {
   const handleNext = () => {
     const subjectKey = subjectKeys[activeTab];
     const currentIndex = questionIndices[subjectKey];
-    if (currentIndex < subjects[subjectKey].length - 1) {
+    if (currentIndex < (questionsPerSubject[subjectKey]?.length || 0) - 1) {
       setQuestionIndices(prev => ({
         ...prev,
         [subjectKey]: currentIndex + 1,
@@ -95,10 +117,25 @@ const ALL2practiceScreen = ({ navigation, route }) => {
     return () => backHandler.remove();
   }, []);
 
-  const indicatorTranslateX = scrollX.interpolate({
-    inputRange: subjectKeys.map((_, i) => i * width),
-    outputRange: subjectKeys.map((_, i) => i * 100), // Assuming each tab is ~100px wide
-  });
+  const indicatorTranslateX =
+    subjectKeys.length >= 2
+      ? scrollX.interpolate({
+          inputRange: subjectKeys.map((_, i) => i * width),
+          outputRange: subjectKeys.map((_, i) => i * 100),
+        })
+      : new Animated.Value(0);
+  
+  const currentSubject = subjectKeys[activeTab];
+  const currentQuestionIndex = questionIndices[currentSubject] || 0;
+
+  const isFirstSubject = activeTab === 0;
+  const isLastSubject = activeTab === subjectKeys.length - 1;
+
+  const isFirstQuestion = currentQuestionIndex === 0;
+  const isLastQuestion = currentQuestionIndex === (questionsPerSubject[currentSubject]?.length || 0) - 1;
+
+  const hideBackButton = isFirstSubject && isFirstQuestion;
+  const hideNextButton = isLastSubject && isLastQuestion;
 
   return (
     <View style={styles.mainBG}>
@@ -107,8 +144,8 @@ const ALL2practiceScreen = ({ navigation, route }) => {
       <Header
         clicked={clicked}
         setClicked={setClicked}
-        duration={1800}
-        onTimeUp={() => console.log("Time's up!")}
+        duration={7200}
+        setTimeTaken={setTimeTaken}
       />
 
       <View style={styles.tabWrapper}>
@@ -124,28 +161,33 @@ const ALL2practiceScreen = ({ navigation, route }) => {
               </Text>
             </TouchableOpacity>
           ))}
-          <Animated.View
-            style={[
-              styles.indicator,
-              {
-                transform: [{ translateX: indicatorTranslateX }],
-              },
-            ]}
-          />
+          {subjectKeys.length >= 2 && (
+            <Animated.View
+              style={[
+                styles.indicator,
+                {
+                  transform: [{ translateX: indicatorTranslateX }],
+                },
+              ]}
+            />
+          )}
         </ScrollView>
       </View>
 
-      <Header2
-        totalQuestions={subjects[subjectKeys[activeTab]].length}
-        selected={questionIndices[subjectKeys[activeTab]] + 1}
-        onQuestionSelect={(newIndex) =>
-          setQuestionIndices(prev => ({
-            ...prev,
-            [subjectKeys[activeTab]]: newIndex - 1,
-          }))
-        }
-        open={() => global.openCalculator?.()}
-      />
+      {subjectKeys.length > 0 && (
+        <Header2
+          totalQuestions={questionsPerSubject[subjectKeys[activeTab]]?.length || 0}
+          selected={(questionIndices[subjectKeys[activeTab]] || 0) + 1}
+          subject={subjectKeys[activeTab]}
+          onQuestionSelect={(newIndex) =>
+            setQuestionIndices(prev => ({
+              ...prev,
+              [subjectKeys[activeTab]]: newIndex - 1,
+            }))
+          }
+          open={() => global.openCalculator?.()}
+        />
+      )}
 
       <Animated.ScrollView
         ref={scrollRef}
@@ -163,22 +205,57 @@ const ALL2practiceScreen = ({ navigation, route }) => {
         {subjectKeys.map((subjectKey) => (
           <View key={subjectKey} style={{ width }}>
             <ScrollView
+              ref={(ref) => {
+                if (ref) verticalScrollRefs.current[subjectKey] = ref;
+              }}
               contentContainerStyle={styles.questionContainer}
               showsVerticalScrollIndicator={false}
             >
               <QuestionAnswer
-                question={subjects[subjectKey][questionIndices[subjectKey]]}
+                subject={subjectKey}
+                question={questionsPerSubject[subjectKey]?.[questionIndices[subjectKey]]}
                 index={questionIndices[subjectKey]}
-                total={subjects[subjectKey].length}
+                total={questionsPerSubject[subjectKey]?.length || 0}
+                selectedOptions={selectedOptions}
+                setSelectedOptions={setSelectedOptions}
+                setScore={setScores}
+                questionTimers={questionTimers}
+                setQuestionTimers={setQuestionTimers}
+                setModalVisible={setModalVisible}
+                setPassage={setPassage}
+                activeSubject={subjectKeys[activeTab]}
+                activeIndex={questionIndices[subjectKeys[activeTab]]}
               />
             </ScrollView>
           </View>
         ))}
       </Animated.ScrollView>
 
-      <PreviousNext onNext={handleNext} onPrevious={handlePrevious} />
-      <AreYouSure navigation={navigation} clicked={clicked} setClicked={setClicked} />
+      <PreviousNext 
+        onNext={handleNext} 
+        onPrevious={handlePrevious}
+        hideBackButton={hideBackButton} 
+        hideNextButton={hideNextButton}
+      />
+
+      <AreYouSure
+        navigation={navigation}
+        clicked={clicked}
+        setClicked={setClicked}
+        scores={scores}
+        selectedOptions={selectedOptions}
+        questionsList={questionsPerSubject}
+        timeTaken={timeTaken}
+        selectedSubjects={subjectKeys}
+        questionTimers={questionTimers}
+      />
+
       <Calculator />
+      <Passage
+        isModalVisible={isModalVisible}
+        setModalVisible={setModalVisible}
+        passage={passage}
+      />
     </View>
   );
 };
@@ -224,6 +301,6 @@ const styles = StyleSheet.create({
     width: 100,
   },
   questionContainer: {
-    paddingBottom: 100,
+    paddingBottom: 10,
   },
 });

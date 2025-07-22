@@ -9,11 +9,9 @@ import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 const QuestionAnswer = ({
   questionsList,
   index,
-  score,
-  setScore,
   selectedOptions,
-  setSelectedOptions,
   timeData,
+  setPassage,
 }) => {
   const isSolutionMode = true;
   const [correctIndexes, setCorrectIndexes] = useState([]);
@@ -92,7 +90,15 @@ const QuestionAnswer = ({
       {isLatex(question.question) ? (
         <QuizMathView key={`math-${index}`} latex={question.question} />
       ) : (
+        <>
+        {question.passage && (
+          <Text style={styles.viewPassage} onPress={()=> {
+            setModalVisible(true); 
+            setPassage(question.passage);
+          }}>View Passage</Text>
+        )}
         <Text style={styles.question}>{question.question}</Text>
+        </>
       )}
 
       {options.map((option) => {
@@ -196,6 +202,13 @@ const styles = StyleSheet.create({
     fontSize: wp("3.8%"),
     fontFamily: Fonts.secondary,
     color: Colors.fontprimary,
+  },
+  viewPassage: {
+    fontSize: wp("4.5%"),
+    marginBottom: wp("2%"),
+    fontFamily: Fonts.secondary,
+    color: Colors.orangespecial,
+    textDecorationLine: 'underline',
   },
   question: {
     fontSize: wp("4.5%"),

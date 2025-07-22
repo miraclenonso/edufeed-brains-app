@@ -18,23 +18,34 @@ import Animated, {
   runOnJS,
 } from "react-native-reanimated";
 
-const AreYouSure = ({ navigation, clicked }) => {
+const AreYouSure = ({
+  navigation,
+  clicked,
+  scores,
+  questionsList,
+  questionTimers,
+  timeTaken,
+  selectedOptions,
+  selectedSubjects,
+}) => {
   const [isVisible, setIsVisible] = useState(false);
   const translateY = useSharedValue(300);
 
   const openSheet = () => {
     setIsVisible(true);
-    translateY.value = withSpring(0, { damping: 15 });
+    translateY.value = withSpring(0, { damping: 15, stiffness: 100 });
   };
 
   const closeSheet = () => {
-    translateY.value = withTiming(300, { duration: 200 }, () => {
-      runOnJS(setIsVisible)(false);
-    });
+    translateY.value = withTiming(300, { duration: 200 });
+    setTimeout(() => setIsVisible(false), 200);
   };
 
   useEffect(() => {
     global.openConfirmation = openSheet;
+    return () => {
+      global.openConfirmation = null;
+    };
   }, []);
 
   const dragGesture = Gesture.Pan()
@@ -47,7 +58,7 @@ const AreYouSure = ({ navigation, clicked }) => {
       if (e.translationY > 100) {
         runOnJS(closeSheet)();
       } else {
-        translateY.value = withSpring(0, { damping: 15 });
+        translateY.value = withSpring(0, { damping: 15, stiffness: 100 });
       }
     });
 
@@ -57,9 +68,51 @@ const AreYouSure = ({ navigation, clicked }) => {
     };
   });
 
+
+  // ✅ Build per‑subject attempted / skipped when questionsList is an object
+const attemptedSkipped = Object.entries(questionsList).map(
+  ([subject, questions]) => {
+    const userAnswers = selectedOptions?.[subject] || {};        // answers the user picked
+    const attempted = questions.filter((_, idx) =>
+      userAnswers[idx] !== undefined && userAnswers[idx] !== null
+    ).length;
+
+    return {
+      subject,
+      attempted,
+      skipped: questions.length - attempted,
+    };
+  }
+);
+
+
+useEffect(()=> console.log(attemptedSkipped), [scores]);
+
   const NextScreen = () => {
-    setTimeout(() => navigation.navigate("ALL2resultpreviewScreen"), 100);
+
+    if (global.practiceTimerInterval) {
+      clearInterval(global.practiceTimerInterval);
+    }
+
+    setTimeout(() => {
+      navigation.navigate("ALL2resultpreviewScreen", {
+        scores: scores,
+        timeTaken: timeTaken,
+        attemptedSkipped: attemptedSkipped,
+        questionsList: questionsList,
+        selectedOptions: selectedOptions,
+        timeData: questionTimers,
+        selectedSubjects: selectedSubjects,
+      });
+    }, 100);
   };
+
+  useEffect(() => {
+    global.goToResultScreen = NextScreen;
+    return () => {
+      global.goToResultScreen = null;
+    };
+  }, []);
 
   const handleYes = () => {
     closeSheet();
@@ -67,6 +120,9 @@ const AreYouSure = ({ navigation, clicked }) => {
   };
 
   const goBack = () => {
+    if (global.practiceTimerInterval) {
+      clearInterval(global.practiceTimerInterval);
+    }
     navigation.replace("PracticeScreen");
   };
 
@@ -77,7 +133,6 @@ const AreYouSure = ({ navigation, clicked }) => {
           <GestureDetector gesture={dragGesture}>
             <Animated.View style={[styles.bottomSheet, animatedStyle]}>
               <View style={styles.dragHandle} />
-
               <Text style={styles.title}>
                 {clicked === "Finish" ? "Submit Answers?" : "Exit Practice?"}
               </Text>
@@ -86,7 +141,6 @@ const AreYouSure = ({ navigation, clicked }) => {
                   ? "Are you sure you want to submit your answers? You won’t be able to change them afterward."
                   : "You haven't finished this practice. Going back now will clear your progress. Are you sure you want to exit?"}
               </Text>
-
               <View style={styles.buttonRow}>
                 <TouchableOpacity style={styles.noButton} onPress={closeSheet}>
                   <Text style={styles.noText}>

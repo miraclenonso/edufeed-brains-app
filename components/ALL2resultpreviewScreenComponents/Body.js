@@ -7,18 +7,54 @@ import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-nat
 
 const Color = Colors.orangespecial;
 
-const Body = ({ navigation }) => {
+const Body = ({ 
+  navigation,
+  scores,
+  attemptedSkipped,
+  timeTaken,
+  timeData,
+  selectedSubjects,
+  selectedOptions,
+  questionsList,
+  topicBreakdown,
+}) => {
+
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const progressAnim = useRef(new Animated.Value(0)).current;
   const scaleAnim = useRef(new Animated.Value(0.9)).current;
   const buttonScaleAnim = useRef(new Animated.Value(1)).current;
   const circleProgressAnim = useRef(new Animated.Value(0)).current;
 
-  const correctAnswers = 30;
-  const attemptedQuestions = 47;
+  const formatTime = (totalSeconds) => {
+    const hours = Math.floor(totalSeconds / 3600).toString().padStart(2, '0');
+    const minutes = Math.floor((totalSeconds % 3600) / 60).toString().padStart(2, '0');
+    const seconds = (totalSeconds % 60).toString().padStart(2, '0');
+    return `${hours}:${minutes}:${seconds}`;
+  };
 
-  const accuracyPercentage = attemptedQuestions > 0
-    ? Math.round((correctAnswers / 50) * 100)
+  const subjectTimeTaken = {};
+  
+  Object.entries(timeData).forEach(([subject, questions]) => {
+    const totalTime = Object.values(questions).reduce((sum, val) => sum + val, 0);
+    subjectTimeTaken[subject] = totalTime;
+  });
+
+  const groupedBySubject = topicBreakdown.reduce((acc, entry) => {
+    if (!acc[entry.subject]) acc[entry.subject] = [];
+    acc[entry.subject].push(entry);
+    return acc;
+  }, {});
+
+  //ALL VALUES
+  const totalScore = Object.values(scores).reduce((acc, curr) => acc + curr, 0);
+  const correctAnswers = totalScore;
+  const incorrectAnswers= 180 - correctAnswers;
+  const totalAttempted = attemptedSkipped.reduce((sum, item) => sum + item.attempted, 0);
+  const totalSkipped = attemptedSkipped.reduce((sum, item) => sum + item.skipped, 0);
+  const formattedTimeTaken = formatTime(timeTaken);
+
+  const accuracyPercentage = totalAttempted > 0
+    ? Math.round((correctAnswers / 180) * 100)
     : 0;
 
   const [expandedSubject, setExpandedSubject] = useState(null);
@@ -73,8 +109,13 @@ const Body = ({ navigation }) => {
     }).start();
   };
 
-  const handleClick = () => {
-    navigation.navigate("ALLsolutionScreen");
+  const handleClick =()=> {
+    navigation.navigate("ALL2solutionScreen", {
+      questionsList: questionsList,
+      selectedOptions: selectedOptions,
+      timeData: timeData,
+      selectedSubjects: selectedSubjects,
+    });
   };
 
   return (
@@ -82,19 +123,19 @@ const Body = ({ navigation }) => {
 
       <Animated.View style={[styles.metricsGrid, { transform: [{ scale: scaleAnim }] }]}>
         <View style={styles.metricCard}>
-          <Text style={styles.metricValue}>{correctAnswers} / 50</Text>
+          <Text style={styles.metricValue}>{totalScore} / 180</Text>
           <Text style={styles.metricLabel}>Score</Text>
         </View>
         <View style={styles.metricCard}>
-          <Text style={styles.metricValue}>12:30</Text>
+          <Text style={styles.metricValue}>{formattedTimeTaken}</Text>
           <Text style={styles.metricLabel}>Time Taken</Text>
         </View>
         <View style={styles.metricCard}>
-          <Text style={styles.metricValue}>{attemptedQuestions}</Text>
+          <Text style={styles.metricValue}>{totalAttempted}</Text>
           <Text style={styles.metricLabel}>Attempted</Text>
         </View>
         <View style={styles.metricCard}>
-          <Text style={styles.metricValue}>{50 - attemptedQuestions}</Text>
+          <Text style={styles.metricValue}>{totalSkipped}</Text>
           <Text style={styles.metricLabel}>Skipped</Text>
         </View>
       </Animated.View>
@@ -103,11 +144,11 @@ const Body = ({ navigation }) => {
         <Text style={styles.sectionTitle}>Accuracy Analysis</Text>
         <View style={styles.accuracyContainer}>
           <View style={styles.accuracyItem}>
-            <Text style={styles.accuracyValue}>{correctAnswers}</Text>
+            <Text style={styles.accuracyValue}>{totalScore}</Text>
             <Text style={styles.accuracyLabel}>Correct</Text>
           </View>
           <View style={styles.accuracyItem}>
-            <Text style={styles.accuracyValue}>{50 - correctAnswers}</Text>
+            <Text style={styles.accuracyValue}>{incorrectAnswers}</Text>
             <Text style={styles.accuracyLabel}>Incorrect</Text>
           </View>
           <View style={styles.accuracyItem}>
@@ -128,57 +169,81 @@ const Body = ({ navigation }) => {
       </View>
 
       {/* New Section: Collapsible Accuracy by Subject */}
+
       <View style={styles.sectionCard}>
-        <Text style={styles.sectionTitle}>Subject Accuracy Breakdown</Text>
-        {[
-          { subject: "Chemistry", correct: 12, attempted: 15 },
-          { subject: "Physics", correct: 9, attempted: 12 },
-          { subject: "Biology", correct: 5, attempted: 7 },
-          { subject: "English", correct: 4, attempted: 6 },
-        ].map(({ subject, correct, attempted }, index) => {
-          const accuracy = Math.round((correct / attempted) * 100);
-          return (
-            <View key={index}>
-              <TouchableOpacity onPress={() => toggleAccuracy(subject)} style={styles.topicCard}>
-                <Text style={styles.topicText}>{subject}</Text>
-                <Text style={styles.topicPercent}>{expandedAccuracy === subject ? "-" : "+"}</Text>
-              </TouchableOpacity>
-              {expandedAccuracy === subject && (
-                <View style={[styles.topicCard, { backgroundColor: "#f5f5f5", marginLeft: wp("3%") }]}>
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.topicText}>Correct: {correct}</Text>
-                    <Text style={styles.topicText}>Attempted: {attempted}</Text>
-                    <Text style={styles.topicText}>Accuracy: {accuracy}%</Text>
-                  </View>
+      <Text style={styles.sectionTitle}>Subject Accuracy Breakdown</Text>
+      {selectedSubjects.map((subject, index) => {
+        const correct = scores[subject] || 0;
+        const subjectAttemptData = attemptedSkipped.find(item => item.subject === subject) || { attempted: 0, skipped: 0 };
+        const attempted = subjectAttemptData.attempted;
+        const skipped = subjectAttemptData.skipped;
+
+        const timeInSeconds = (timeData[subject] 
+          ? Object.values(timeData[subject]).reduce((sum, val) => sum + val, 0) 
+          : 0
+        );
+
+        const isEnglish = subject === 'English Language';
+        const totalQuestions = isEnglish ? 60 : 40;
+        const incorrect = totalQuestions - correct;
+
+        const accuracy = attempted > 0 ? Math.round((correct / incorrect) * 100) : 0;
+
+        const formatTime = (totalSeconds) => {
+          const minutes = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+          const seconds = (totalSeconds % 60).toString().padStart(2, '0');
+          return `${minutes}:${seconds}`;
+        };
+
+        return (
+          <View key={index}>
+            <TouchableOpacity onPress={() => toggleAccuracy(subject)} style={styles.topicCard}>
+              <Text style={styles.topicText}>{subject}</Text>
+              <Text style={styles.topicPercent}>{expandedAccuracy === subject ? "-" : "+"}</Text>
+            </TouchableOpacity>
+            {expandedAccuracy === subject && (
+              <View style={[styles.topicCard, { backgroundColor: "#f5f5f5", marginLeft: wp("3%") }]}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.topicText}>Score: {correct}/{totalQuestions}</Text>
+                  <Text style={styles.topicText}>Time Taken: {formatTime(timeInSeconds)}</Text>
+                  <Text style={styles.topicText}>Attempted: {attempted}</Text>
+                  <Text style={styles.topicText}>Skipped: {skipped}</Text>
+                  <Text style={styles.topicText}>Correct: {correct}</Text>
+                  <Text style={styles.topicText}>Incorrect: {incorrect}</Text>
+                  <Text style={styles.topicText}>Accuracy: {accuracy}%</Text>
                 </View>
-              )}
-            </View>
-          );
-        })}
+              </View>
+            )}
+          </View>
+        );
+      })}
       </View>
 
       <View style={styles.topicContainer}>
-      <Text style={styles.sectionTitle}>Topic Breakdown</Text>
-        {[
-          { subject: "Chemistry", topics: [{ name: "Organic Chemistry", percent: "4/5 (80%)" }, { name: "Electrolysis", percent: "8/8 (100%)" }] },
-          { subject: "Physics", topics: [{ name: "Motion", percent: "6/7 (86%)" }, { name: "Electricity", percent: "5/10 (50%)" }] },
-          { subject: "Biology", topics: [{ name: "Respiration", percent: "7/8 (88%)" }, { name: "Photosynthesis", percent: "4/6 (67%)" }] },
-          { subject: "English", topics: [{ name: "Comprehension", percent: "10/12 (83%)" }, { name: "Lexis & Structure", percent: "6/8 (75%)" }] },
-        ].map(({ subject, topics }, index) => (
-          <View key={index}>
-            <TouchableOpacity onPress={() => toggleSubject(subject)} style={styles.topicCard}>
-              <Text style={styles.topicText}>{subject}</Text>
-              <Text style={styles.topicPercent}>{expandedSubject === subject ? "-" : "+"}</Text>
-            </TouchableOpacity>
-            {expandedSubject === subject && topics.map((topic, i) => (
-              <View key={i} style={[styles.topicCard, { backgroundColor: "#f5f5f5", marginLeft: wp("3%") }]}>
-                <Text style={styles.topicText}>{topic.name}</Text>
-                <Text style={styles.topicPercent}>{topic.percent}</Text>
-              </View>
-            ))}
-          </View>
-        ))}
-      </View>
+  <Text style={styles.sectionTitle}>Topic Breakdown</Text>
+
+  {Object.entries(groupedBySubject).map(([subject, topics], index) => (
+    <View key={index}>
+      <TouchableOpacity onPress={() => toggleSubject(subject)} style={styles.topicCard}>
+        <Text style={styles.topicText}>{subject}</Text>
+        <Text style={styles.topicPercent}>{expandedSubject === subject ? "-" : "+"}</Text>
+      </TouchableOpacity>
+
+      {expandedSubject === subject && topics.map((topic, i) => (
+        <View
+          key={i}
+          style={[styles.topicCard, { backgroundColor: "#f5f5f5", marginLeft: wp("3%") }]}
+        >
+          <Text style={styles.topicText}>{topic.topic}</Text>
+          <Text style={styles.topicPercent}>
+            {`${topic.correct}/${topic.total} (${topic.percentage}%)`}
+          </Text>
+        </View>
+      ))}
+    </View>
+  ))}
+</View>
+
 
       <View style={styles.buttonContainer}>
         <Pressable onPressIn={handlePressIn} onPressOut={handlePressOut} onPress={handleClick}>
