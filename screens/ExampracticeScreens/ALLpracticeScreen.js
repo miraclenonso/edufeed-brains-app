@@ -121,6 +121,7 @@ const ALLpracticeScreen = ({ navigation, route }) => {
         setScore={setScore}
         setClicked={setClicked}
         timeTaken={timeTaken}
+        duration={duration}
         selectedOptions={selectedOptions}
         questionsList={questionsList}
         questionTimers={questionTimers}

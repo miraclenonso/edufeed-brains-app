@@ -18,13 +18,10 @@ const UTMEside2 = ({ mode, navigation, time }) => {
     'Government',
     'Economics',
     'CRS',
-    'The Lekki Headmaster',
   ];
   
-  // Filter out "The Lekki Headmasters" if not in Practice Mode
-  const subjects = mode === "Practice Mode"
-    ? allSubjects
-    : allSubjects.filter(subject => subject !== "The Lekki Headmaster");
+  
+  const subjects = allSubjects;
 
   const scaleAnim = useRef(new Animated.Value(1)).current;
 

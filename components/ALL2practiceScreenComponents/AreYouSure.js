@@ -25,6 +25,7 @@ const AreYouSure = ({
   questionsList,
   questionTimers,
   timeTaken,
+  duration,
   selectedOptions,
   selectedSubjects,
 }) => {
@@ -107,12 +108,31 @@ useEffect(()=> console.log(attemptedSkipped), [scores]);
     }, 100);
   };
 
+  const NextScreen2 = () => {
+
+    if (global.practiceTimerInterval) {
+      clearInterval(global.practiceTimerInterval);
+    }
+
+    setTimeout(() => {
+      navigation.navigate("ALL2resultpreviewScreen", {
+        scores: scores,
+        timeTaken: duration,
+        attemptedSkipped: attemptedSkipped,
+        questionsList: questionsList,
+        selectedOptions: selectedOptions,
+        timeData: questionTimers,
+        selectedSubjects: selectedSubjects,
+      });
+    }, 100);
+  };
+
   useEffect(() => {
-    global.goToResultScreen = NextScreen;
+    global.goToResultScreen = NextScreen2;
     return () => {
       global.goToResultScreen = null;
     };
-  }, []);
+  }, [timeTaken]);
 
   const handleYes = () => {
     closeSheet();

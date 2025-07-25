@@ -132,7 +132,7 @@ const Body = ({
       <View style={styles.buttonContainer}>
         <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
           <Pressable onPress={handleClick} onPressIn={onPressIn} onPressOut={onPressOut} style={styles.nextBtn}>
-            <Text style={styles.nextText}>NEXT</Text>
+            <Text style={styles.nextText}>START</Text>
           </Pressable>
         </Animated.View>
       </View>

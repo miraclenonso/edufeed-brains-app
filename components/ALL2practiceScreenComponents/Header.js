@@ -1,10 +1,10 @@
-import { Image, Pressable, StyleSheet, Text, View, Animated } from 'react-native'
+import { Image, Pressable, StyleSheet, Text, View, Animated, ToastAndroid } from 'react-native'
 import React, {useEffect, useRef, useState } from 'react'
 import Fonts from '../../themes/font'
 import Colors from '../../themes/colors'
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen'
 
-const Header = ({ duration, onTimeUp,  setTimeTaken, setClicked }) => {
+const Header = ({ duration, setTimeTaken, setClicked }) => {
   const scaleAnim = useRef(new Animated.Value(1)).current
 
   const onPressIn = () => {
@@ -36,6 +36,7 @@ const Header = ({ duration, onTimeUp,  setTimeTaken, setClicked }) => {
   // THIS IS FOR THE TIMER 
 
   const [secondsLeft, setSecondsLeft] = useState(duration);
+  const [isTimeLow, setIsTimeLow] = useState(false);
   const intervalRef = useRef(null);
 
   useEffect(() => {
@@ -44,9 +45,14 @@ const Header = ({ duration, onTimeUp,  setTimeTaken, setClicked }) => {
     intervalRef.current = setInterval(() => {
       setSecondsLeft((prev) => {
         console.log(prev);
+
+        //TURN RED AFTER 60 sec
+        if (prev === 61) setIsTimeLow(true);
+
         if (prev <= 1) {
           clearInterval(intervalRef.current);
-          if (onTimeUp) onTimeUp();
+          global.goToResultScreen?.();
+          ToastAndroid.show("Time Up!", ToastAndroid.SHORT);
           return 0;
         }
         return prev - 1;
@@ -87,7 +93,7 @@ const Header = ({ duration, onTimeUp,  setTimeTaken, setClicked }) => {
 
         {/* Timer + Finish Button */}
         <View style={styles.rightSection}>
-          <Text style={styles.timerText}>{formatTime(secondsLeft)}</Text>
+          <Text style={[styles.timerText, isTimeLow && { color: 'red' }]}>{formatTime(secondsLeft)}</Text>
 
           <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
             <Pressable

@@ -56,6 +56,7 @@ const ALL2practiceScreen = ({ navigation, route }) => {
   );
 
   const [timeTaken, setTimeTaken] = useState(0);
+  const duration = 7200;
 
   const scrollRef = useRef(null);
   const verticalScrollRefs = useRef({});
@@ -144,8 +145,9 @@ const ALL2practiceScreen = ({ navigation, route }) => {
       <Header
         clicked={clicked}
         setClicked={setClicked}
-        duration={7200}
+        duration={duration}
         setTimeTaken={setTimeTaken}
+        timeTaken={timeTaken}
       />
 
       <View style={styles.tabWrapper}>
@@ -246,6 +248,7 @@ const ALL2practiceScreen = ({ navigation, route }) => {
         selectedOptions={selectedOptions}
         questionsList={questionsPerSubject}
         timeTaken={timeTaken}
+        duration={duration}
         selectedSubjects={subjectKeys}
         questionTimers={questionTimers}
       />

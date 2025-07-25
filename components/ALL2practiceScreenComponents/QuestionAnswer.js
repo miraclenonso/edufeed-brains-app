@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import Colors from '../../themes/colors';
@@ -148,6 +148,9 @@ useFocusEffect(
               setModalVisible(true); 
               setPassage(question.passage);
             }}>View Passage</Text>
+          )}
+          {question?.question_image && (
+            <Image source={{uri : question?.question_image}} style={{ width: '100%', height: 180, resizeMode: 'contain' }} />
           )}
           <Text style={styles.question}>{question.question}</Text>
           </>

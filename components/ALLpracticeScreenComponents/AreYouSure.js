@@ -25,6 +25,7 @@ const AreYouSure = ({
   questionsList, 
   questionTimers, 
   timeTaken, 
+  duration,
   selectedOptions,
   selectedSubjects,
 }) => {
@@ -84,8 +85,25 @@ const AreYouSure = ({
     }), 100);
   };
 
+  const NextScreen2 = () => {
+    if (global.practiceTimerInterval) {
+      clearInterval(global.practiceTimerInterval);
+    }
+    
+    setTimeout(() => navigation.navigate("ALLresultpreviewScreen", {
+      score: score,
+      timeTaken: duration,
+      attempted: attempted,
+      skipped: skipped,
+      questionsList: questionsList,
+      selectedOptions: selectedOptions,
+      timeData: questionTimers,
+      selectedSubjects: selectedSubjects,
+    }), 100);
+  };
+
   useEffect(() => {
-    global.goToResultScreen = NextScreen;
+    global.goToResultScreen = NextScreen2;
   }, []);
 
   const handleYes = () => {

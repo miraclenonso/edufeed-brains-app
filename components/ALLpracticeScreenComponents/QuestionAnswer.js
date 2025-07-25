@@ -1,8 +1,9 @@
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import React, { useState, useEffect, useRef } from 'react';
 import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
 import QuizMathView from '../MathViewComponents/QuizMathView';
+import AutoImage from './autoImage';
 import QuizOptionMathView from '../MathViewComponents/QuizOptionMathView';
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 
@@ -100,7 +101,6 @@ const QuestionAnswer = ({
   return (
     <View style={styles.container}>
       <Text style={styles.qNumber}>Question {index + 1}/{questionsList.length}</Text>
-      
       {isLatex(question.question) ? (
         <QuizMathView key={`math-${index}`} latex={question.question} />
       ) : (
@@ -110,6 +110,9 @@ const QuestionAnswer = ({
               setModalVisible(true); 
               setPassage(question.passage);
             }}>View Passage</Text>
+          )}
+          {question?.question_image && (
+            <Image source={{uri : question?.question_image}} style={{ width: '100%', height: 180, resizeMode: 'contain' }} />
           )}
           <Text style={styles.question}>{question.question}</Text>
         </>

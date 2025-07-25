@@ -15,6 +15,7 @@ import Animated, {
   withTiming,
   runOnJS,
 } from "react-native-reanimated";
+import { widthPercentageToDP as wp } from 'react-native-responsive-screen'
 
 const Calculator = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -175,7 +176,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#f1f1f1',
     padding: 15,
     borderRadius: 10,
-    width: 60,
+    width: wp('19.5%'),
     alignItems: 'center',
   },
   buttonText: {
