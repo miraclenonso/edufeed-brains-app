@@ -14,6 +14,7 @@ import QuestionAnswer from '../../components/ALL2solutionScreenComponents/Questi
 import PreviousNext from '../../components/ALL2solutionScreenComponents/PreviousNext';
 import Passage from '../../components/ALL2solutionScreenComponents/Passage';
 import Explanation from '../../components/ALL2solutionScreenComponents/Explanation';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const { width } = Dimensions.get('window');
 
@@ -124,7 +125,7 @@ const ALL2solutionScreen = ({ navigation, route }) => {
 
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle="dark-content" />
 
       <Header
@@ -227,7 +228,7 @@ const ALL2solutionScreen = ({ navigation, route }) => {
         setModalVisible={setModalVisible}
         passage={passage}
       />
-    </View>
+    </SafeAreaView>
   );
 };
 

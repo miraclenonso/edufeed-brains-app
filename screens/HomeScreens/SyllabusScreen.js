@@ -7,6 +7,7 @@ import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-nat
 import SearchBar from '../../components/SyllabusComponents/SearchBar'
 import Header from '../../components/SyllabusComponents/Header'
 import UTMESubjects from '../../components/SyllabusComponents/UTMESubjects'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const SyllabusScreen = ({navigation}) => {
 
@@ -40,14 +41,14 @@ const SyllabusScreen = ({navigation}) => {
   );
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
       <Header navigation={navigation} />
       <SearchBar searchText={searchText} setSearchText={setSearchText}/>
       <View style={{flex: 1}}>
         <UTMESubjects navigation={navigation} searchText={searchText}/>
       </View>
-    </View>
+    </SafeAreaView>
   )
 }
 

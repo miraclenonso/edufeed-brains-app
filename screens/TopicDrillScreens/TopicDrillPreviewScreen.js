@@ -8,6 +8,7 @@ import Description from '../../components/TopicDrillPreviewScreenComponents/Desc
 import Body from '../../components/TopicDrillPreviewScreenComponents/Body'
 import changeNavigationBarColor from 'react-native-navigation-bar-color'
 import BottomMenu from '../../components/TopicDrillPreviewScreenComponents/BottomMenu'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const TopicDrillPreviewScreen = ({navigation}) => {
 
@@ -45,7 +46,7 @@ const TopicDrillPreviewScreen = ({navigation}) => {
   }, []);
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
       <Header navigation={navigation} />
       <View style={{flex: 1}}>
@@ -65,7 +66,7 @@ const TopicDrillPreviewScreen = ({navigation}) => {
       <View style={styles.bottomUI}>
         <BottomMenu navigation={navigation} />
       </View>
-    </View>
+    </SafeAreaView>
   )
 }
 

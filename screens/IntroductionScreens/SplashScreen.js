@@ -6,6 +6,8 @@ import Colors from '../../themes/colors'
 import LottieView from 'lottie-react-native';
 import changeNavigationBarColor from 'react-native-navigation-bar-color';
 import { checkSessionAndRedirect } from '../../utils/Authentication/checkSessionAndRedirect';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import NetInfo from '@react-native-community/netinfo';
 
 const Splash = ({navigation}) => {
 
@@ -24,53 +26,64 @@ const Splash = ({navigation}) => {
 ); 
 
 useEffect(() => {
-  checkSessionAndRedirect(navigation);
+  // Check internet immediately
+  NetInfo.fetch().then((state) => {
+    if (!state.isConnected) {
+      // ❌ No internet → show splash briefly then go to NoInternet
+      setTimeout(() => {
+        navigation.replace('NoInternetConnectionScreen');
+      }, 1800); // show splash for ~1.8s
+    } else {
+      // ✅ Internet available → run your existing flow
+     checkSessionAndRedirect(navigation);
+    }
+  });
 }, []);
 
 
   return (
-    <View style={styles.bg}>
+    <SafeAreaView style={styles.bg}>
       <StatusBar backgroundColor="#020202" barStyle={"light-content"}/>
       <View style={styles.bg1}>
-        <Image style={styles.imglogo} source={require('../../images/eblogoo.png')} />
+        <Image style={styles.imglogo} source={require('../../images/splash_screen_img.jpg')} />
       </View>
       <View style={styles.bg2}>
         <LottieView style={styles.lot} source={require('../../lottie/loading.json')} autoPlay={true} />
       </View>
-    </View>
+    </SafeAreaView>
   )
 }
 
 export default Splash;
 
 const styles = StyleSheet.create({
-    bg: {
-        flex: 1,
-        backgroundColor: 'orange'
-    },
-    bg1: {
-      flex: 1,
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      backgroundColor: Colors.bgprimary,
-    },
-    bg2: {
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      height: hp('15'),
-      backgroundColor: Colors.bgprimary,
-    },
-    imglogo: {
-      height: hp('8%'),
-      width: hp('34%'),
-      resizeMode: 'cover',
-      marginTop: hp('12%'),
-    },
-    lot: {
-      height: wp('12%'),
-      width: wp('12%'),
-      marginTop: hp('3%')
-    }
+  bg: {
+    flex: 1,
+    backgroundColor: 'orange'
+  },
+  bg1: {
+    flex: 1,
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: Colors.bgprimary,
+  },
+  bg2: {
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: hp('15'),
+    backgroundColor: Colors.bgprimary,
+  },
+  imglogo: {
+    height: hp('15%'),
+    width: hp('41%'),
+    resizeMode: 'cover',
+    marginTop: hp('12%'),
+  },
+  lot: {
+    height: wp('12%'),
+    width: wp('12%'),
+    marginTop: hp('3%')
+   }
 });

@@ -33,27 +33,27 @@ export default function QuizMathView({ latex, }) {
     console.log("Updated word count:", wordCount);
 
     if (wordCount < 6) {
-      setWebViewHeight(60);
-    } else if (wordCount < 11) {
       setWebViewHeight(65);
-    } else if (wordCount < 16) {
+    } else if (wordCount < 11) {
       setWebViewHeight(70);
+    } else if (wordCount < 16) {
+      setWebViewHeight(75);
     } else if (wordCount < 21) {
-      setWebViewHeight(80);
+      setWebViewHeight(85);
     } else if (wordCount < 26) {
-      setWebViewHeight(90);
+      setWebViewHeight(95);
     } else if (wordCount < 31) {
-      setWebViewHeight(100);
+      setWebViewHeight(105);
     } else if (wordCount < 36) {
-      setWebViewHeight(110);
+      setWebViewHeight(115);
     } else if (wordCount < 41) {
-      setWebViewHeight(135);
+      setWebViewHeight(140);
     } else if (wordCount < 46) {
-      setWebViewHeight(145);
+      setWebViewHeight(150);
     } else if (wordCount < 51) {
-      setWebViewHeight(155);
+      setWebViewHeight(160);
     } else {
-      setWebViewHeight(175);
+      setWebViewHeight(180);
     } 
   }, [wordCount]);
 
@@ -68,6 +68,7 @@ export default function QuizMathView({ latex, }) {
             <script id="MathJax-script" async
                     src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
             </script>
+            <link href="https://fonts.googleapis.com/css2?family=PT+Sans&display=swap" rel="stylesheet">
             <style>
               html, body {
                 margin: 0;
@@ -76,6 +77,8 @@ export default function QuizMathView({ latex, }) {
                 height: 100%;
                 background-color: transparent;
                 overflow: hidden;
+                font-size: 95%;
+                font-family: 'PT Sans';
                 display: flex;
                 justify-content: flex-start;
                 align-items: center;
@@ -93,7 +96,6 @@ export default function QuizMathView({ latex, }) {
                 width: 100% !important;
                 overflow-x: auto !important;
                 overflow-y: visible !important;
-                font-size: 24px;
                 color: #313848;
                 text-align: left;
                 -webkit-overflow-scrolling: touch;
@@ -138,7 +140,7 @@ export default function QuizMathView({ latex, }) {
           </body>
         </html>
       `);
-    }, 50)
+    }, 200)
 
     return () => clearTimeout(timer);
   }, [latex]);

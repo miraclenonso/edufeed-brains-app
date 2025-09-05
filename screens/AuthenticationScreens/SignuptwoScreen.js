@@ -1,5 +1,6 @@
 import { Text, View, StatusBar, Pressable, Keyboard, ActivityIndicator, ToastAndroid, Animated, ImageBackground, TouchableOpacity } from 'react-native';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import Colors from '../../themes/colors';
 import styles from '../../styles/AuthenticationScreenStyles/SignupTwoStyle';
@@ -84,7 +85,7 @@ const SignuptwoScreen = ({ navigation }) => {
 //
 
   return (
-    <View style={styles.main}>
+    <SafeAreaView style={styles.main}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle="dark-content" />
       
       <Header/>
@@ -167,7 +168,7 @@ const SignuptwoScreen = ({ navigation }) => {
         setGender={setGender}
         setCurrentVal={setCurrentVal}
       />
-    </View>
+    </SafeAreaView>
   );
 };
 

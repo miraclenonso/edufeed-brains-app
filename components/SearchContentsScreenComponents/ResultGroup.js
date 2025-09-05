@@ -108,7 +108,7 @@ const ResultGroup = ({ query, navigation }) => {
           type: item.type
         });
       } else {
-        navigation.navigate('ViewSubTopicsScreen', {
+        navigation.navigate('ViewNoteSubTopicsScreen', {
           title: item.title,
           subject: item.subject || '',
           type: item.type

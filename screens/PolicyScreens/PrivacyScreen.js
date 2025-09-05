@@ -4,6 +4,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import Colors from '../../themes/colors'
 import WebView from 'react-native-webview';
 import changeNavigationBarColor from 'react-native-navigation-bar-color';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const PrivacyScreen = ({navigation}) => {
 
@@ -165,10 +166,10 @@ const PrivacyScreen = ({navigation}) => {
 
 
   return (
-    <View style={{flex: 1}}>
+    <SafeAreaView style={{flex: 1}}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
       <WebView source={{html: htmlContent}} style={{flex: 1}}/>
-    </View>
+    </SafeAreaView>
   )
 }
 

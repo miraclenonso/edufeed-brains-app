@@ -1,30 +1,142 @@
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
-import React, { useState } from 'react';
+import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
+import React, { useState, useEffect, useRef } from 'react';
 import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
+import QuizMathView from '../MathViewComponents/QuizMathView';
+import QuizOptionMathView from '../MathViewComponents/QuizOptionMathView';
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 
-const QuestionAnswer = ({ question, index, total }) => {
-  const [selected, setSelected] = useState(null);
+const QuestionAnswer = ({
+  questionsList, 
+  index, 
+  score, 
+  setScore, 
+  selectedOptions, 
+  setSelectedOptions,
+  setModalVisible,
+  setQuestionTimers,
+  setPassage,
+}) => {
+
+  const [correctIndexes, setCorrectIndexes] = useState([]);
+  const intervalRef = useRef(null);
+
+  const isLatex = (str) => {
+  if (typeof str !== 'string') return false;
+
+  // Require at least one known LaTeX command or math environment
+  const latexPatterns = [
+    /\\frac/,         // \frac
+    /\\sqrt/,         // \sqrt
+    /\\begin\{.*?\}/, // \begin{...}
+    /\\end\{.*?\}/,   // \end{...}
+    /\\[a-zA-Z]+/,    // any \command
+    /\$.*?\$/,        // $...$
+    /\\\(|\\\)/,      // \( or \)
+    /\\\[|\\\]/       // \[ or \]
+  ];
+
+  return latexPatterns.some((pattern) => pattern.test(str));
+};
+
+  const question = questionsList[index];
+  const options = [
+    { key: 'A', text: question.option_a },
+    { key: 'B', text: question.option_b },
+    { key: 'C', text: question.option_c },
+    { key: 'D', text: question.option_d },
+  ];
+
+  const selected = selectedOptions[index] || null;
+
+  const handleSelect = (optionKey) => {
+    const selected = optionKey?.toLowerCase();
+    const correct = question.correct_option?.toLowerCase();
+    const prevSelected = selectedOptions[index]?.toLowerCase();
+
+    setSelectedOptions((prev) => ({
+      ...prev,
+      [index]: optionKey,
+    }));
+
+    const isAlreadyCorrect = correctIndexes.includes(index);
+    const isNowCorrect = selected === correct;
+
+    if (isNowCorrect && !isAlreadyCorrect) {
+      setScore((prev) => prev + 1);
+      setCorrectIndexes((prev) => [...prev, index]);
+    } else if (!isNowCorrect && isAlreadyCorrect) {
+      setScore((prev) => Math.max(prev - 1, 0));
+      setCorrectIndexes((prev) => prev.filter((i) => i !== index));
+    }
+  };
+
+  // ⏱ Start timer on question entry
+  useEffect(() => {
+    intervalRef.current = setInterval(() => {
+      setQuestionTimers((prev) => ({
+        ...prev,
+        [index]: (prev[index] || 0) + 1,
+      }));
+    }, 1000);
+
+    return () => {
+      clearInterval(intervalRef.current);
+    };
+  }, [index]);
+
+  if (
+    !Array.isArray(questionsList) ||
+    questionsList.length === 0 ||
+    !questionsList[index]
+  ) {
+    return (
+      <View style={styles.container}>
+        <Text style={styles.qNumber}>Loading question...</Text>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
-      <Text style={styles.qNumber}>Question {index + 1}/{total}</Text>
-      <Text style={styles.question}>{question.question}</Text>
-
-      {question.options.map((option) => {
+      <Text style={styles.qNumber}>Question {index + 1}/{questionsList.length}</Text>
+      {isLatex(question.question) ? (
+        <QuizMathView key={`math-${index}`} latex={question.question} />
+      ) : (
+        <>
+          {question.passage && (
+            <Text style={styles.viewPassage} onPress={()=> {
+              setModalVisible(true); 
+              setPassage(question.passage);
+            }}>View Passage</Text>
+          )}
+          {question?.question_image && (
+            <Image source={{uri : question?.question_image}} style={{ width: '100%', height: 180, resizeMode: 'contain' }} />
+          )}
+          <Text style={styles.question}>{question.question}</Text>
+        </>
+      )}
+      {options.map((option) => {
         const isSelected = selected === option.key;
         return (
           <TouchableOpacity
             key={option.key}
             style={[styles.option, isSelected && styles.selectedOption]}
-            onPress={() => setSelected(option.key)}
+            onPress={() => handleSelect(option.key)}
           >
             <View style={styles.optionContent}>
               <View style={[styles.radioOuter, isSelected && styles.radioOuterSelected]}>
                 {isSelected && <View style={styles.radioInner} />}
               </View>
-              <Text style={styles.optionText}>{option.text}</Text>
+              {isLatex(option.text) ? (
+                <QuizOptionMathView 
+                  key={`option-${index}-${option.key}`}
+                  latex={option.text}
+                  style={styles.optionMathText}
+                />
+              ) : (
+                <Text style={styles.optionText}>{option.text}</Text>
+              )}
             </View>
           </TouchableOpacity>
         );
@@ -55,6 +167,13 @@ const styles = StyleSheet.create({
     marginBottom: wp("6%"),
     fontFamily: Fonts.secondary,
     color: Colors.fontprimary,
+  },
+  viewPassage: {
+    fontSize: wp("4.5%"),
+    marginBottom: wp("2%"),
+    fontFamily: Fonts.secondary,
+    color: Colors.orangespecial,
+    textDecorationLine: 'underline',
   },
   option: {
     backgroundColor: '#fff',
@@ -98,5 +217,9 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     flex: 1,
     flexWrap: 'wrap',
-  },  
+  },
+  optionMathText: {
+    flex: 1,
+    marginLeft: 10,
+  },
 });

@@ -7,6 +7,7 @@ import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-nat
 import Header from '../../components/ViewAllEachScreenComponents/Header'
 import Description from '../../components/ViewAllEachScreenComponents/Description'
 import SubjUTME from '../../components/ViewAllEachScreenComponents/SubjUTME'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const ViewAllEachScreen = ({ navigation, route }) => {
 
@@ -40,14 +41,14 @@ const ViewAllEachScreen = ({ navigation, route }) => {
   );
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
       <Header subject={Subject} imageUrl={imgUrl} navigation={navigation} />
       <View style={{flex: 1}}>
         <Description subject={Subject}/>
-        <SubjUTME subject={Subject}/>
+        <SubjUTME subject={Subject} navigation={navigation}/>
       </View>
-    </View>
+    </SafeAreaView>
   )
 }
 

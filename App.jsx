@@ -32,11 +32,12 @@ import ALLsolutionScreen from './screens/ExampracticeScreens/ALLsolutionScreen';
 import ALL2solutionScreen from './screens/ExampracticeScreens/ALL2solutionScreen';
 import ALL2practiceScreen from './screens/ExampracticeScreens/ALL2practiceScreen';
 import PreparingQuestionsScreen from './screens/ExampracticeScreens/PreparingQuestionsScreen';
+import PreparingDrillQuestionsScreen from './screens/ExampracticeScreens/PreparingDrillQuestionsScreen';
 
 //NOTES SCREENS
 import NotesScreen from './screens/NotesScreens/NotesScreen'
-import ViewTopicsScreen from './screens/NotesScreens/ViewTopicsScreen';
-import ViewSubTopicsScreen from './screens/NotesScreens/ViewSubTopicsScreen';
+import ViewNoteTopicsScreen from './screens/NotesScreens/ViewNoteTopicsScreen';
+import ViewNoteSubTopicsScreen from './screens/NotesScreens/ViewNoteSubTopicsScreen';
 import ViewNoteScreen from './screens/NotesScreens/ViewNoteScreen';
 import SearchNoteContentsScreen from './screens/NotesScreens/SearchNoteContentsScreen';
 
@@ -56,6 +57,7 @@ import ViewNotificationScreen from './screens/NotificationScreens/ViewNotificati
 import TopicDrillPreviewScreen from './screens/TopicDrillScreens/TopicDrillPreviewScreen';
 import TopicDrillScreen from './screens/TopicDrillScreens/TopicDrillScreen';
 import TopicDrillresultpreviewScreen from './screens/TopicDrillScreens/TopicDrillresultpreviewScreen';
+import TopicDrillsolutionScreen from './screens/TopicDrillScreens/TopicDrillsolutionScreen';
 
 //FLASHCARD SCREENS
 import FlashcardScreen from './screens/FlashCardScreens/FlashcardScreen'
@@ -109,11 +111,12 @@ const App = () => {
           <Stack.Screen name="ALLsolutionScreen" component={ALLsolutionScreen} />
           <Stack.Screen name="ALL2solutionScreen" component={ALL2solutionScreen} />
           <Stack.Screen name="PreparingQuestionsScreen" component={PreparingQuestionsScreen} />
+          <Stack.Screen name="PreparingDrillQuestionsScreen" component={PreparingDrillQuestionsScreen} />
 
           {/* NOTE SCREENS */}
           <Stack.Screen name="NotesScreen" component={NotesScreen} />
-          <Stack.Screen name="ViewTopicsScreen" component={ViewTopicsScreen} />
-          <Stack.Screen name="ViewSubTopicsScreen" component={ViewSubTopicsScreen} />
+          <Stack.Screen name="ViewNoteTopicsScreen" component={ViewNoteTopicsScreen} />
+          <Stack.Screen name="ViewNoteSubTopicsScreen" component={ViewNoteSubTopicsScreen} />
           <Stack.Screen name="ViewNoteScreen" component={ViewNoteScreen} />
           <Stack.Screen name="SearchNoteContentsScreen" component={SearchNoteContentsScreen} />
 
@@ -133,6 +136,7 @@ const App = () => {
           <Stack.Screen name="TopicDrillPreviewScreen" component={TopicDrillPreviewScreen} />
           <Stack.Screen name="TopicDrillScreen" component={TopicDrillScreen} />
           <Stack.Screen name="TopicDrillresultpreviewScreen" component={TopicDrillresultpreviewScreen} />
+          <Stack.Screen name="TopicDrillsolutionScreen" component={TopicDrillsolutionScreen} />
 
           {/* FLASHCARD SCREEN */}
           <Stack.Screen name="FlashcardScreen" component={FlashcardScreen} />

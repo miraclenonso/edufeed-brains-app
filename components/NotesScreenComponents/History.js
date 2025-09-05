@@ -1,72 +1,89 @@
 import { StyleSheet, Text, View, Image, FlatList, Animated, TouchableWithoutFeedback } from 'react-native'
-import React, { useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Colors from '../../themes/colors'
 import Fonts from '../../themes/font'
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen'
+import dayjs from 'dayjs'
+import NoHistory from './NoHistory'
+import { getNoteHistory } from '../../storage/noteHistory'
 
-const topics = [
-  { id: '1', title: 'Quadratic Solver', readingtime: '3 min', icon: require('../../images/MATHEMATICS.png') },
-  { id: '2', title: 'Graph Plotter', readingtime: '1 min', icon: require('../../images/MATHEMATICS.png') },
-  { id: '3', title: 'Angle Calculator', readingtime: '2 min', icon: require('../../images/MATHEMATICS.png') },
-  { id: '4', title: 'Probability Tool', readingtime: '5 min', icon: require('../../images/MATHEMATICS.png') },
-  { id: '5', title: 'Factorization Helper', readingtime: '3 min', icon: require('../../images/MATHEMATICS.png') },
-]
-const TopicCard = ({ item }) => {
-    const scaleAnim = useRef(new Animated.Value(1)).current;
-  
-    const handlePressIn = () => {
-      Animated.spring(scaleAnim, {
-        toValue: 0.97,
-        useNativeDriver: true,
-        speed: 50,
-        bounciness: 0,
-      }).start();
-    };
-  
-    const handlePressOut = () => {
-      Animated.spring(scaleAnim, {
-        toValue: 1,
-        useNativeDriver: true,
-        speed: 20,
-        bounciness: 5,
-      }).start();
-    };
-  
-    return (
-      <TouchableWithoutFeedback onPressIn={handlePressIn} onPressOut={handlePressOut}>
-        <Animated.View style={[styles.noteBG, { transform: [{ scale: scaleAnim }] }]}>
-          <View style={styles.noteICONUI}>
-            <Image style={styles.noteICON} source={item.icon} />
-          </View>
-          <View style={styles.textArea}>
-            <Text style={styles.topicTitle}>{item.title}</Text>
-            <View style={styles.lastReadContainer}>
-              <Image
-                source={require('../../images/clock-icon.png')}
-                style={styles.timeICON}
-                resizeMode="contain"
-              />
-              <Text style={styles.lastReadText}>Last read: {item.readingtime} ago</Text>
-            </View>
-          </View>
-          <View style={styles.noteICONUI2}>
-            <Image style={styles.noteICON2} source={require('../../images/right-arrow.png')} />
-          </View>
-        </Animated.View>
-      </TouchableWithoutFeedback>
-    );
+const TopicCard = ({ item, navigation }) => {
+  const scaleAnim = useRef(new Animated.Value(1)).current;
+
+  const handlePressIn = () => {
+    Animated.spring(scaleAnim, {
+      toValue: 0.97,
+      useNativeDriver: true,
+      speed: 50,
+      bounciness: 0,
+    }).start();
   };
-  
-  
 
-const History = ({ searchText }) => {
+  const handlePressOut = () => {
+    Animated.spring(scaleAnim, {
+      toValue: 1,
+      useNativeDriver: true,
+      speed: 20,
+      bounciness: 5,
+    }).start(() => {
+      navigation.navigate('ViewNoteScreen', {
+        title: item.title,
+        icon: item.icon,
+        subject: item.subject,
+      });
+    });
+  };
+
+  const timeAgo = dayjs(item.timestamp).fromNow(true);
+
+  return (
+    <TouchableWithoutFeedback onPressIn={handlePressIn} onPressOut={handlePressOut}>
+      <Animated.View style={[styles.noteBG, { transform: [{ scale: scaleAnim }] }]}>
+        <View style={styles.noteICONUI}>
+          <Image style={styles.noteICON} source={{ uri: item.icon }} />
+        </View>
+        <View style={styles.textArea}>
+          <Text style={styles.topicTitle}>{item.title}</Text>
+          <View style={styles.lastReadContainer}>
+            <Image
+              source={require('../../images/clock-icon.png')}
+              style={styles.timeICON}
+              resizeMode="contain"
+            />
+            <Text style={styles.lastReadText}>Last read: {timeAgo} ago</Text>
+          </View>
+          <Text style={styles.subjectTXT}>{item.subject}</Text>
+        </View>
+        <View style={styles.noteICONUI2}>
+          <Image style={styles.noteICON2} source={require('../../images/right-arrow.png')} />
+        </View>
+      </Animated.View>
+    </TouchableWithoutFeedback>
+  );
+};
+
+const History = ({ searchText, navigation, topics, setTopics }) => {
+  const [isLoading, setIsLoading] = useState(true); // Controls delay
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const history = getNoteHistory();
+      setTopics(history);
+      setIsLoading(false);
+    }, 50); // 2-second delay
+
+    return () => clearTimeout(timer);
+  }, []);
+
   const filteredTopics = topics.filter((topic) =>
     topic.title.toLowerCase().includes(searchText.toLowerCase())
   );
 
   return (
     <View style={styles.mainBG}>
-      {filteredTopics.length === 0 ? (
+      {isLoading ? null : topics.length === 0 ? (
+        <NoHistory />
+      ) : filteredTopics.length === 0 ? (
         <View style={{ alignItems: 'center', marginTop: hp("5%") }}>
           <Text style={{ fontSize: wp("4%"), color: Colors.fontsecondary, fontFamily: Fonts.secondary }}>
             Not available
@@ -75,8 +92,8 @@ const History = ({ searchText }) => {
       ) : (
         <FlatList
           data={filteredTopics}
-          keyExtractor={(item) => item.id}
-          renderItem={({ item }) => <TopicCard item={item} />}
+          keyExtractor={(item, index) => index.toString()}
+          renderItem={({ item }) => <TopicCard item={item} navigation={navigation} />}
           contentContainerStyle={{ paddingBottom: 20 }}
           showsVerticalScrollIndicator={false}
         />
@@ -106,17 +123,17 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   noteICON: {
-    width: wp("7%"),
-    height: wp("7%"),
+    width: wp("15%"),
+    height: wp("15%"),
     resizeMode: 'cover',
-    borderRadius: wp("1%"),
+    borderRadius: 10,
   },
   noteICONUI: {
     height: wp("15%"),
     width: wp("15%"),
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#E97051',
+    backgroundColor: Colors.bgsecondary,
     borderRadius: 10,
   },
   textArea: {
@@ -148,7 +165,7 @@ const styles = StyleSheet.create({
     tintColor: Colors.fontsecondary,
     width: wp("3.5%"),
     height: wp("3.5%"),
-    marginRight: wp("1%") ,
+    marginRight: wp("1%"),
   },
   lastReadContainer: {
     flexDirection: 'row',
@@ -160,4 +177,9 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.secondary,
     color: Colors.fontsecondary,
   },
-})
+  subjectTXT: {
+    fontSize: wp('3%'),
+    fontFamily: Fonts.italic,
+    color: Colors.fontsecondary,
+  },
+});

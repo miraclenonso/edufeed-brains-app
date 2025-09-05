@@ -6,6 +6,7 @@ import changeNavigationBarColor from 'react-native-navigation-bar-color'
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-native-responsive-screen";
 import Header from '../../components/ViewAllScreenComponents/Header'
 import SubjUTME from '../../components/ViewAllScreenComponents/SubjUTME'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const ViewAllScreen = ({navigation}) => {
 
@@ -37,13 +38,13 @@ const ViewAllScreen = ({navigation}) => {
   );
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
       <Header navigation={navigation} />
       <View style={{flex: 1}}>
         <SubjUTME navigation={navigation}/>
       </View>
-    </View>
+    </SafeAreaView>
   )
 }
 

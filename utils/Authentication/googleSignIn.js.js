@@ -2,6 +2,8 @@ import { Platform, ToastAndroid } from 'react-native';
 import { signUpWithGoogle } from 'react-native-credentials-manager';
 import supabase from '../../supabase/supabase';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { setImageSliders } from '../../storage/imageSliders';
+import { setUserData } from '../../storage/userData';
 
 /**
  * Web Client ID from Google Cloud Console
@@ -108,8 +110,8 @@ export const handleGoogleSignIn = async ({ navigation, setLoading, setIdToken })
         profile_complete: existingUser.profile_complete ?? true,
       };
 
-      // ✅ Step 5: Save full profile to AsyncStorage
-      await AsyncStorage.setItem('user_data', JSON.stringify(userPayload));
+      // ✅ Step 5: Save full profile to MMKV Storage
+      setUserData(userPayload);
 
       // ✅ Step 6: Save image_slider cache (if applicable)
       if (userPayload.grade === 'Exam Preparation' && userPayload.exam) {
@@ -122,7 +124,7 @@ export const handleGoogleSignIn = async ({ navigation, setLoading, setIdToken })
             .limit(4);
 
           if (!sliderError && sliders?.length > 0) {
-            await AsyncStorage.setItem('exam_slider', JSON.stringify(sliders));
+            setImageSliders(sliders); // ✅ save to MMKV
             console.log('✅ Slider data cached');
           }
         } catch (sliderErr) {

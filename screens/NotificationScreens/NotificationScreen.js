@@ -9,6 +9,7 @@ import styles from '../../styles/NotificationScreenStyles/NotificationScreenStyl
 import Colors from '../../themes/colors'
 import changeNavigationBarColor from 'react-native-navigation-bar-color'
 import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const NotificationScreen = ({navigation}) => {
 
@@ -42,12 +43,12 @@ const NotificationScreen = ({navigation}) => {
   );
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
       <Header navigation={navigation}/>
       {/* <Notification navigation={navigation}/> */}
       <Notification navigation={navigation}/>
-    </View>
+    </SafeAreaView>
   )
 }
 

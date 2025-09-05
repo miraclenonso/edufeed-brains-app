@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp, } from 'react-native-responsive-screen'
 
-const Body3 = () => {
+const Body3 = ({navigation}) => {
   const scaleAnim = useRef(new Animated.Value(1)).current;
 
   const handlePressIn = () => {
@@ -23,7 +23,12 @@ const Body3 = () => {
       toValue: 1,
       useNativeDriver: true,
     }).start();
+    handlePress();
   };
+
+  const handlePress = () => {
+    navigation.replace("Splash");
+  }
 
   return (
     <View style={styles.buttonContainer}>

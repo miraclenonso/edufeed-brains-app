@@ -67,6 +67,7 @@ export default function QuizOptionView({ latex, }) {
             <script id="MathJax-script" async
                     src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
             </script>
+            <link href="https://fonts.googleapis.com/css2?family=PT+Sans&display=swap" rel="stylesheet">
             <style>
               html, body {
                 margin: 0;
@@ -76,6 +77,8 @@ export default function QuizOptionView({ latex, }) {
                 background-color: transparent;
                 overflow: hidden;
                 display: flex;
+                font-size: 95%;
+                font-family: 'PT Sans';
                 justify-content: flex-start;
                 align-items: center;
               }
@@ -92,7 +95,6 @@ export default function QuizOptionView({ latex, }) {
                 width: 100% !important;
                 overflow-x: auto !important;
                 overflow-y: visible !important;
-                font-size: 24px;
                 color: #313848;
                 text-align: left;
                 -webkit-overflow-scrolling: touch;

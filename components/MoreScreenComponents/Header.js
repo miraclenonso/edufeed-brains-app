@@ -4,58 +4,27 @@ import { useFocusEffect } from '@react-navigation/native';
 import Fonts from '../../themes/font';
 import Colors from '../../themes/colors';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import supabase from '../../supabase/supabase';
+import { getUserData } from '../../storage/userData';
 
 const Header = ({navigation}) => {
 
   const [name, setName] = useState('');
   const [profileUrl, setProfileUrl] = useState('');
 
-  useFocusEffect(
-    useCallback(() => {
-      const fetchUserData = async () => {
+  // 🔍 Load user data from MMKV when screen is focused
+    useFocusEffect(
+      useCallback(() => {
         try {
-          // ✅ Try loading from AsyncStorage first
-          const localData = await AsyncStorage.getItem('user_data');
+          const localData = getUserData(); // ✅ MMKV fetch (already parsed JSON)
           if (localData) {
-            const parsed = JSON.parse(localData);
-            setName(parsed.name || '');
-            setProfileUrl(parsed.profile_url || '');
-            return;
-          }
-  
-          // ✅ Fallback to Supabase
-          const { data: sessionData } = await supabase.auth.getSession();
-  
-          if (sessionData?.session?.user) {
-            const userId = sessionData.session.user.id;
-  
-            const { data: userData, error } = await supabase
-              .from('users')
-              .select('name, profile_url')
-              .eq('id', userId)
-              .single();
-  
-            if (!error && userData) {
-              setName(userData.name || '');
-              setProfileUrl(userData.profile_url || '');
-  
-              // ✅ Save to AsyncStorage
-              await AsyncStorage.setItem('user_data', JSON.stringify(userData));
-            } else {
-              console.error("❌ Supabase error fetching user data:", error?.message);
-            }
+            setName(localData.name || '');
+            setProfileUrl(localData.profile_url || '');
           }
         } catch (err) {
-          console.error("❌ Unexpected error:", err);
+          console.error("❌ Error reading MMKV user data:", err);
         }
-      };
-  
-      fetchUserData();
-    }, [])
-  );  
-
+      }, [])
+    );
 
   return (
     <View style={styles.mainBG}>

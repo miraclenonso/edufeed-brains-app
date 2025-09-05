@@ -7,10 +7,15 @@ import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-nat
 import Header from '../../components/FlashCardPreviewScreenComponents/Header'
 import Description from '../../components/FlashCardPreviewScreenComponents/Description'
 import Body from '../../components/FlashCardPreviewScreenComponents/Body'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
-const FlashcardPreviewScreen = ({ navigation }) => {
+const FlashcardPreviewScreen = ({ navigation, route }) => {
 
-    const [subject, setSubject] = useState("English Language");
+    const subjectWasPassed = !!route.params?.Subject;
+
+    const [subject, setSubject] = useState(route.params?.Subject || "English Language");
+    const [selectedSubject, setSelectedSubject] = useState(route.params?.Subject || "English Language");
+    const [isModalVisibleTopic, setModalVisibleTopic] = useState(subjectWasPassed);
     const [topic, setTopic] = useState("Comprehension");
     const [question, setQuestion] = useState("20");
 
@@ -42,14 +47,26 @@ const FlashcardPreviewScreen = ({ navigation }) => {
   );
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
-      <Header navigation={navigation} />
+      <Header navigation={navigation} subjectWasPassed={subjectWasPassed} />
       <View style={{flex: 1}}>
         <Description/>
-        <Body navigation={navigation} subject={subject} setSubject={setSubject} topic={topic} setTopic={setTopic} question={question} setQuestion={setQuestion} />
+        <Body 
+          navigation={navigation}
+          subject={subject}
+          setSubject={setSubject} 
+          topic={topic} 
+          setTopic={setTopic} 
+          question={question} 
+          setQuestion={setQuestion} 
+          selectedSubject={selectedSubject}
+          setSelectedSubject={setSelectedSubject}
+          isModalVisibleTopic={isModalVisibleTopic}
+          setModalVisibleTopic={setModalVisibleTopic}
+        />
       </View>
-    </View>
+    </SafeAreaView>
   )
 }
 

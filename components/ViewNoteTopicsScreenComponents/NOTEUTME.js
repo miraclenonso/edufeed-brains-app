@@ -5,11 +5,11 @@ import Fonts from '../../themes/font'
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen'
 
 const topics = [
-  { id: '1', title: 'Algebra', subtopics: 1, icon: require('../../images/MATHEMATICS.png') },
-  { id: '2', title: 'Geometry', subtopics: 3, icon: require('../../images/MATHEMATICS.png') },
-  { id: '3', title: 'Trigonometry', subtopics: 2, icon: require('../../images/MATHEMATICS.png') },
-  { id: '4', title: 'Statistics', subtopics: 4, icon: require('../../images/MATHEMATICS.png') },
-  { id: '5', title: 'Number and Numeration', subtopics: 2, icon: require('../../images/MATHEMATICS.png') },
+  { id: '1', title: 'Algebra', subtopics: 1, icon: 'https://iili.io/JZMgob9.jpg' },
+  { id: '2', title: 'Geometry', subtopics: 3, icon: 'https://iili.io/JZMgob9.jpg' },
+  { id: '3', title: 'Trigonometry', subtopics: 2, icon: 'https://iili.io/JZMgob9.jpg' },
+  { id: '4', title: 'Statistics', subtopics: 4, icon: 'https://iili.io/JZMgob9.jpg' },
+  { id: '5', title: 'Number and Numeration', subtopics: 2, icon: 'https://iili.io/JZMgob9.jpg' },
 ]
 
 const TopicCard = ({ item, navigation }) => {
@@ -34,10 +34,10 @@ const TopicCard = ({ item, navigation }) => {
   }
 
   return (
-    <TouchableWithoutFeedback onPress={()=> navigation.navigate("ViewSubTopicsScreen", {title: item.title })} onPressIn={handlePressIn} onPressOut={handlePressOut}>
+    <TouchableWithoutFeedback onPress={()=> navigation.navigate("ViewNoteSubTopicsScreen", {title: item.title })} onPressIn={handlePressIn} onPressOut={handlePressOut}>
       <Animated.View style={[styles.noteBG, { transform: [{ scale: scaleAnim }] }]}>
         <View style={styles.noteICONUI}>
-          <Image style={styles.noteICON} source={item.icon} />
+          <Image style={styles.noteICON} source={{ uri: item.icon }} />
         </View>
         <View style={styles.textArea}>
           <Text style={styles.topicTitle}>{item.title}</Text>
@@ -51,7 +51,7 @@ const TopicCard = ({ item, navigation }) => {
   )
 }
 
-const NOTEHI = ({ searchText, navigation }) => {
+const NOTEUTME = ({ searchText, navigation }) => {
   const filteredTopics = topics.filter((topic) =>
     topic.title.toLowerCase().includes(searchText.toLowerCase())
   );
@@ -77,7 +77,7 @@ const NOTEHI = ({ searchText, navigation }) => {
   )
 }
 
-export default NOTEHI
+export default NOTEUTME
 
 const styles = StyleSheet.create({
   mainBG: {
@@ -97,17 +97,17 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   noteICON: {
-    width: wp("7%"),
-    height: wp("7%"),
-    resizeMode: 'cover',
-    borderRadius: wp("1%"),
+    width: wp("15%"),
+    height: wp("15%"),
+    resizeMode: 'stretch',
+    borderRadius: 10,
   },
   noteICONUI: {
     height: wp("15%"),
     width: wp("15%"),
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#E97051',
+    backgroundColor: Colors.bgsecondary,
     borderRadius: 10,
   },
   textArea: {

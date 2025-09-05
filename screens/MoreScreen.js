@@ -6,6 +6,7 @@ import Colors from '../themes/colors'
 import changeNavigationBarColor from 'react-native-navigation-bar-color'
 import BottomMenu from '../components/MoreScreenComponents/BottomMenu'
 import Body from '../components/MoreScreenComponents/Body'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const MoreScreen = ({navigation}) => {
 
@@ -37,7 +38,7 @@ const MoreScreen = ({navigation}) => {
   }, []);
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"} />
       
       {/* Scrollable content */}
@@ -56,7 +57,7 @@ const MoreScreen = ({navigation}) => {
         </View>
         <BottomMenu navigation={navigation} />
       </View>
-    </View>
+    </SafeAreaView>
   )
 }
 

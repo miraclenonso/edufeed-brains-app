@@ -35,7 +35,7 @@ const NOTE = ({ navigation }) => {
         <>
         <View style={styles.sectionsUI}>
         <Pressable
-          onPress={() => navigation.navigate("ViewTopicsScreen", {title: "Mathematics"})}
+          onPress={() => navigation.navigate("ViewNoteTopicsScreen", {title: "Mathematics"})}
           onPressIn={() => pressIn(scaleRef1)}
           onPressOut={() => pressOut(scaleRef1)}
         >
@@ -48,7 +48,7 @@ const NOTE = ({ navigation }) => {
         </Pressable>
 
         <Pressable
-          onPress={() => navigation.navigate("ViewTopicsScreen", {title: "English"})}
+          onPress={() => navigation.navigate("ViewNoteTopicsScreen", {title: "English"})}
           onPressIn={() => pressIn(scaleRef2)}
           onPressOut={() => pressOut(scaleRef2)}
         >
@@ -67,7 +67,7 @@ const NOTE = ({ navigation }) => {
         <>
         <View style={styles.sectionsUI}>
         <Pressable
-          onPress={() => navigation.navigate("ViewTopicsScreen", {title: "Mathematics"})}
+          onPress={() => navigation.navigate("ViewNoteTopicsScreen", {title: "Mathematics"})}
           onPressIn={() => pressIn(scaleRef1)}
           onPressOut={() => pressOut(scaleRef1)}
         >
@@ -80,7 +80,7 @@ const NOTE = ({ navigation }) => {
         </Pressable>
 
         <Pressable
-          onPress={() => navigation.navigate("ViewTopicsScreen", {title: "English"})}
+          onPress={() => navigation.navigate("ViewNoteTopicsScreen", {title: "English"})}
           onPressIn={() => pressIn(scaleRef2)}
           onPressOut={() => pressOut(scaleRef2)}
         >
@@ -95,7 +95,7 @@ const NOTE = ({ navigation }) => {
 
       <View style={styles.sectionsUI}>
         <Pressable
-          onPress={() => navigation.navigate("ViewTopicsScreen", {title: "Chemistry"})}
+          onPress={() => navigation.navigate("ViewNoteTopicsScreen", {title: "Chemistry"})}
           onPressIn={() => pressIn(scaleRef3)}
           onPressOut={() => pressOut(scaleRef3)}
         >
@@ -108,7 +108,7 @@ const NOTE = ({ navigation }) => {
         </Pressable>
 
         <Pressable
-          onPress={() => navigation.navigate("ViewTopicsScreen", {title: "Biology"})}
+          onPress={() => navigation.navigate("ViewNoteTopicsScreen", {title: "Biology"})}
           onPressIn={() => pressIn(scaleRef4)}
           onPressOut={() => pressOut(scaleRef4)}
         >
@@ -123,7 +123,7 @@ const NOTE = ({ navigation }) => {
 
       <View style={styles.sectionsUI}>
         <Pressable
-          onPress={() => navigation.navigate("ViewTopicsScreen", {title: "Physics"})}
+          onPress={() => navigation.navigate("ViewNoteTopicsScreen", {title: "Physics"})}
           onPressIn={() => pressIn(scaleRef5)}
           onPressOut={() => pressOut(scaleRef5)}
         >
@@ -157,7 +157,7 @@ const NOTE = ({ navigation }) => {
         <>
         <View style={styles.sectionsUI}>
         <Pressable
-          onPress={() => navigation.navigate("ViewTopicsScreen", {title: "MATH 101"})}
+          onPress={() => navigation.navigate("ViewNoteTopicsScreen", {title: "MATH 101"})}
           onPressIn={() => pressIn(scaleRef1)}
           onPressOut={() => pressOut(scaleRef1)}
         >
@@ -170,7 +170,7 @@ const NOTE = ({ navigation }) => {
         </Pressable>
 
         <Pressable
-          onPress={() => navigation.navigate("ViewTopicsScreen", {title: "MATH 161"})}
+          onPress={() => navigation.navigate("ViewNoteTopicsScreen", {title: "MATH 161"})}
           onPressIn={() => pressIn(scaleRef2)}
           onPressOut={() => pressOut(scaleRef2)}
         >
@@ -185,7 +185,7 @@ const NOTE = ({ navigation }) => {
 
       <View style={styles.sectionsUI}>
         <Pressable
-          onPress={() => navigation.navigate("ViewTopicsScreen", {title: "CSC 101"})}
+          onPress={() => navigation.navigate("ViewNoteTopicsScreen", {title: "CSC 101"})}
           onPressIn={() => pressIn(scaleRef3)}
           onPressOut={() => pressOut(scaleRef3)}
         >
@@ -198,7 +198,7 @@ const NOTE = ({ navigation }) => {
         </Pressable>
 
         <Pressable
-          onPress={() => navigation.navigate("ViewTopicsScreen", {title: "CSC 131"})}
+          onPress={() => navigation.navigate("ViewNoteTopicsScreen", {title: "CSC 131"})}
           onPressIn={() => pressIn(scaleRef4)}
           onPressOut={() => pressOut(scaleRef4)}
         >

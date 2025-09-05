@@ -35,7 +35,7 @@ const TopicCard = ({ item, navigation }) => {
 
 
   return (
-    <TouchableWithoutFeedback onPress={()=> navigation.navigate("ViewSubTopicsScreen", {title: item.title })} onPressIn={handlePressIn} onPressOut={handlePressOut}>
+    <TouchableWithoutFeedback onPress={()=> navigation.navigate("ViewNoteSubTopicsScreen", {title: item.title })} onPressIn={handlePressIn} onPressOut={handlePressOut}>
       <Animated.View style={[styles.noteBG, { transform: [{ scale: scaleAnim }] }]}>
         <View style={styles.noteICONUI}>
           <Image style={styles.noteICON} source={item.icon} />

@@ -7,6 +7,7 @@ import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-nat
 import Header from '../../components/ALLresultpreviewScreenComponents/Header'
 import Body from '../../components/ALLresultpreviewScreenComponents/Body'
 import generateTopicBreakdown from '../../utils/ExamPractice/generateTopicBreakdown'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const ALLresultpreviewScreen = ({navigation, route}) => {
 
@@ -46,7 +47,7 @@ const ALLresultpreviewScreen = ({navigation, route}) => {
   
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
       <View style={{flex: 1}}>
         <Header navigation={navigation}/>
@@ -64,7 +65,7 @@ const ALLresultpreviewScreen = ({navigation, route}) => {
           />
         </ScrollView>
       </View>
-    </View>
+    </SafeAreaView>
   )
 }
 

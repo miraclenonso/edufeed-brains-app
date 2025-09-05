@@ -8,6 +8,7 @@ import Colors from '../../themes/colors'
 import Fonts from '../../themes/font'
 import Header from './Header'
 import BottomSheet from './BottomSheet'
+import { setUserData, getUserData } from '../../storage/userData'
 
 const Body = ({ navigation }) => {
   
@@ -20,56 +21,22 @@ const Body = ({ navigation }) => {
   const [profileUrl, setProfileUrl] = useState('');
   const [isVisible, setIsVisible] = useState(false);
   
+  // ✅ Load from MMKV only
   useEffect(() => {
-    const fetchUserData = async () => {
-      try {
-        // ✅ Load from AsyncStorage first
-        const localData = await AsyncStorage.getItem('user_data');
-        if (localData) {
-          const parsed = JSON.parse(localData);
-          setName(parsed.name || '');
-          setExam(parsed.exam || '');
-          setUsername(parsed.username || '');
-          setGender(parsed.gender || '');
-          setGrade(parsed.grade || '');
-          setEmail(parsed.email || '');
-          setProfileUrl(parsed.profile_url || '');
-          return;
-        }
-  
-        // ✅ Fallback to Supabase
-        const { data: sessionData } = await supabase.auth.getSession();
-  
-        if (sessionData?.session?.user) {
-          const userId = sessionData.session.user.id;
-  
-          const { data: userData, error } = await supabase
-            .from('users')
-            .select('name, exam, username, gender, grade, email, profile_url')
-            .eq('id', userId)
-            .single();
-  
-          if (!error && userData) {
-            setName(userData.name || '');
-            setExam(userData.exam || '');
-            setUsername(userData.username || '');
-            setGender(userData.gender || '');
-            setGrade(userData.grade || '');
-            setEmail(userData.email || '');
-            setProfileUrl(userData.profile_url || '');
-  
-            // ✅ Save to AsyncStorage
-            await AsyncStorage.setItem('user_data', JSON.stringify(userData));
-          } else {
-            console.error("❌ Supabase error fetching user data:", error?.message);
-          }
-        }
-      } catch (err) {
-        console.error("❌ Unexpected error:", err);
+    try {
+      const localData = getUserData();
+      if (localData) {
+        setName(localData.name || '');
+        setExam(localData.exam || '');
+        setUsername(localData.username || '');
+        setGender(localData.gender || '');
+        setGrade(localData.grade || '');
+        setEmail(localData.email || '');
+        setProfileUrl(localData.profile_url || '');
       }
-    };
-  
-    fetchUserData();
+    } catch (err) {
+      console.error("❌ Error reading MMKV user data:", err);
+    }
   }, []);
 
   const handleSaveChanges = async () => {
@@ -95,14 +62,13 @@ const Body = ({ navigation }) => {
           return;
         }
   
-        // Update AsyncStorage
-        const storedData = await AsyncStorage.getItem('user_data');
-        let userData = storedData ? JSON.parse(storedData) : {};
-        const newUserData = { ...userData, ...updatedData };
-        await AsyncStorage.setItem('user_data', JSON.stringify(newUserData));
+        // ✅ Update MMKV
+        const currentData = getUserData() || {};
+        const newUserData = { ...currentData, ...updatedData };
+        setUserData(newUserData);
   
         ToastAndroid.show('Profile updated!', ToastAndroid.SHORT);
-        navigation.navigate('ProfileScreen');
+        navigation.goBack();
       }
     } catch (err) {
       console.error("❌ Unexpected error saving changes:", err);

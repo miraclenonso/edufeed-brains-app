@@ -110,7 +110,7 @@ const fetchRandomComprehensionGroup = async () => {
   }
 };
 
-const fetchEnglishQuiz = async () => {
+const fetchUTMEEnglishQuestions = async () => {
   console.log('🚀 Starting English quiz generation...');
 
   try {
@@ -143,9 +143,9 @@ const fetchEnglishQuiz = async () => {
 
     return finalQuestions;
   } catch (err) {
-    console.error('❌ Fatal error in fetchEnglishQuiz:', err.message);
+    console.error('❌ Fatal error in fetchUTMEEnglishQuestions:', err.message);
     return [];
   }
 };
 
-export default fetchEnglishQuiz;
+export default fetchUTMEEnglishQuestions;

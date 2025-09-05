@@ -1,10 +1,10 @@
-import { Image, Pressable, StyleSheet, Text, View, Animated } from 'react-native'
+import { Image, Pressable, StyleSheet, Text, View, Animated, ToastAndroid } from 'react-native'
 import React, {useEffect, useRef, useState } from 'react'
 import Fonts from '../../themes/font'
 import Colors from '../../themes/colors'
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen'
 
-const Header = ({ navigation, duration, onTimeUp, clicked, setClicked }) => {
+const Header = ({ duration, setClicked, setTimeTaken }) => {
   const scaleAnim = useRef(new Animated.Value(1)).current
 
   const onPressIn = () => {
@@ -36,24 +36,18 @@ const Header = ({ navigation, duration, onTimeUp, clicked, setClicked }) => {
   // THIS IS FOR THE TIMER 
 
   const [secondsLeft, setSecondsLeft] = useState(duration);
+  const [isTimeLow, setIsTimeLow] = useState(false);
   const intervalRef = useRef(null);
 
   useEffect(() => {
-    setSecondsLeft(duration); // Reset timer if duration changes
-
     intervalRef.current = setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(intervalRef.current);
-          if (onTimeUp) onTimeUp();
-          return 0;
-        }
-        return prev - 1;
-      });
+      setTimeTaken((prev) => prev + 1);
     }, 1000);
 
+    global.practiceTimerInterval = intervalRef.current;
+    
     return () => clearInterval(intervalRef.current);
-  }, [duration]);
+  }, []);
 
   const formatTime = (totalSeconds) => {
   const hours = Math.floor(totalSeconds / 3600);
@@ -78,19 +72,18 @@ const Header = ({ navigation, duration, onTimeUp, clicked, setClicked }) => {
               source={require('../../images/arrow-left.png')}
             />
           </Pressable>
-          <Text style={styles.txtOneUI}>Topic Drill</Text>
+          <Text style={styles.txtOneUI}>Topic Dill</Text>
         </View>
 
         {/* Timer + Finish Button */}
-        
         <View style={styles.rightSection}>
-          {/*<Text style={styles.timerText}>{formatTime(secondsLeft)}</Text>*/}
+          {/* <Text style={[styles.timerText, isTimeLow && { color: 'red' }]}>{formatTime(secondsLeft)}</Text>*/}
 
           <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
             <Pressable
               onPressIn={onPressIn}
               onPressOut={onPressOut}
-              onPress={()=> navigation.navigate("TopicDrillresultpreviewScreen")}
+              onPress={finishPressed}
               style={styles.sectionTwo}
             >
               <Text style={styles.txtTwoUI}>Finish</Text>

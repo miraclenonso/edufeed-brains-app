@@ -9,6 +9,7 @@ import Tab1 from '../../components/NotesScreenComponents/Tab1'
 import Tab2 from '../../components/NotesScreenComponents/Tab2'
 import changeNavigationBarColor from 'react-native-navigation-bar-color'
 import BottomMenu from '../../components/NotesScreenComponents/BottomMenu'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const NotesScreen = ({navigation}) => {
 
@@ -45,7 +46,7 @@ const NotesScreen = ({navigation}) => {
   }, []);
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
       <View style={{flex: 1}}>
         <Header/>
@@ -67,7 +68,7 @@ const NotesScreen = ({navigation}) => {
       <View style={styles.bottomUI}>
         <BottomMenu navigation={navigation} />
       </View>
-    </View>
+    </SafeAreaView>
   )
 }
 

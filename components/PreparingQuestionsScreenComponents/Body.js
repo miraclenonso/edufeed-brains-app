@@ -6,7 +6,7 @@ import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-nat
 import LottieView from 'lottie-react-native';
 import NetInfo from '@react-native-community/netinfo';
 import fetchUTMEQuestions from '../../utils/ExamPractice/fetchUTMEQuestions'; // ✅
-import fetchEnglishQuiz from '../../utils/ExamPractice/fetchEnglishQuiz';
+import fetchUTMEEnglishQuestions from '../../utils/ExamPractice/fetchUTMEEnglishQuestions';
 
 const subjectIcons = [
   { name: 'Mathematics', imageUrl: 'https://iili.io/JZMgob9.jpg' },
@@ -54,7 +54,7 @@ const Body = ({ subject, navigation, mode, time, tableNames }) => {
       let questions;
 
       if (selected.trim().toLowerCase() === "english language") {
-        questions = await fetchEnglishQuiz();
+        questions = await fetchUTMEEnglishQuestions();
       } else {
         const tableName = tableNames[i] || tableNames[0];
         questions = await fetchUTMEQuestions(selected, tableName);

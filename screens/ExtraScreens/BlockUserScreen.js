@@ -7,6 +7,7 @@ import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-nat
 import Body1 from '../../components/BlockUserScreenComponents/Body1'
 import Body2 from '../../components/BlockUserScreenComponents/Body2'
 import Body3 from '../../components/BlockUserScreenComponents/Body3'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const BlockUserScreen = ({navigation}) => {
 
@@ -25,12 +26,12 @@ const BlockUserScreen = ({navigation}) => {
   );
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
       <Body1/>
       <Body2/>
       <Body3/>
-    </View>
+    </SafeAreaView>
   )
 }
 
@@ -38,12 +39,12 @@ export default BlockUserScreen;
 
 const styles = StyleSheet.create({
   mainBG: {
-        flex: 1,
-        alignItems: 'center',
-        justifyContent: 'center',
-        display: 'flex',
-        backgroundColor: Colors.bgprimary,
-        paddingTop: wp("1.5%"),
-        paddingHorizontal: wp("6%"),
-    },
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    display: 'flex',
+    backgroundColor: Colors.bgprimary,
+    paddingTop: wp("1.5%"),
+    paddingHorizontal: wp("6%"),
+  },
 })

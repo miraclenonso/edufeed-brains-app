@@ -11,7 +11,10 @@ const TextInputFeild = ({ userName, setUserName }) => {
         <TextInput
           style={styles.input}
           value={userName}
-          onChangeText={(text) => setUserName(text.toLowerCase())}
+          onChangeText={(text) => {
+            const cleanedText = text.toLowerCase().replace(/[^a-z0-9_-]/g, '');
+            setUserName(cleanedText);
+          }}
           maxLength={15}
           autoCapitalize="none"
           placeholder="Enter your username"

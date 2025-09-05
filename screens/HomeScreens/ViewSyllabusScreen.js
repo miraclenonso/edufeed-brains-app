@@ -8,6 +8,7 @@ import Header from '../../components/ViewSyllabusComponents/Header'
 import Body from '../../components/ViewSyllabusComponents/Body'
 import Loading from '../../components/ViewSyllabusComponents/Loading'
 import ModalInfo from '../../components/ViewSyllabusComponents/ModalInfo'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const ViewSyllabusScreen = ({ navigation, route }) => {
   const { Subject } = route.params;
@@ -48,7 +49,7 @@ const ViewSyllabusScreen = ({ navigation, route }) => {
   );
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"} />
       <Header Subject={Subject} navigation={navigation} openModal={() => setModalVisible(true)} />
       <View style={{ flex: 1 }}>
@@ -57,7 +58,7 @@ const ViewSyllabusScreen = ({ navigation, route }) => {
       {isModalVisible && (
         <ModalInfo isVisible={isModalVisible} onClose={() => setModalVisible(false)} />
       )}
-    </View>
+    </SafeAreaView>
   )
 }
 

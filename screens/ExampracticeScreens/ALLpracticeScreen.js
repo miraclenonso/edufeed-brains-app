@@ -12,6 +12,7 @@ import QuestionAnswer from '../../components/ALLpracticeScreenComponents/Questio
 import PreviousNext from '../../components/ALLpracticeScreenComponents/PreviousNext';
 import AreYouSure from '../../components/ALLpracticeScreenComponents/AreYouSure';
 import Passage from '../../components/ALLpracticeScreenComponents/Passage';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const ALLpracticeScreen = ({ navigation, route }) => {
   const { selectedSubjects, mode, time, questionsList } = route.params;
@@ -76,7 +77,7 @@ const ALLpracticeScreen = ({ navigation, route }) => {
   }, []);
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"} />
       <View style={{ flex: 1 }}>
         <Header
@@ -93,7 +94,7 @@ const ALLpracticeScreen = ({ navigation, route }) => {
           onQuestionSelect={(index) => setCurrentQuestionIndex(index - 1)}
           open={() => global.openCalculator?.()}
         />
-        <ScrollView contentContainerStyle={{ paddingBottom: 100 }} showsVerticalScrollIndicator={false}>
+        <ScrollView contentContainerStyle={{ paddingBottom: 10 }} showsVerticalScrollIndicator={false}>
           <QuestionAnswer
             questionsList={questionsList}
             index={currentQuestionIndex}
@@ -133,7 +134,7 @@ const ALLpracticeScreen = ({ navigation, route }) => {
         setModalVisible={setModalVisible}
         passage={passage}
       />
-    </View>
+    </SafeAreaView>
   );
 };
 

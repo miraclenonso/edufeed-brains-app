@@ -6,6 +6,7 @@ import Header from '../../components/ALLpreviewScreenComponents/Header'
 import Body from '../../components/ALLpreviewScreenComponents/Body'
 import changeNavigationBarColor from 'react-native-navigation-bar-color'
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-native-responsive-screen";
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const ALLpreviewScreen = ({navigation, route}) => {
 
@@ -39,7 +40,7 @@ const ALLpreviewScreen = ({navigation, route}) => {
   );
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
       <View style={{flex: 1}}>
         <Header navigation={navigation}/>
@@ -56,7 +57,7 @@ const ALLpreviewScreen = ({navigation, route}) => {
           />
         </ScrollView>
       </View>
-    </View>
+    </SafeAreaView>
   )
 }
 

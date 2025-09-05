@@ -7,6 +7,7 @@ import LottieView from 'lottie-react-native';
 import Onboarding from 'react-native-onboarding-swiper';
 import changeNavigationBarColor from 'react-native-navigation-bar-color';
 import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const OnboardingScreen = ({navigation}) => {
 
@@ -43,7 +44,7 @@ const OnboardingScreen = ({navigation}) => {
   );
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle="dark-content" />
       <Onboarding
         containerStyles={styles.onboardingContainer}
@@ -60,25 +61,25 @@ const OnboardingScreen = ({navigation}) => {
         pages={[
           {
             backgroundColor: Colors.bgprimary,
-            image: <LottieView style={styles.animation} source={require('../../lottie/onboard3.json')} autoPlay loop />,
-            title: 'Welcome to Edufeed Brains',
-            subtitle: 'Your ultimate educational companion for all internal and external exams.',
+            image: <LottieView style={styles.animation} source={require('../../lottie/onboard1.json')} autoPlay loop />,
+            title: 'Welcome to Our App',
+            subtitle: 'Study smarter with flashcards, notes, topic drills, exam practice, and syllabus—all in one app.',
           },
           {
             backgroundColor: Colors.bgprimary,
             image: <LottieView style={styles.animation} source={require('../../lottie/onboard2.json')} autoPlay loop />,
             title: 'Learn Anytime, Anywhere',
-            subtitle: 'Access quizzes, video lessons, and study materials right from your phone.',
+            subtitle: 'Access study materials and syllabus anytime, even on the go.',
           },
           {
             backgroundColor: Colors.bgprimary,
             image: <LottieView style={styles.animation} source={require('../../lottie/onboard3.json')} autoPlay loop />,
-            title: 'Track Your Progress',
-            subtitle: 'Analyze your performance and improve with each practice session.',
+            title: 'Master Topics Faster',
+            subtitle: 'Review notes, try drills, and use flashcards on available topics.',
           },
         ]}
       />
-    </View>
+    </SafeAreaView>
   );
 };
 

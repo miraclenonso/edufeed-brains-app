@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, TouchableOpacity, Image, Pressable, ActivityIndicator } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, Image, Pressable, ToastAndroid } from 'react-native';
 import React, { useState, useEffect } from 'react';
 import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
@@ -6,37 +6,12 @@ import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 import { GoogleGenAI } from '@google/genai';
 import LottieView from 'lottie-react-native';
 import NetInfo from '@react-native-community/netinfo';
+import ShimmerLoading2 from './ShimmerLoading2';
 
 // Initialize the Gemini API
 const GEMINI_API_KEY = 'AIzaSyCSYIvOUyc_me_5K4KKm2d68OZQbdt_XDw';
 const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
 
-// HTML content for generating MCQs
-const htmlContent = {
-  html: `
-    <h2>Introduction to Matter</h2>
-    <p>Matter is anything that has mass and occupies space. It makes up everything in the universe — from the air we breathe to the food we eat and the objects we touch.</p>
-    
-    <p>All matter is made up of tiny particles called atoms and molecules, which are in constant motion. The way these particles are arranged and how they move determine the state of the matter.</p>
-
-    <h3>States of Matter</h3>
-    <p>Matter exists in three main physical states:</p>
-
-    <ul>
-      <li><strong>Solid:</strong> Solids have a fixed shape and volume. The particles are closely packed and vibrate in place. Examples: wood, stone, iron.</li>
-      <li><strong>Liquid:</strong> Liquids have a definite volume but no fixed shape. They take the shape of their container. The particles are less tightly packed and can move around. Examples: water, oil, milk.</li>
-      <li><strong>Gas:</strong>Toward gases have neither a fixed shape nor a fixed volume. They expand to fill their container. The particles are far apart and move freely. Examples: air, oxygen, carbon dioxide.</li>
-    </ul>
-
-    <img src="https://iili.io/2nHLjkX.jpg" alt="States of Matter" caption="Figure: The three states of matter - solid, liquid, and gas" />
-
-    <h3>Other States</h3>
-    <p>In advanced science, other states like <em>plasma</em> and <em>Bose-Einstein condensates</em> are studied, but in basic chemistry, we focus mainly on solids, liquids, and gases.</p>
-
-    <h3>Importance of Studying Matter</h3>
-    <p>Understanding matter is the foundation of all scientific studies. It helps us explain natural phenomena, develop new materials, and improve technology in everyday life.</p>
-  `,
-};
 
 const initialQuestions = [
   {
@@ -61,8 +36,15 @@ const initialQuestions = [
   },
 ];
 
-const NotePracticeMCQ = () => {
-  const [questions, setQuestions] = useState(initialQuestions);
+const NotePracticeMCQ = ({
+  htmlContent, 
+  setModalVisible,
+  questions, 
+  setQuestions,
+  flagged,
+  setFlagged
+}) => {
+
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selected, setSelected] = useState(null);
   const [answered, setAnswered] = useState(false);
@@ -99,7 +81,7 @@ const NotePracticeMCQ = () => {
         const prompt = `
           Generate 10 multiple choice questions based on the note below:
 
-          ${htmlContent.html}
+          ${htmlContent}
 
           Do not generate questions outside the content of the note.
           
@@ -143,6 +125,7 @@ const NotePracticeMCQ = () => {
         }
 
         setQuestions(generatedQuestions);
+        setFlagged(false);
         setError(null);
       } catch (err) {
         console.error('Error generating MCQs:', err);
@@ -205,18 +188,16 @@ const NotePracticeMCQ = () => {
     });
   };
 
+  const handleFlag = () => {
+    if (!flagged) {
+      setModalVisible(true)
+    } else {
+      ToastAndroid.show("You have flagged this question set already", ToastAndroid.SHORT)
+    }
+  }
+
   if (loading) {
-    return (
-      <View style={[styles.container, styles.centerContainer]}>
-        <LottieView 
-          style={{width: wp('15%'), height: wp('15%')}} 
-          source={require("../../lottie/loading-mcq.json")} 
-          autoPlay 
-          loop 
-        />
-        <Text style={styles.loadingText}>Generating questions...</Text>
-      </View>
-    );
+    return <ShimmerLoading2/>;
   }
 
   if (error) {
@@ -284,7 +265,15 @@ const NotePracticeMCQ = () => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.qNumber}>Question {currentIndex + 1}/{questions.length}</Text>
+      <View style={styles.questionHeader}>
+        <Text style={styles.qNumber}>Question {currentIndex + 1}/{questions.length}</Text>
+  
+        <TouchableOpacity style={styles.flagContainer} onPress={handleFlag}>
+          <Text style={[styles.flagText, flagged && {color: Colors.fontprimary} ]}>{flagged? 'Flagged' : 'Flag'}</Text>
+          <Image style={[styles.flagIcon, flagged && {tintColor: Colors.fontprimary}]} source={flagged? require("../../images/flagged_icon.png"): require("../../images/flag_icon.png")} />
+        </TouchableOpacity>
+      </View>
+
       <Text style={styles.question}>{currentQuestion.question}</Text>
 
       {currentQuestion.options.map((option) => {
@@ -355,6 +344,27 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.secondary,
     color: Colors.fontprimary,
     alignSelf: 'flex-start',
+  },
+  questionHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: wp('4%'),
+  },
+  flagContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  flagText: {
+    fontSize: wp('4%'),
+    fontFamily: Fonts.secondary,
+    color: Colors.fontsecondary,
+    marginRight: wp('2%'),
+  },
+  flagIcon: {
+    width: wp('4.5%'),
+    height: wp('4.5%'),
+    tintColor: Colors.fontsecondary,
   },
   option: {
     backgroundColor: '#fff',

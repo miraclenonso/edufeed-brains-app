@@ -3,7 +3,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
 import QuizMathView from '../MathViewComponents/QuizMathView';
-import AutoImage from './autoImage';
 import QuizOptionMathView from '../MathViewComponents/QuizOptionMathView';
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 

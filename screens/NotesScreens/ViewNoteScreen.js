@@ -7,13 +7,23 @@ import Header from '../../components/ViewNoteScreenComponents/Header';
 import Switch from '../../components/ViewNoteScreenComponents/Switch';
 import Tab1 from '../../components/ViewNoteScreenComponents/Tab1';
 import Tab2 from '../../components/ViewNoteScreenComponents/Tab2';
+import FlagModal from '../../components/ViewNoteScreenComponents/FlagModal';
 import changeNavigationBarColor from 'react-native-navigation-bar-color'
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { addToNoteHistory } from '../../storage/noteHistory';
+import { getUserData } from '../../storage/userData';
 
 const ViewNoteScreen = ({ navigation, route }) => {
 
-  const {title} = route.params;
+  const {title, icon, subject} = route.params;
 
   const [currentTab, setCurrentTab] = useState("TAB1");
+  const [htmlContent, setHtmlContent] = useState('');
+  const [isWebViewLoading, setIsWebViewLoading] = useState(true);
+  const [isModalVisible, setModalVisible] = useState(false);
+  const [userId, setUserId] = useState('');
+  const [questions, setQuestions] = useState([]);
+  const [flagged, setFlagged] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -29,6 +39,21 @@ const ViewNoteScreen = ({ navigation, route }) => {
     }, [])
   );
 
+  //FOR GETTING USER ID
+
+  useFocusEffect(
+      useCallback(() => {
+        try {
+          const localData = getUserData(); // ✅ MMKV fetch (already parsed JSON)
+          if (localData) {
+            setUserId(localData.id || '');
+          }
+        } catch (err) {
+          console.error("❌ Error reading MMKV user data:", err);
+        }
+      }, [])
+    );
+
   //FOR MOVING BACK
 
   useFocusEffect(
@@ -42,27 +67,68 @@ const ViewNoteScreen = ({ navigation, route }) => {
     }, [navigation])
   );
 
+  //ADDING TO NOTE HISTORY 
+
+  useEffect(() => {
+    const noteItem = {
+      title: title,
+      icon: icon,
+      subject: subject,
+      grade: 'Exam Preparation',
+      exam: 'UTME',
+      timestamp: Date.now()  // optional, helpful for sorting
+    };
+
+    addToNoteHistory(noteItem);
+  }, []);
+
+
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
       <View style={{flex: 1}}>
         <Header title={title} navigation={navigation}/>
-        <Switch setCurrentTab={setCurrentTab} />
+        <Switch setCurrentTab={setCurrentTab} isWebViewLoading={isWebViewLoading} />
 
         {currentTab === "TAB1" && (
           <>
-          <Tab1 navigation={navigation} />
+          <Tab1 
+            navigation={navigation} 
+            title={title} 
+            subject={subject} 
+            htmlContent={htmlContent}
+            setHtmlContent={setHtmlContent}
+            isWebViewLoading={isWebViewLoading}
+            setIsWebViewLoading={setIsWebViewLoading}
+          />
           </>
         )}
 
         {currentTab === "TAB2" && (
           <>
-          <Tab2 navigation={navigation} />
+          <Tab2 
+            navigation={navigation}
+            htmlContent={htmlContent}
+            setModalVisible={setModalVisible}
+            questions={questions}
+            setQuestions={setQuestions}
+            flagged={flagged}
+            setFlagged={setFlagged}
+          />
           </>
         )}
 
       </View>
-    </View>
+      {isModalVisible && (
+        <FlagModal 
+          isVisible={isModalVisible} 
+          onClose={() => setModalVisible(false)}
+          userId={userId}
+          questions={questions}
+          setFlagged={setFlagged}
+        />
+      )}
+    </SafeAreaView>
   )
 }
 
@@ -70,9 +136,9 @@ export default ViewNoteScreen;
 
 const styles = StyleSheet.create({
   mainBG: {
-        flex: 1,
-        backgroundColor: Colors.bgprimary,
-        paddingTop: wp("1.5%"),
-        paddingHorizontal: wp("6%"),
-    },
+    flex: 1,
+    backgroundColor: Colors.bgprimary,
+    paddingTop: wp("1.5%"),
+    paddingHorizontal: wp("6%"),
+  },
 })

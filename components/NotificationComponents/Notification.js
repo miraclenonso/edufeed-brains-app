@@ -1,12 +1,13 @@
 import { StyleSheet, Text, View, Image, Pressable, FlatList, ActivityIndicator, Animated, TouchableWithoutFeedback } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
 import ShimmerLoading from './ShimmerLoading';
 import supabase from '../../supabase/supabase';
 import NetInfo from '@react-native-community/netinfo';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getUserData } from '../../storage/userData';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 
@@ -37,7 +38,7 @@ const Notification = ({ navigation }) => {
       );
   };  
 
-  // ✅ Load user ID from AsyncStorage
+  // ✅ Load user ID from MMKV Storage
   useEffect(() => {
     let unsubscribe;
 
@@ -50,13 +51,11 @@ const Notification = ({ navigation }) => {
       }
 
       try {
-        const localData = await AsyncStorage.getItem('user_data');
+        const localData = getUserData(); // Already parsed JSON
         if (localData) {
-          const parsed = JSON.parse(localData);
-          setUserId(parsed.id);
-          await fetchReadNotifications(parsed.id);
+          setUserId(localData.id);
+          await fetchReadNotifications(localData.id);
           await fetchNotifications(0);
-          await markNotificationScreenOpened(parsed.id); // ✅ Mark screen as opened
 
           // ✅ New logic: mark all as read if it's a new user
           if (readNotificationIds.length === 0) {
@@ -68,7 +67,7 @@ const Notification = ({ navigation }) => {
               console.error("❌ Failed to fetch all notifications:", notifErr.message);
             } else if (allNotif && allNotif.length > 0) {
               const readEntries = allNotif.map(n => ({
-                user_id: parsed.id,
+                user_id: localData.id,
                 notification_id: n.id,
               }));
 
@@ -105,6 +104,14 @@ const Notification = ({ navigation }) => {
       if (unsubscribe) unsubscribe();
     };
   }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (userId) {
+        markNotificationScreenOpened(userId); // ✅ Now runs only when screen is visible
+      }
+   }, [userId])
+  );
 
   // ✅ Fetch already read notifications for this user
   const fetchReadNotifications = async (uid) => {

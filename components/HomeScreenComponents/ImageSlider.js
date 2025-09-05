@@ -12,7 +12,7 @@ import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from "react-native-responsive-screen";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getImageSliders } from "../../storage/imageSliders";
 import { useFocusEffect } from "@react-navigation/native";
 
 const { width } = Dimensions.get("window");
@@ -37,19 +37,18 @@ const ImageSlider = () => {
   );
 
   useEffect(() => {
-    const loadSliderImages = async () => {
+    const loadSliderImages = () => {
       try {
-        const data = await AsyncStorage.getItem("exam_slider");
-        if (data) {
-          const parsed = JSON.parse(data);
-          const extractedImages = parsed.map((item) => item.image_url);
+        const sliders = getImageSliders(); // Already parsed in storage helper
+        if (sliders.length > 0) {
+          const extractedImages = sliders.map((item) => item.image_url);
           setImages(extractedImages.slice(0, 4));
         }
       } catch (err) {
-        console.error("❌ Failed to load images from AsyncStorage:", err);
+        console.error("❌ Failed to load images from MMKV:", err);
       }
     };
-
+    
     loadSliderImages();
   }, []);
 

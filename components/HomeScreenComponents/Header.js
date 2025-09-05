@@ -2,12 +2,11 @@ import { StyleSheet, Text, View, Image, Pressable } from 'react-native';
 import React, { useState, useCallback } from 'react';
 import Fonts from '../../themes/font';
 import Colors from '../../themes/colors';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import supabase from '../../supabase/supabase';
 import { useFocusEffect } from '@react-navigation/native';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 
-const Header = ({ name, exam, navigation }) => {
+const Header = ({ name, exam, navigation, userId }) => {
 
   const [showRedDot, setShowRedDot] = useState(false);
 
@@ -18,11 +17,8 @@ const Header = ({ name, exam, navigation }) => {
   useFocusEffect(
     useCallback(() => {
       const checkForNewNotifications = async () => {
-        const localData = await AsyncStorage.getItem('user_data');
-        if (!localData) return;
-      
-        const parsed = JSON.parse(localData);
-        const uid = parsed.id;
+  
+        const uid = userId;
       
         // ✅ Get latest notification
         const { data: latestNotif, error: notifErr } = await supabase
@@ -45,7 +41,7 @@ const Header = ({ name, exam, navigation }) => {
           .single();
       
         if (openErr) {
-          console.error("❌ Error fetching user's last opened time:", openErr.message);
+          console.log("❌ Error fetching user's last opened time:", openErr.message);
           return;
         }
       
@@ -64,7 +60,7 @@ const Header = ({ name, exam, navigation }) => {
       };      
   
       checkForNewNotifications();
-    }, [])
+    }, [userId])
   );
 
   return (

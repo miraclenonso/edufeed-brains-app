@@ -7,6 +7,7 @@ import Body from '../../components/ProfileScreenComponents/Body'
 import changeNavigationBarColor from 'react-native-navigation-bar-color'
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-native-responsive-screen";
 import AreYouSure from '../../components/ProfileScreenComponents/AreYouSure'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const ProfileScreen = ({navigation}) => {
 
@@ -38,7 +39,7 @@ const ProfileScreen = ({navigation}) => {
   );
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
       <View style={{flex: 1}}>
         <Header navigation={navigation}/>
@@ -47,7 +48,7 @@ const ProfileScreen = ({navigation}) => {
         </ScrollView>
       </View>
       <AreYouSure navigation={navigation}/>
-    </View>
+    </SafeAreaView>
   )
 }
 

@@ -1,6 +1,7 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ToastAndroid } from 'react-native';
 import supabase from '../../supabase/supabase';
+import { setImageSliders } from '../../storage/imageSliders';
+import { getUserData, setUserData } from '../../storage/userData';
 
 /**
  * Checks the user's session and redirects to the appropriate screen:
@@ -25,11 +26,22 @@ export const checkSessionAndRedirect = async (navigation) => {
       // 🔍 Step 2: Check if user already has a profile in the "users" table
       const { data: userData, error: userError } = await supabase
         .from('users')
-        .select('id, grade, exam')
+        .select('*') // fetch all columns so future ones are included
         .eq('id', userId)
         .maybeSingle();
 
       if (userData) {
+        // 🆕 Step 2.1: Merge local MMKV user data with latest Supabase data
+        // This ensures if a new column is added later, it gets added without breaking older versions
+        try {
+          const localData = getUserData();
+          const mergedData = { ...localData, ...userData };
+          setUserData(mergedData);
+          console.log("✅ User data synced & merged with latest from Supabase");
+        } catch (mergeErr) {
+          console.error("❌ Failed to merge user data:", mergeErr);
+        }
+
         // 🧠 Step 3: If user is in "Exam Preparation" grade, fetch image slider
         if (userData.grade === 'Exam Preparation' && userData.exam) {
           try {
@@ -40,9 +52,9 @@ export const checkSessionAndRedirect = async (navigation) => {
               .order('updated_at', { ascending: false })
               .limit(4);
 
-            // ✅ Save fetched slider data to AsyncStorage (cache it)
+            // ✅ Save fetched slider data to MMKV (cache it)
             if (!sliderError && sliders?.length > 0) {
-              await AsyncStorage.setItem('exam_slider', JSON.stringify(sliders));
+              setImageSliders(sliders);
               console.log("✅ Exam slider data cached for", userData.exam);
             }
           } catch (err) {
@@ -58,12 +70,12 @@ export const checkSessionAndRedirect = async (navigation) => {
       }
     } else {
       // 🚫 No session found, send to Onboarding
-      targetScreen = 'HomeScreen';
+      targetScreen = 'OnboardingScreen';
     }
 
     // Final step: navigate after splash screen finishes (~2.9s total)
     setTimeout(() => {
       navigation.replace(targetScreen);
-    }, 2300); // already waited 100ms before
+    }, 2000); // already waited 100ms before
   }, 100); // start session check after 100ms
 };

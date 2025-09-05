@@ -6,6 +6,7 @@ import {
 import { useFocusEffect } from '@react-navigation/native';
 import changeNavigationBarColor from 'react-native-navigation-bar-color';
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import Colors from '../../themes/colors';
 import Header from '../../components/ALL2practiceScreenComponents/Header';
@@ -139,7 +140,7 @@ const ALL2practiceScreen = ({ navigation, route }) => {
   const hideNextButton = isLastSubject && isLastQuestion;
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle="dark-content" />
 
       <Header
@@ -259,7 +260,7 @@ const ALL2practiceScreen = ({ navigation, route }) => {
         setModalVisible={setModalVisible}
         passage={passage}
       />
-    </View>
+    </SafeAreaView>
   );
 };
 

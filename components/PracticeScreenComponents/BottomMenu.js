@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
   txtUI: {
     color: "#CDCDCD",
     fontFamily: Fonts.secondary,
-    fontSize: wp("3%"),
+    fontSize: wp("2.8%"),
     marginTop: hp("-1%"),
   }
 })

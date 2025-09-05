@@ -26,7 +26,11 @@ const Body = ({navigation, subject, setSubject, topic, setTopic, question, setQu
       };
 
       const nextScreen = () => {
-        navigation.navigate("TopicDrillScreen");
+        navigation.navigate("PreparingDrillQuestionsScreen", {
+          subject: subject,
+          topic: topic,
+          question: question,
+        });
       }
 
     const utmesubjects = [
@@ -53,7 +57,7 @@ const Body = ({navigation, subject, setSubject, topic, setTopic, question, setQu
             { id: 'Comprehension', label: 'Comprehension' },
             { id: 'Lexis and Structure', label: 'Lexis and Structure' },
             { id: 'Oral English', label: 'Oral English' },
-            { id: 'Summary', label: 'Summary' },
+            { id: 'Cloze Passage', label: 'Cloze Passage' },
         ];
     } else if (subject === "Chemistry") {
         utmetopics = [
@@ -347,7 +351,7 @@ const Body = ({navigation, subject, setSubject, topic, setTopic, question, setQu
                 onPress={nextScreen}
                 style={styles.nextBtn}
               >
-                <Text style={styles.nextText}>NEXT</Text>
+                <Text style={styles.nextText}>START</Text>
               </Pressable>
             </Animated.View>
           </View>

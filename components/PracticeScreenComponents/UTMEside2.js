@@ -5,9 +5,9 @@ import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
 import BouncyCheckbox from "react-native-bouncy-checkbox";
 
-const UTMEside2 = ({ mode, navigation, time }) => {
+const UTMEside2 = ({ mode, navigation, time, route }) => {
   const [selectedSubjects, setSelectedSubjects] = useState(['English Language']);
-  const [selectedSubject, setSelectedSubject] = useState('');
+  const [selectedSubject, setSelectedSubject] = useState(route.params?.Subject || " ");
 
   const allSubjects = [
     'English Language',

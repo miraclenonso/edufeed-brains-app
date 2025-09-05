@@ -2,20 +2,21 @@ import { StatusBar, View, StyleSheet, BackHandler } from 'react-native'
 import React, { useCallback, useState } from 'react'
 import { useFocusEffect } from '@react-navigation/native'
 import Colors from '../../themes/colors'
-import Header from '../../components/ViewSubTopicsScreenComponents/Header'
-import SearchBar from '../../components/ViewSubTopicsScreenComponents/SearchBar'
-import SUBNOTEHI from '../../components/ViewSubTopicsScreenComponents/SUBNOTEHI'
-import SUBNOTESS from '../../components/ViewSubTopicsScreenComponents/SUBNOTESS'
+import Header from '../../components/ViewNoteTopicsScreenComponents/Header'
+import SearchBar from '../../components/ViewNoteTopicsScreenComponents/SearchBar'
+import NOTEUTME from '../../components/ViewNoteTopicsScreenComponents/NOTEUTME'
+import NOTESS from '../../components/ViewNoteTopicsScreenComponents/NOTESS'
 import changeNavigationBarColor from 'react-native-navigation-bar-color'
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-native-responsive-screen";
+import { SafeAreaView } from 'react-native-safe-area-context'
 
-const ViewSubTopicsScreen = ({navigation, route}) => {
+const ViewNoteTopicsScreen = ({navigation, route}) => {
 
   const {title} = route.params;
 
   const [searchText, setSearchText] = useState('');
 
-  const theClass = "HI";
+  const theClass = "UTME";
 
   useFocusEffect(
     useCallback(() => {
@@ -45,27 +46,27 @@ const ViewSubTopicsScreen = ({navigation, route}) => {
   );
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
       <View style={{flex: 1}}>
         <Header title={title} navigation={navigation}/>
         <SearchBar searchText={searchText} setSearchText={setSearchText}/>
-        {theClass === "HI" && (
+        {theClass === "UTME" && (
           <>
-          <SUBNOTEHI navigation={navigation} searchText={searchText}/>
+          <NOTEUTME navigation={navigation} searchText={searchText}/>
           </>
         )}
         {theClass === "Senior" && (
           <>
-          <SUBNOTESS navigation={navigation} searchText={searchText}/>
+          <NOTESS navigation={navigation} searchText={searchText}/>
           </>
         )}
       </View>
-    </View>
+    </SafeAreaView>
   )
 }
 
-export default ViewSubTopicsScreen;
+export default ViewNoteTopicsScreen;
 
 const styles = StyleSheet.create({
   mainBG: {

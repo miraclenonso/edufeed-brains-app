@@ -19,9 +19,22 @@ const QuestionAnswer = ({
   const isSolutionMode = true;
 
   const isLatex = (str) => {
-    if (typeof str !== 'string') return false;
-    return /\\[a-zA-Z]|\\[\(\)\[\]]|\^|_|\\begin\{|\{.*?\}/.test(str);
-  };
+  if (typeof str !== 'string') return false;
+
+  // Require at least one known LaTeX command or math environment
+  const latexPatterns = [
+    /\\frac/,         // \frac
+    /\\sqrt/,         // \sqrt
+    /\\begin\{.*?\}/, // \begin{...}
+    /\\end\{.*?\}/,   // \end{...}
+    /\\[a-zA-Z]+/,    // any \command
+    /\$.*?\$/,        // $...$
+    /\\\(|\\\)/,      // \( or \)
+    /\\\[|\\\]/       // \[ or \]
+  ];
+
+  return latexPatterns.some((pattern) => pattern.test(str));
+};
 
   const formatTime = (seconds) => {
     const mins = Math.floor(seconds / 60);

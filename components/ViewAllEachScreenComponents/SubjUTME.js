@@ -5,7 +5,7 @@ import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 
-const SubjUTME = ({ navigation }) => {
+const SubjUTME = ({ navigation, subject }) => {
   const defaultItems = [
     {
       id: 'default-notes',
@@ -71,19 +71,16 @@ const SubjUTME = ({ navigation }) => {
 
     const handlePress = () => {
       if (item.type === 'flashcard') {
-        navigation.navigate('FlashcardScreen', {
-          title: item.title,
-          type: item.type
+        navigation.navigate('FlashcardPreviewScreen', {
+          Subject: subject,
         });
       } else if (item.type === 'note') {
-        navigation.navigate('ViewSubTopicsScreen', {
-          title: item.title,
-          type: item.type
+        navigation.navigate('ViewNoteSubTopicsScreen', {
+          Subject: subject,
         });
       } else {
-        navigation.navigate('ExamPracticeScreen', {
-          title: item.title,
-          type: item.type
+        navigation.navigate('PracticeScreen', {
+          Subject: subject,
         });
       }
     };

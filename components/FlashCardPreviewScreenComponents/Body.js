@@ -15,7 +15,19 @@ import {
   handleConfirmQuestion
 } from '../../utils/FlashCards/flashcardHandlers';
 
-const Body = ({ navigation, subject, setSubject, topic, setTopic, question, setQuestion }) => {
+const Body = ({ 
+  navigation, 
+  subject, 
+  setSubject, 
+  topic, 
+  setTopic, 
+  question, 
+  setQuestion,
+  selectedSubject, 
+  setSelectedSubject,
+  isModalVisibleTopic, 
+  setModalVisibleTopic
+}) => {
   const utmetopics = utmeTopicsBySubject[subject] || utmeTopicsBySubject.default;
 
   const scaleAnim = useRef(new Animated.Value(1)).current;
@@ -64,9 +76,7 @@ const Body = ({ navigation, subject, setSubject, topic, setTopic, question, setQ
   };
 
   const [isModalVisibleSubject, setModalVisibleSubject] = useState(false);
-  const [isModalVisibleTopic, setModalVisibleTopic] = useState(false);
   const [isModalVisibleQuestion, setModalVisibleQuestion] = useState(false);
-  const [selectedSubject, setSelectedSubject] = useState("English Language");
   const [selectedTopic, setSelectedTopic] = useState("Comprehension");
   const [selectedQuestion, setSelectedQuestion] = useState("20");
 

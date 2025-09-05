@@ -10,6 +10,7 @@ import Header2 from '../../components/ALLsolutionScreenComponents/Header2';
 import QuestionAnswer from '../../components/ALLsolutionScreenComponents/QuestionAnswer';
 import Explanation from '../../components/ALLsolutionScreenComponents/Explanation';
 import Passage from '../../components/ALLsolutionScreenComponents/Passage';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const ALLsolutionScreen = ({ navigation, route }) => {
   const { questionsList, selectedOptions, timeData } = route.params;
@@ -57,7 +58,7 @@ const ALLsolutionScreen = ({ navigation, route }) => {
   };
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"} />
       <View style={{ flex: 1 }}>
         <Header navigation={navigation} />
@@ -66,7 +67,7 @@ const ALLsolutionScreen = ({ navigation, route }) => {
           selected={currentQuestionIndex + 1}
           onQuestionSelect={(index) => setCurrentQuestionIndex(index - 1)}
         />
-        <ScrollView contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
+        <ScrollView contentContainerStyle={{ paddingBottom: 10 }} showsVerticalScrollIndicator={false}>
           <QuestionAnswer
             questionsList={questionsList}
             index={currentQuestionIndex}
@@ -95,7 +96,7 @@ const ALLsolutionScreen = ({ navigation, route }) => {
         setModalVisible={setModalVisible}
         passage={passage}
       />
-    </View>
+    </SafeAreaView>
   );
 };
 

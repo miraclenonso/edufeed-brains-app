@@ -7,6 +7,7 @@ import changeNavigationBarColor from 'react-native-navigation-bar-color';
 import Header from '../../components/FlashcardScreenComponents/Header';
 import FlashCardList from '../../components/FlashcardScreenComponents/Card';
 import Options from '../../components/FlashcardScreenComponents/Options';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const FlashcardScreen = ({ navigation, route }) => {
 
@@ -39,7 +40,7 @@ const FlashcardScreen = ({ navigation, route }) => {
   );
 
   return (
-    <View style={{ flex: 1 }}>
+    <SafeAreaView style={{ flex: 1 }}>
       {/* Main Content */}
       <View style={styles.mainBG}>
         <StatusBar backgroundColor={Colors.bgprimary} barStyle="dark-content" />
@@ -47,7 +48,7 @@ const FlashcardScreen = ({ navigation, route }) => {
         <FlashCardList tableName={tableName} subject={subject} topic={topic} questionCount={questionCount} />
       </View>
       <Options/>
-    </View>
+    </SafeAreaView>
   );
 };
 

@@ -1,162 +1,239 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   StyleSheet,
   View,
   ScrollView,
   useWindowDimensions,
   Image,
-  Text,
   TouchableOpacity,
 } from 'react-native';
-import RenderHTML, {
-  HTMLElementModel,
-} from 'react-native-render-html';
+import { WebView } from 'react-native-webview';
 import Tts from 'react-native-tts';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+import ShimmerLoadings from './ShimmerLoading';
+import supabase from '../../supabase/supabase';
+import NetInfo from '@react-native-community/netinfo';
 
-// Assuming you have these speaker icons in your project assets
 const speakerIcon = require('../../images/speech-icon.png');
 const muteIcon = require('../../images/speech-icon-2.png');
 
-const Body = () => {
-  const { width } = useWindowDimensions();
+const Body = ({
+  title, 
+  subject, 
+  htmlContent, 
+  setHtmlContent,
+  isWebViewLoading,
+  setIsWebViewLoading,
+}) => {
+
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [isConnected, setIsConnected] = useState(true);
 
-  const htmlContent = {
-    html: `
-      <h2>Introduction to Matter</h2>
-      <p>Matter is anything that has mass and occupies space. It makes up everything in the universe — from the air we breathe to the food we eat and the objects we touch.</p>
-      
-      <p>All matter is made up of tiny particles called atoms and molecules, which are in constant motion. The way these particles are arranged and how they move determine the state of the matter.</p>
-  
-      <h3>States of Matter</h3>
-      <p>Matter exists in three main physical states:</p>
-  
-      <ul>
-        <li><strong>Solid:</strong> Solids have a fixed shape and volume. The particles are closely packed and vibrate in place. Examples: wood, stone, iron.</li>
-        <li><strong>Liquid:</strong> Liquids have a definite volume but no fixed shape. They take the shape of their container. The particles are less tightly packed and can move around. Examples: water, oil, milk.</li>
-        <li><strong>Gas:</strong> Gases have neither a fixed shape nor a fixed volume. They expand to fill their container. The particles are far apart and move freely. Examples: air, oxygen, carbon dioxide.</li>
-      </ul>
+  useEffect(()=> {
+    setHtmlContent("");
+    setIsWebViewLoading(true);
+  }, []);
 
-      <img src="https://iili.io/2nHLjkX.jpg" alt="States of Matter" caption="Figure: The three states of matter - solid, liquid, and gas" />
-  
-      <h3>Other States</h3>
-      <p>In advanced science, other states like <em>plasma</em> and <em>Bose-Einstein condensates</em> are studied, but in basic chemistry, we focus mainly on solids, liquids, and gases.</p>
-  
-      <h3>Importance of Studying Matter</h3>
-      <p>Understanding matter is the foundation of all scientific studies. It helps us explain natural phenomena, develop new materials, and improve technology in everyday life.</p>
-    `,
-  };
+  useEffect(() => {
+    // Check internet connection first
+    const unsubscribe = NetInfo.addEventListener(state => {
+      setIsConnected(state.isConnected);
+      if (!state.isConnected) {
+        
+      }
+    });
 
-  // Helper: Strip HTML tags to get plain text for TTS
-  const plainText = htmlContent.html
-    .replace(/<[^>]+>/g, ' ')  // Remove tags
-    .replace(/\s+/g, ' ')      // Collapse whitespace
-    .trim();
+    return () => unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    const fetchHtmlContent = async () => {
+      const { data, error } = await supabase
+      .from('utme_notes')
+      .select('content')
+      .ilike('title', title.toLowerCase())
+      .ilike('subject', subject.toLowerCase())
+      .single();
+
+      if (error) {
+        console.error('❌ Error fetching HTML:', error.message);
+      } else {
+        console.log(data.content);
+        setHtmlContent(data.content || '');
+      }
+    };
+
+    fetchHtmlContent();
+  }, [title, subject, isConnected]);
 
   const speakText = () => {
+    const plainText = htmlContent
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
     if (isSpeaking) {
       Tts.stop();
-      setIsSpeaking(false);
     } else {
       Tts.speak(plainText);
-      setIsSpeaking(true);
     }
+    setIsSpeaking(!isSpeaking);
   };
 
-  // When TTS finishes, update state
-  Tts.addEventListener('tts-finish', () => setIsSpeaking(false));
-  Tts.addEventListener('tts-cancel', () => setIsSpeaking(false));
+  useEffect(() => {
+    const onFinish = () => setIsSpeaking(false);
+    const finishSubscription = Tts.addEventListener('tts-finish', onFinish);
+    const cancelSubscription = Tts.addEventListener('tts-cancel', onFinish);
+    return () => {
+      finishSubscription.remove();
+      cancelSubscription.remove();
+    };
+  }, []);
 
-  const tagsStyles = {
-    body: {
-      color: '#222222',
-      fontSize: 16,
-      lineHeight: 24,
-    },
-    h2: {
-      color: '#222222',
-      fontSize: 22,
-      lineHeight: 28,
-      marginBottom: 8,
-      fontWeight: 'bold',
-    },
-    h3: {
-      color: '#222222',
-      fontSize: 18,
-      lineHeight: 24,
-      marginTop: 12,
-      marginBottom: 4,
-      fontWeight: 'bold',
-    },
-    li: {
-      marginBottom: 8,
-      paddingLeft: 4,
-    },
-    p: {
-      marginBottom: 12,
-    },
-    strong: {
-      fontWeight: 'bold',
-      color: '#222222',
-    },
-  };
+  const noteHTML = `
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Explanation</title>
+      <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+      <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <style>
+        body {
+          font-family: 'Segoe UI', sans-serif;
+          background-color: #ededee;
+          color: #2c2c2c;
+          line-height: 1.7;
+          font-size: 16px;
+          overflow-x: hidden;
+          padding-bottom: 50%;
+        }
 
-  const renderers = {
-    h3: ({ TDefaultRenderer, ...props }) => (
-      <View style={{ marginTop: 24 }}>
-        <View style={styles.divider} />
-        <TDefaultRenderer {...props} />
-      </View>
-    ),
-    img: ({ tnode }) => {
-      const uri = tnode.attributes.src;
-      const caption = tnode.attributes.caption || '';
-      return (
-        <View style={styles.imageContainer}>
-          <Image
-            source={{ uri }}
-            style={styles.image}
-            resizeMode="contain"
-          />
-          {caption ? (
-            <Text style={styles.caption}>{caption}</Text>
-          ) : null}
-        </View>
-      );
-    },
-  };
+        h1, h2, h3 {
+          color: #E97051;
+          font-weight: 600;
+        }
 
-  const customHTMLElementModels = {
-    img: HTMLElementModel.fromCustomModel({
-      tagName: 'img',
-      contentModel: 'mixed',
-      attributes: {
-        src: { type: 'string' },
-        alt: { type: 'string' },
-        caption: { type: 'string' },
-      },
-    }),
-  };
+        h1 { font-size: 28px; }
+        h2 { font-size: 24px; margin-top: 28px; }
+        h3 { font-size: 20px; margin-top: 24px; }
+
+        p {
+          margin: 14px 0;
+        }
+
+        ul {
+          padding-left: 24px;
+          margin-top: 8px;
+        }
+
+        li {
+          margin-bottom: 6px;
+        }
+
+        .math-block {
+          background: #f6f8fa;
+          border-left: 4px solid #E97051;
+          padding: 12px 16px;
+          margin: 20px 0;
+          font-size: 18px;
+          overflow-x: auto;
+          white-space: nowrap;
+          border-radius: 6px;
+        }
+
+        .note {
+          background: #fff8e1;
+          border-left: 4px solid #ffc107;
+          padding: 10px 14px;
+          margin: 20px 0;
+          color: #795548;
+          font-style: italic;
+        }
+
+        pre {
+          background: #272822;
+          color: #f8f8f2;
+          padding: 12px;
+          overflow-x: auto;
+          font-size: 15px;
+          border-left: 4px solid #2196F3;
+          border-radius: 6px;
+        }
+
+        .table-wrapper {
+          overflow-x: auto;
+          margin-top: 12px;
+        }
+
+        table {
+          min-width: 600px;
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 14px;
+        }
+
+        th, td {
+          border: 1px solid #ccc;
+          padding: 10px;
+          text-align: left;
+        }
+
+        th {
+          background-color: #f5f5f5;
+          color: #333;
+        }
+
+        img {
+          max-width: 100%;
+          height: auto;
+          margin: 16px 0;
+          border-radius: 8px;
+        }
+
+        strong {
+          color: #000;
+        }
+      </style>
+    </head>
+    <body>
+      ${htmlContent}
+    </body>
+    </html>
+  `;
 
   return (
     <View style={styles.container}>
+      <View style={styles.header}>
+        <TouchableOpacity
+          onPress={speakText}
+          accessibilityLabel="Read text aloud"
+          style={styles.ttsIcon}
+        >
+        <Image
+          source={isSpeaking ? muteIcon : speakerIcon}
+          style={styles.iconImage}
+          resizeMode="contain"
+        />
+        </TouchableOpacity>
+      </View>
+
+      {(isWebViewLoading || !isConnected) && <ShimmerLoadings />}
+      
       <ScrollView showsVerticalScrollIndicator={false}>
-        <View style={styles.header}>
-          <TouchableOpacity onPress={speakText} style={styles.ttsIcon}>
-            <Image
-              source={isSpeaking ? muteIcon : speakerIcon}
-              style={styles.iconImage}
-              resizeMode="contain"
-            />
-          </TouchableOpacity>
-        </View>
-        
-        <RenderHTML
-          contentWidth={width}
-          source={htmlContent}
-          tagsStyles={tagsStyles}
-          renderers={renderers}
-          customHTMLElementModels={customHTMLElementModels}
+        <WebView
+          originWhitelist={['*']}
+          source={{ html: noteHTML }}
+          style={{ height: isWebViewLoading? 0 : hp('90%'), backgroundColor: 'transparent' }}
+          onLoadEnd={() => setTimeout(()=> setIsWebViewLoading(false), 500)}
+          javaScriptEnabled
+          domStorageEnabled
+          nestedScrollEnabled
+          showsVerticalScrollIndicator={false}
         />
       </ScrollView>
     </View>
@@ -170,26 +247,6 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 16,
     backgroundColor: '#ededee',
-  },
-  divider: {
-    height: 1,
-    backgroundColor: '#cccccc',
-    marginBottom: 12,
-  },
-  imageContainer: {
-    marginVertical: 12,
-  },
-  image: {
-    width: '100%',
-    height: 200,
-    borderRadius: 16,
-  },
-  caption: {
-    fontSize: 14,
-    color: '#666666',
-    textAlign: 'center',
-    marginTop: 8,
-    fontStyle: 'italic',
   },
   header: {
     flexDirection: 'row',

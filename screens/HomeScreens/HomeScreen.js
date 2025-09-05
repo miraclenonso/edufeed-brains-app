@@ -1,7 +1,7 @@
-import { StatusBar, View, ScrollView, BackHandler } from 'react-native';
+import { StatusBar, View, ScrollView, BackHandler, Text } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import React, { useCallback, useState, useEffect } from 'react';
-import supabase from '../../supabase/supabase';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getUserData } from '../../storage/userData';
 import styles from '../../styles/HomeScreenStyles/HomeScreenStyle';
 import Colors from '../../themes/colors';
 import changeNavigationBarColor from 'react-native-navigation-bar-color';
@@ -27,51 +27,23 @@ const HomeScreen = ({ navigation }) => {
   const [selectedSemester, setSelectedSemester] = useState('1st Sem');
   const [name, setName] = useState('');
   const [exam, setExam] = useState('');
+  const [userId, setUserId] = useState('');
 
-useFocusEffect(
-  useCallback(() => {
-    const fetchUserInfo = async () => {
+  // 🔍 Load user data from MMKV when screen is focused
+  useFocusEffect(
+    useCallback(() => {
       try {
-        // ✅ Try getting from AsyncStorage first
-        const localData = await AsyncStorage.getItem('user_data');
+        const localData = getUserData(); // ✅ MMKV fetch (already parsed JSON)
         if (localData) {
-          const parsed = JSON.parse(localData);
-          setName(parsed.name || '');
-          setExam(parsed.exam || '');
-          return; // Exit early since we got the data
-        }
-  
-        // ✅ Fallback: Fetch from Supabase if not in AsyncStorage
-        const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
-  
-        if (sessionData?.session?.user) {
-          const userId = sessionData.session.user.id;
-  
-          const { data: userData, error: userError } = await supabase
-            .from('users')
-            .select('name, exam')
-            .eq('id', userId)
-            .single();
-  
-          if (!userError && userData) {
-            setName(userData.name || '');
-            setExam(userData.exam || '');
-  
-            // ✅ Save to AsyncStorage for next time
-            await AsyncStorage.setItem('user_data', JSON.stringify(userData));
-          } else {
-            console.error("❌ Supabase error loading user data:", userError?.message);
-          }
+          setName(localData.name || '');
+          setExam(localData.exam || '');
+          setUserId(localData.id || '');
         }
       } catch (err) {
-        console.error("❌ Unexpected error fetching user info:", err);
+        console.error("❌ Error reading MMKV user data:", err);
       }
-    };
-  
-    fetchUserInfo();
-  }, [])
-);
-
+    }, [])
+  );
 
   useFocusEffect(
   useCallback(() => {
@@ -104,9 +76,14 @@ useFocusEffect(
   }, []);
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG} edges={['top', 'left', 'right']}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"} />
-      <Header navigation={navigation} name={name} exam={exam} />
+      <Header 
+        navigation={navigation} 
+        name={name} 
+        exam={exam}
+        userId={userId}
+      />
       <ScrollView
         contentContainerStyle={styles.verticalUI}
         showsVerticalScrollIndicator={false}
@@ -121,7 +98,7 @@ useFocusEffect(
       <View style={styles.bottomUI}>
         <BottomMenu navigation={navigation} />
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 

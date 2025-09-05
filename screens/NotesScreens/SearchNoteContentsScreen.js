@@ -6,6 +6,7 @@ import changeNavigationBarColor from 'react-native-navigation-bar-color'
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-native-responsive-screen";
 import Header from '../../components/SearchNoteContentsScreenComponents/Header'
 import Body from '../../components/SearchNoteContentsScreenComponents/Body'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const SearchNoteContentsScreen = ({navigation}) => {
 
@@ -44,13 +45,13 @@ const SearchNoteContentsScreen = ({navigation}) => {
   );
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
       <Header navigation={navigation} handleBackPress={handleBackPress} />
       <View style={{flex: 1}}>
         <Body navigation={navigation} />
       </View>
-    </View>
+    </SafeAreaView>
   )
 }
 

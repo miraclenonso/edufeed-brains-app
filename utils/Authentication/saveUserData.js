@@ -1,6 +1,8 @@
 import { ToastAndroid } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import supabase from '../../supabase/supabase'; // ✅ Make sure this points to your Supabase config
+import { setImageSliders } from '../../storage/imageSliders';
+import { setUserData } from '../../storage/userData';
 
 // ✅ Main function for validating and saving user profile data
 export const saveUserData = async ({
@@ -86,8 +88,8 @@ export const saveUserData = async ({
         ToastAndroid.show('Could not save profile. Please try again.\n' + error.message, ToastAndroid.LONG);
         setLoading(false);
       } else {
-        // ✅ Step 6: Save to AsyncStorage
-        await AsyncStorage.setItem('user_data', JSON.stringify(userPayload));
+        // ✅ Step 6: Save to MMKV Storage
+        setUserData(userPayload);
 
         // ✅ Step 7: Cache slider images if it's "Exam Preparation"
         if (userPayload.grade === 'Exam Preparation' && userPayload.exam) {
@@ -103,7 +105,7 @@ export const saveUserData = async ({
               console.error("❌ Error fetching sliders:", sliderError.message);
             } else if (sliders && sliders.length > 0) {
               // ✅ Save the slider data to AsyncStorage for use in the homepage
-              await AsyncStorage.setItem('exam_slider', JSON.stringify(sliders));
+              setImageSliders(sliders); // ✅ save to MMKV
               console.log("✅ Slider data cached from Signuptwo");
             }
           } catch (sliderErr) {

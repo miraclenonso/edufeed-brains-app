@@ -5,6 +5,7 @@ import Colors from '../../themes/colors'
 import Body from '../../components/EditProfileScreenComponents/Body'
 import changeNavigationBarColor from 'react-native-navigation-bar-color'
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-native-responsive-screen";
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const EditProfileScreen = ({navigation}) => {
 
@@ -36,12 +37,12 @@ const EditProfileScreen = ({navigation}) => {
   );
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
       <View style={{flex: 1}}>
         <Body navigation={navigation} />
       </View>
-    </View>
+    </SafeAreaView>
   )
 }
 

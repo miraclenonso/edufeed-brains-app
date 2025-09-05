@@ -18,10 +18,20 @@ import Animated, {
   runOnJS,
 } from "react-native-reanimated";
 
-const AreYouSure = ({ navigation, clicked }) => {
+const AreYouSure = ({ 
+  navigation, 
+  clicked, 
+  score, 
+  questionsList, 
+  questionTimers, 
+  timeTaken, 
+  duration,
+  selectedOptions,
+  selectedSubjects,
+}) => {
   const [isVisible, setIsVisible] = useState(false);
   const translateY = useSharedValue(300);
-
+  
   const openSheet = () => {
     setIsVisible(true);
     translateY.value = withSpring(0, { damping: 15, stiffness: 100 });
@@ -55,10 +65,46 @@ const AreYouSure = ({ navigation, clicked }) => {
       transform: [{ translateY: translateY.value }],
     };
   });
+  const attempted = Object.keys(selectedOptions).length;
+  const skipped = questionsList.length - attempted;
 
   const NextScreen = () => {
-    setTimeout(() => navigation.navigate("TopicDrillresultpreviewScreen"), 100);
+    if (global.practiceTimerInterval) {
+      clearInterval(global.practiceTimerInterval);
+    }
+    
+    setTimeout(() => navigation.navigate("TopicDrillresultpreviewScreen", {
+      score: score,
+      timeTaken: timeTaken,
+      attempted: attempted,
+      skipped: skipped,
+      questionsList: questionsList,
+      selectedOptions: selectedOptions,
+      timeData: questionTimers,
+      selectedSubjects: selectedSubjects,
+    }), 100);
   };
+
+  const NextScreen2 = () => {
+    if (global.practiceTimerInterval) {
+      clearInterval(global.practiceTimerInterval);
+    }
+    
+    setTimeout(() => navigation.navigate("ALLresultpreviewScreen", {
+      score: score,
+      timeTaken: duration,
+      attempted: attempted,
+      skipped: skipped,
+      questionsList: questionsList,
+      selectedOptions: selectedOptions,
+      timeData: questionTimers,
+      selectedSubjects: selectedSubjects,
+    }), 100);
+  };
+
+  useEffect(() => {
+    global.goToResultScreen = NextScreen2;
+  }, []);
 
   const handleYes = () => {
     closeSheet();
@@ -66,6 +112,10 @@ const AreYouSure = ({ navigation, clicked }) => {
   };
 
   const goBack = () => {
+    if (global.practiceTimerInterval) {
+      clearInterval(global.practiceTimerInterval);
+    }
+
     navigation.replace("TopicDrillPreviewScreen");
   };
 
@@ -77,12 +127,12 @@ const AreYouSure = ({ navigation, clicked }) => {
             <Animated.View style={[styles.bottomSheet, animatedStyle]}>
               <View style={styles.dragHandle} />
               <Text style={styles.title}>
-                {clicked == "Finish" ? "Submit Answers?" : "Exit Drill?"}
+                {clicked == "Finish" ? "Submit Answers?" : "Exit Practice?"}
               </Text>
               <Text style={styles.subtitle}>
                 {clicked == "Finish"
                   ? "Are you sure you want to submit your answers? You won’t be able to change them afterward."
-                  : "You haven't finished this drill. Going back now will clear your progress. Are you sure you want to exit?"}
+                  : "You haven't finished this practice. Going back now will clear your progress. Are you sure you want to exit?"}
               </Text>
               <View style={styles.buttonRow}>
                 <TouchableOpacity style={styles.noButton} onPress={closeSheet}>

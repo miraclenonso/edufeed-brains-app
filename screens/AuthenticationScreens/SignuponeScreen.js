@@ -2,6 +2,7 @@ import { StyleSheet, Text, View, StatusBar, ImageBackground, ToastAndroid, Press
 import Colors from '../../themes/colors';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import LottieView from 'lottie-react-native';
 import Fonts from '../../themes/font';
 import BouncyCheckbox from "react-native-bouncy-checkbox";
@@ -73,7 +74,7 @@ const SignuponeScreen = ({ navigation }) => {
   };
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"} />
       <Text style={styles.txt1}>Welcome Back</Text>
       <Text style={styles.txt2}>Sign in with Google for instant access to all Edufeed Brains features</Text>
@@ -113,7 +114,7 @@ const SignuponeScreen = ({ navigation }) => {
         </>
       )}
      
-    </View>
+    </SafeAreaView>
   );
 };
 

@@ -1,11 +1,20 @@
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, ToastAndroid } from 'react-native';
 import React, { useState } from 'react';
 import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 
-const Switch = ({ setCurrentTab }) => {
+const Switch = ({ setCurrentTab, isWebViewLoading }) => {
   const [activeTab, setActiveTab] = useState('Learn');
+
+  const handleClickTwo = () => {
+    if (!isWebViewLoading) {
+      setActiveTab('Practice'); 
+      setCurrentTab('TAB2');
+    } else {
+      ToastAndroid.show("Content is still loading..", ToastAndroid.SHORT);
+    }
+  }
 
   return (
     <View style={styles.mainBG}>
@@ -20,7 +29,7 @@ const Switch = ({ setCurrentTab }) => {
         </TouchableOpacity>
         <TouchableOpacity
           style={[styles.tab, activeTab === 'Practice' && styles.activeTab]}
-          onPress={() => {setActiveTab('Practice'); setCurrentTab('TAB2');}}
+          onPress={handleClickTwo}
         >
           <Text style={[styles.tabText, activeTab === 'Practice' && styles.activeText]}>
             Practice

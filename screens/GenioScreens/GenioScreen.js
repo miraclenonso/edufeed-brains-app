@@ -11,6 +11,7 @@ import BottomMenu from '../../components/TopicDrillPreviewScreenComponents/Botto
 import Greeting from '../../components/GenioScreenComponents/Greeting';
 import SubjectSelector from '../../components/GenioScreenComponents/Subjects';
 import { GoogleGenAI } from '@google/genai';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 // ✨ Your API Key (keep it safe in production)
 const GEMINI_API_KEY = 'AIzaSyCSYIvOUyc_me_5K4KKm2d68OZQbdt_XDw';
@@ -165,7 +166,7 @@ const GenioScreen = ({ navigation }) => {
   }, []);
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle="dark-content" />
       <View>
         <Header />
@@ -193,7 +194,7 @@ const GenioScreen = ({ navigation }) => {
       <View style={styles.bottomUI}>
         <BottomMenu navigation={navigation} />
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 

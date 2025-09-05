@@ -2,6 +2,7 @@ import React, { useCallback, useEffect } from 'react';
 import { StatusBar, View, ScrollView, BackHandler } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import changeNavigationBarColor from 'react-native-navigation-bar-color';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import styles from '../../styles/PracticeScreenStyles/PracticeScreenStyle';
 import Colors from '../../themes/colors';
@@ -15,7 +16,7 @@ import MainView3 from '../../components/PracticeScreenComponents/MainView3';
 import MainView4 from '../../components/PracticeScreenComponents/MainView4';
 import MainView5 from '../../components/PracticeScreenComponents/MainView5';
 
-const PracticeScreen = ({ navigation }) => {
+const PracticeScreen = ({ navigation, route }) => {
   useFocusEffect(
     useCallback(() => {
       const setNavBarColor = async () => {
@@ -49,7 +50,7 @@ const PracticeScreen = ({ navigation }) => {
   const theClass = "UTME";
 
   return (
-    <View style={styles.mainBG}>
+    <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle="dark-content" />
 
       <View style={{ flex: 1 }}>
@@ -60,7 +61,7 @@ const PracticeScreen = ({ navigation }) => {
           <Header />
           {theClass == "UTME" && (
             <>
-            <UTMEView navigation={navigation} />
+            <UTMEView navigation={navigation} route={route} />
             </>
           )}
           {theClass == "SSS" && (
@@ -89,7 +90,7 @@ const PracticeScreen = ({ navigation }) => {
       <View style={styles.bottomUI}>
         <BottomMenu navigation={navigation} />
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 
