@@ -1,122 +1,79 @@
-import { View, StyleSheet, ActivityIndicator, Text, TouchableWithoutFeedback } from 'react-native';
+import { View, StyleSheet, Text, TouchableWithoutFeedback } from 'react-native';
 import React, { useState, useEffect } from 'react';
 import { WebView } from 'react-native-webview';
-import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
 import LottieView from 'lottie-react-native';
 
-export default function QuizMathView({ latex, }) {
-  const [webViewHeight, setWebViewHeight] = useState(30);
+export default function QuizMathView({ latex }) {
+  const [webViewHeight, setWebViewHeight] = useState(40);
   const [latexLoading, setLatexLoading] = useState(true);
   const [htmlContent, setHtmlContent] = useState(null);
-  const [wordCount, setWordCount] = useState(0);
 
-  const getWordCountFromLatex = (latexStr) => {
-    if (!latexStr) return 0;
-  
-    const cleanStr = latexStr
-      .replace(/\\[a-zA-Z]+/g, ' ') // Remove LaTeX commands like \frac, \sqrt
-      .replace(/[^a-zA-Z0-9\s]/g, '') // Remove special characters
-      .replace(/\s+/g, ' ') // Normalize multiple spaces
-      .trim();
-  
-    return cleanStr ? cleanStr.split(' ').length : 0;
+  const handleMessage = (event) => {
+    try {
+      const data = JSON.parse(event.nativeEvent.data);
+      if (data.loaded && data.height) {
+        // Remove extra padding and use only actual height
+        const calculatedHeight = Math.max(data.height, 30);
+        setWebViewHeight(calculatedHeight);
+        setLatexLoading(false);
+      }
+    } catch (error) {
+      setLatexLoading(false);
+    }
   };
-  
-  useEffect(() => {
-    setWordCount(getWordCountFromLatex(latex));
-    console.log(latex);
-  }, [latex]);
+
+  const handleLoadEnd = () => {
+    setTimeout(() => {
+      if (latexLoading) {
+        setLatexLoading(false);
+      }
+    }, 2000);
+  };
 
   useEffect(() => {
-    console.log("Updated word count:", wordCount);
-
-    if (wordCount < 6) {
-      setWebViewHeight(65);
-    } else if (wordCount < 11) {
-      setWebViewHeight(70);
-    } else if (wordCount < 16) {
-      setWebViewHeight(75);
-    } else if (wordCount < 21) {
-      setWebViewHeight(85);
-    } else if (wordCount < 26) {
-      setWebViewHeight(95);
-    } else if (wordCount < 31) {
-      setWebViewHeight(105);
-    } else if (wordCount < 36) {
-      setWebViewHeight(115);
-    } else if (wordCount < 41) {
-      setWebViewHeight(140);
-    } else if (wordCount < 46) {
-      setWebViewHeight(150);
-    } else if (wordCount < 51) {
-      setWebViewHeight(160);
-    } else {
-      setWebViewHeight(180);
-    } 
-  }, [wordCount]);
-
-  useEffect(() => {
-    const timer = setTimeout(()=> {
+    const timer = setTimeout(() => {
       setHtmlContent(`
         <!DOCTYPE html>
         <html>
           <head>
             <meta charset="utf-8"/>
             <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
-            <script id="MathJax-script" async
-                    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
-            </script>
-            <link href="https://fonts.googleapis.com/css2?family=PT+Sans&display=swap" rel="stylesheet">
+            <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
             <style>
-              html, body {
+              * {
                 margin: 0;
                 padding: 0;
+                box-sizing: border-box;
+              }
+              html, body {
                 width: 100%;
-                height: 100%;
                 background-color: transparent;
+                font-size: 16px;
+                font-family: Arial, sans-serif;
                 overflow: hidden;
-                font-size: 95%;
-                font-family: 'PT Sans';
-                display: flex;
-                justify-content: flex-start;
-                align-items: center;
               }
               .math-wrapper {
                 width: 100%;
-                height: 100%;
-                display: flex;
-                justify-content: flex-start;
-                align-items: center;
-                box-sizing: border-box;
+                display: inline-block;
+              }
+              #math {
+                width: 100%;
+                line-height: 1.2;
               }
               mjx-container {
                 display: inline-block !important;
-                width: 100% !important;
+                width: auto !important;
+                color: #313848 !important;
+                text-align: left !important;
                 overflow-x: auto !important;
                 overflow-y: visible !important;
-                color: #313848;
-                text-align: left;
-                -webkit-overflow-scrolling: touch;
                 white-space: normal !important;
-                word-break: keep-all !important;
-                overflow-wrap: normal !important;
-              }
-              mjx-container[jax="CHTML"][display="true"] {
-                display: inline-block !important;
-                width: 100% !important;
-                text-align: left;
               }
               mjx-math {
                 white-space: normal !important;
-              }
-              /* Keep spacing adjustments only for line-breaking */
-              mjx-mstyle + mjx-mrow, 
-              mjx-mrow + mjx-mrow,
-              mjx-mo + mjx-mn,
-              mjx-mn + mjx-mo {
-                margin-top: 0.5em !important;
               }
             </style>
           </head>
@@ -125,22 +82,46 @@ export default function QuizMathView({ latex, }) {
               <div id="math">\\[ ${latex} \\]</div>
             </div>
             <script>
-              document.addEventListener("DOMContentLoaded", function() {
-                if (window.MathJax) {
-                  MathJax.typesetPromise().then(() => {
-                    const height = document.documentElement.scrollHeight;
-                    window.ReactNativeWebView.postMessage(JSON.stringify({
-                      height: height,
-                      loaded: true
-                    }));
-                  });
+              window.MathJax = {
+                tex: {
+                  inlineMath: [['$', '$'], ['\\\\(', '\\\\)']],
+                  displayMath: [['$$', '$$'], ['\\\\[', '\\\\]']]
+                },
+                startup: {
+                  ready: function() {
+                    MathJax.startup.defaultReady();
+                    MathJax.startup.promise.then(function() {
+                      setTimeout(function() {
+                        var body = document.body;
+                        var html = document.documentElement;
+                        var mathWrapper = document.querySelector('.math-wrapper');
+                        var mjxContainer = document.querySelector('mjx-container');
+                        
+                        var height = Math.max(
+                          body.scrollHeight,
+                          body.offsetHeight,
+                          html.scrollHeight,
+                          html.offsetHeight,
+                          mathWrapper ? mathWrapper.offsetHeight : 0,
+                          mjxContainer ? mjxContainer.offsetHeight : 0
+                        );
+                        
+                        if (window.ReactNativeWebView) {
+                          window.ReactNativeWebView.postMessage(JSON.stringify({
+                            height: height,
+                            loaded: true
+                          }));
+                        }
+                      }, 300);
+                    });
+                  }
                 }
-              });
+              };
             </script>
           </body>
         </html>
       `);
-    }, 200)
+    }, 200);
 
     return () => clearTimeout(timer);
   }, [latex]);
@@ -164,15 +145,17 @@ export default function QuizMathView({ latex, }) {
             originWhitelist={['*']}
             source={{ html: htmlContent }}
             javaScriptEnabled={true}
-            style={[styles.webStyle,  { height: latexLoading ? 0 : webViewHeight }]}
+            style={[styles.webStyle, { height: latexLoading ? 0 : webViewHeight }]}
             scrollEnabled={false}
-            onLoadEnd={() => setLatexLoading(false)}
+            showsVerticalScrollIndicator={false}
+            showsHorizontalScrollIndicator={false}
+            onMessage={handleMessage}
+            onLoadEnd={handleLoadEnd}
+            domStorageEnabled={false}
+            startInLoadingState={false}
+            bounces={false}
           />
-          {/* Transparent overlay that intercepts all touches */}
-          <TouchableWithoutFeedback 
-            onPress={() => {}}
-            style={styles.overlay}
-          >
+          <TouchableWithoutFeedback onPress={() => {}} style={styles.overlay}>
             <View style={[styles.overlay, { height: webViewHeight }]} />
           </TouchableWithoutFeedback>
         </View>
@@ -192,7 +175,7 @@ const styles = StyleSheet.create({
   webViewContainer: {
     width: wp('85%'),
     maxWidth: wp('100%'),
-    position: 'relative', // Needed for absolute positioning of overlay
+    position: 'relative',
   },
   webStyle: {
     width: '100%',
@@ -206,11 +189,10 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   loader: {
-    display: 'flex',
     flexDirection: 'row',
     width: '100%',
     marginTop: 5,
-    marginBottom: 25,
+    marginBottom: 15, // reduced spacing
     alignItems: 'center',
     height: 20,
   },

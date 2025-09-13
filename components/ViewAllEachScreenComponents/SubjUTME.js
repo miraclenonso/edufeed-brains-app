@@ -72,7 +72,7 @@ const SubjUTME = ({ navigation, subject }) => {
     const handlePress = () => {
       if (item.type === 'flashcard') {
         navigation.navigate('FlashcardPreviewScreen', {
-          Subject: subject,
+          Subject: subject == "English"? "English Language" : subject,
         });
       } else if (item.type === 'note') {
         navigation.navigate('ViewNoteSubTopicsScreen', {
@@ -80,7 +80,7 @@ const SubjUTME = ({ navigation, subject }) => {
         });
       } else {
         navigation.navigate('PracticeScreen', {
-          Subject: subject,
+          Subject: subject == "English"? "English Language" : subject,
         });
       }
     };

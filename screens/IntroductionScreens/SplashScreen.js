@@ -5,11 +5,11 @@ import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-nativ
 import Colors from '../../themes/colors'
 import LottieView from 'lottie-react-native';
 import changeNavigationBarColor from 'react-native-navigation-bar-color';
+import { checkAppUpdate } from '../../utils/Authentication/checkAppUpdate';
 import { checkSessionAndRedirect } from '../../utils/Authentication/checkSessionAndRedirect';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import NetInfo from '@react-native-community/netinfo';
 
-const Splash = ({navigation}) => {
+const Splash = ({navigation, route}) => {
 
   useFocusEffect(
   useCallback(() => {
@@ -26,19 +26,15 @@ const Splash = ({navigation}) => {
 ); 
 
 useEffect(() => {
-  // Check internet immediately
-  NetInfo.fetch().then((state) => {
-    if (!state.isConnected) {
-      // ❌ No internet → show splash briefly then go to NoInternet
-      setTimeout(() => {
-        navigation.replace('NoInternetConnectionScreen');
-      }, 1800); // show splash for ~1.8s
-    } else {
-      // ✅ Internet available → run your existing flow
-     checkSessionAndRedirect(navigation);
-    }
-  });
-}, []);
+  if (route?.params?.skipUpdate) {
+    // Coming from "Remind me later"
+    checkSessionAndRedirect(navigation);
+  } else {
+    // Normal app start
+    checkAppUpdate(navigation);
+  }
+}, [route?.params]);
+
 
 
   return (

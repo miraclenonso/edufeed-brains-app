@@ -36,6 +36,27 @@ const QuestionAnswer = ({
   return latexPatterns.some((pattern) => pattern.test(str));
 };
 
+  const renderWithUnderline = (text) => {
+    if (typeof text !== 'string') return text;
+
+    // Split into parts by _..._
+    const parts = text.split(/(_.*?_)/g);
+
+    return parts.map((part, index) => {
+      if (part.startsWith('_') && part.endsWith('_') && part.length > 2) {
+        // Remove the wrapping underscores
+        const cleanText = part.slice(1, -1);
+        return (
+          <Text key={index} style={{ textDecorationLine: 'underline' }}>
+            {cleanText}
+          </Text>
+        );
+      } else {
+        return <Text key={index}>{part}</Text>;
+      }
+    });
+  };
+
   const formatTime = (seconds) => {
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
@@ -91,7 +112,7 @@ const QuestionAnswer = ({
             {question?.question_image && (
               <Image source={{uri : question?.question_image}} style={{ width: '100%', height: 180, resizeMode: 'contain' }} />
             )}
-            <Text style={styles.question}>{question.question}</Text>
+            <Text style={styles.question}>{renderWithUnderline(question.question)}</Text>
           </>
         )}
 
@@ -127,7 +148,7 @@ const QuestionAnswer = ({
                     style={styles.optionMathText}
                   />
                 ) : (
-                  <Text style={styles.optionText}>{option.text}</Text>
+                  <Text style={styles.optionText}>{renderWithUnderline(option.text)}</Text>
                 )}
               </View>
             </TouchableOpacity>
