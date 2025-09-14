@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
   modal: {
     justifyContent: 'center',
     alignItems: 'center',
-    margin: 0,
+    marginHorizontal: 20,
   },
   popupBox: {
     backgroundColor: Colors.bgsecondary,

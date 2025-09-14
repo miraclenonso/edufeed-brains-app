@@ -1,4 +1,4 @@
-package com.edufeedbrains.test
+package com.edufeedbrains.app
 
 import android.os.Bundle
 import com.facebook.react.ReactActivity

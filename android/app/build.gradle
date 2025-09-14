@@ -77,9 +77,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.edufeedbrains.test"
+    namespace "com.edufeedbrains.app"
     defaultConfig {
-        applicationId "com.edufeedbrains.test"
+        applicationId "com.edufeedbrains.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

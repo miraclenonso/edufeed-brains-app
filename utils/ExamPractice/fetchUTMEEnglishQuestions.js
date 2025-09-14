@@ -55,7 +55,7 @@ const fetchRandomReadingText = async (count) => {
   return questions.map((q) => ({
     ...q,
     section: 'SECTION A',
-    group_id: '',
+    group_id: 'reading_text',
     passage: '',
   }));
 };

@@ -21,6 +21,8 @@ const QuestionAnswer = ({
   const [correctIndexes, setCorrectIndexes] = useState([]);
   const intervalRef = useRef(null);
 
+  useEffect(()=> console.log(questionsList), []);
+
   const isLatex = (str) => {
   if (typeof str !== 'string') return false;
 
@@ -133,6 +135,11 @@ const QuestionAnswer = ({
           )}
           {question?.question_image && (
             <Image source={{uri : question?.question_image}} style={{ width: '100%', height: 180, resizeMode: 'contain' }} />
+          )}
+          {question?.group_id === "reading_text" && (
+            <Text style={[styles.question, {fontSize: wp("3.5%"), color: Colors.orangespecial}]}>
+              This question is from "The Lekki Headmaster"
+            </Text>
           )}
           <Text style={styles.question}>{renderWithUnderline(question.question)}</Text>
         </>

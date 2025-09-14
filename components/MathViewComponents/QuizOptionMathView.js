@@ -50,7 +50,7 @@ export default function QuizOptionView({ latex }) {
                 width: 100%;
                 background-color: transparent;
                 overflow: hidden;
-                font-size: 95%;
+                font-size: 15px;
                 font-family: 'PT Sans';
               }
               .math-wrapper {
@@ -178,7 +178,6 @@ const styles = StyleSheet.create({
   },
   webViewContainer: {
     width: wp('75%'),
-    marginTop: 6,
     maxWidth: wp('100%'),
     position: 'relative',
   },
