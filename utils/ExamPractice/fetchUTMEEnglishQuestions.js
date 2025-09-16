@@ -23,18 +23,18 @@ const fetchAndShuffleData = async (table, filters = {}, count) => {
 
     if (error) {
       console.error(`❌ Error fetching from ${table}:`, error.message);
-      return [];
+      return null;
     }
 
     if (!data || data.length === 0) {
       console.warn(`⚠️ No data found in ${table} with filters:`, filters);
-      return [];
+      return null;
     }
 
     return shuffleArray(data).slice(0, count);
   } catch (error) {
     console.error(`❌ Unexpected error in fetchAndShuffleData:`, error);
-    return [];
+    return null;
   }
 };
 
@@ -73,14 +73,14 @@ const fetchRandomComprehensionGroup = async () => {
 
     if (error) {
       console.error(`❌ Error fetching group IDs:`, error.message);
-      return [];
+      return null;
     }
 
     const groupIds = [...new Set(all.map(item => item.group_id))];
 
     if (groupIds.length === 0) {
       console.warn(`⚠️ No valid comprehension group IDs found`);
-      return [];
+      return null;
     }
 
     const randomGroup = groupIds[Math.floor(Math.random() * groupIds.length)];
@@ -93,12 +93,12 @@ const fetchRandomComprehensionGroup = async () => {
 
     if (fetchError) {
       console.error(`❌ Error fetching questions for group '${randomGroup}':`, fetchError.message);
-      return [];
+      return null;
     }
 
     if (!questions || questions.length === 0) {
       console.warn(`⚠️ No questions found for group '${randomGroup}'`);
-      return [];
+      return null;
     }
 
     console.log(`✅ Fetched ${questions.length} questions for group '${randomGroup}'`);
@@ -106,7 +106,7 @@ const fetchRandomComprehensionGroup = async () => {
 
   } catch (err) {
     console.error('❌ Exception in fetchRandomComprehensionGroup:', err.message);
-    return [];
+    return null;
   }
 };
 
@@ -132,19 +132,26 @@ const fetchUTMEEnglishQuestions = async () => {
         const result = strategy.args
           ? await strategy.fn(...strategy.args)
           : await strategy.fn();
-        results.push(result);
+        if (result) { 
+          results.push(result);
+        }
       } catch (err) {
         console.error(`❌ Error in ${strategy.fn.name}:`, err.message);
       }
     }
 
     const finalQuestions = results.flat();
-    console.log(`📦 Total English questions fetched: ${finalQuestions.length}`);
 
+    if (!finalQuestions.length) { 
+      console.warn("⚠️ No English questions available");
+      return null;
+    }
+
+    console.log(`📦 Total English questions fetched: ${finalQuestions.length}`);
     return finalQuestions;
   } catch (err) {
     console.error('❌ Fatal error in fetchUTMEEnglishQuestions:', err.message);
-    return [];
+    return null;
   }
 };
 

@@ -17,7 +17,7 @@ import crsSyllabus from '../../data/UTMESyllabus/crsSyllabus';
 import Colors from '../../themes/colors';
 import Fonts from '../../themes/font';
 
-const INDENT_SIZE = 12;
+const INDENT_SIZE = 10;
 
 const renderItems = (items, level = 0, parentKey = '') => {
   return items.map((item, index) => {
@@ -53,7 +53,13 @@ const renderItem = ({ item, index }, syllabusLength) => (
       <Text style={styles.topic}>{item.topic}</Text>
       {item.subtopics.map((subtopic, i) => (
         <View key={`${item.topic}-${i}`} style={{ marginTop: i === 0 ? 0 : 10 }}>
-          <Text style={styles.subheading}>{subtopic.title}:</Text>
+          <Text
+            style={[
+              styles.subheading,
+              (subtopic.title === 'Topics' || subtopic.title === 'Objectives') && { fontWeight: 'bold' }
+            ]}>
+            {subtopic.title}:
+          </Text>
           {renderItems(subtopic.items, 1, `${item.topic}-${i}`)}
         </View>
       ))}
@@ -61,75 +67,39 @@ const renderItem = ({ item, index }, syllabusLength) => (
   </View>
 );
 
-const renderTextbookItem = (book, index, totalLength) => (
-  <View key={`book-${index}`} style={styles.itemContainer}>
-    <View style={styles.timeline}>
-      <View style={styles.circle}>
-        <Text style={styles.circleText}>{index + 1}</Text>
-      </View>
-      {index !== totalLength - 1 && <View style={styles.line} />}
-    </View>
-
-    <View style={styles.card}>
-      <Text style={styles.topic}>{book.title}</Text>
-      <Text style={styles.bullet}>Author: {book.author}</Text>
-      {book.edition ? <Text style={styles.bullet}>Edition: {book.edition}</Text> : null}
-      {book.year ? <Text style={styles.bullet}>Year: {book.year}</Text> : null}
-      {book.publisher ? <Text style={styles.bullet}>Publisher: {book.publisher}</Text> : null}
-      {book.location ? <Text style={styles.bullet}>Location: {book.location}</Text> : null}
-    </View>
-  </View>
-);
-
 const Body = ({ Subject }) => {
   let syllabusData;
-  let recommendedTexts = [];
 
   if (Subject === 'Chemistry') {
     syllabusData = chemistrySyllabus.chemistrySyllabus;
-    recommendedTexts = chemistrySyllabus.recommendedTexts || [];
   } else if (Subject === 'Physics') {
     syllabusData = physicsSyllabus.physicsSyllabus;
-    recommendedTexts = physicsSyllabus.recommendedTexts || [];
   } else if (Subject === 'Biology') {
     syllabusData = biologySyllabus.biologySyllabus;
-    recommendedTexts = biologySyllabus.recommendedTexts || [];
   } else if (Subject === 'English') {
     syllabusData = englishSyllabus.englishSyllabus;
-    recommendedTexts = englishSyllabus.recommendedTexts || [];
   } else if (Subject === 'Mathematics') {
     syllabusData = mathematicsSyllabus.mathematicsSyllabus;
-    recommendedTexts = mathematicsSyllabus.recommendedTexts || [];
   } else if (Subject === 'Economics') {
     syllabusData = economicsSyllabus.economicsSyllabus;
-    recommendedTexts = economicsSyllabus.recommendedTexts || [];
   } else if (Subject === 'Government') {
     syllabusData = governmentSyllabus.governmentSyllabus;
-    recommendedTexts = governmentSyllabus.recommendedTexts || [];
   } else if (Subject === 'Accounting') {
     syllabusData = accountSyllabus.accountSyllabus;
-    recommendedTexts = accountSyllabus.recommendedTexts || [];
   } else if (Subject === 'Commerce') {
     syllabusData = commerceSyllabus.commerceSyllabus;
-    recommendedTexts = commerceSyllabus.recommendedTexts || [];
   } else if (Subject === 'Lit in Eng') {
     syllabusData = litinengSyllabus.litinengSyllabus;
-    recommendedTexts = litinengSyllabus.recommendedTexts || [];
   } else if (Subject === 'Geography') {
     syllabusData = geographySyllabus.geographySyllabus;
-    recommendedTexts = geographySyllabus.recommendedTexts || [];
   } else if (Subject === 'Agric Science') {
     syllabusData = agriculturalScienceSyllabus.agriculturalScienceSyllabus;
-    recommendedTexts = agriculturalScienceSyllabus.recommendedTexts || [];
   } else if (Subject === 'CRS') {
     syllabusData = crsSyllabus.crsSyllabus;
-    recommendedTexts = crsSyllabus.recommendedTexts || [];
   } else if (Subject === 'IRS') {
     syllabusData = irsSyllabus.irsSyllabus;
-    recommendedTexts = irsSyllabus.recommendedTexts || [];
   } else {
     syllabusData = [];
-    recommendedTexts = [];
   }
 
   const isSpecialLayout = ['Biology', 'CRS', 'IRS', 'Mathematics', 'Government', 'Geography', 'Agric Science'].includes(Subject);
@@ -148,16 +118,6 @@ const Body = ({ Subject }) => {
           </View>
         ) : (
           renderItem({ item, index }, syllabusData.length)
-        )
-      }
-      ListFooterComponent={() =>
-        recommendedTexts.length > 0 && (
-          <View style={{ paddingTop: 10 }}>
-            <Text style={styles.sectionTitle}>Recommended Textbooks</Text>
-            {recommendedTexts.map((book, index) =>
-              renderTextbookItem(book, index, recommendedTexts.length)
-            )}
-          </View>
         )
       }
       contentContainerStyle={{ paddingBottom: 30 }}
@@ -203,24 +163,26 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   topic: {
-    fontSize: 16,
-    fontFamily: Fonts.primary,
+    fontSize: 15,
+    fontFamily: Fonts.flashcards,
     color: Colors.fontprimary,
     marginBottom: 4,
+    fontWeight: 'bold',
   },
   subheading: {
-    fontFamily: Fonts.primary,
+    fontFamily: Fonts.flashcards,
     color: Colors.fontprimary,
   },
   bullet: {
     marginTop: 2,
-    fontFamily: Fonts.secondary,
+    fontFamily: Fonts.flashcards,
     color: Colors.fontprimary,
   },
   sectionTitle: {
     fontSize: 18,
-    fontFamily: Fonts.primary,
+    fontFamily: Fonts.flashcards,
     color: Colors.fontprimary,
+    fontWeight: 'bold',
     marginHorizontal: 16,
     marginBottom: 8,
     marginTop: 10,

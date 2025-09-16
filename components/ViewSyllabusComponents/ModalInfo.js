@@ -4,7 +4,7 @@ import Modal from 'react-native-modal'
 import Colors from '../../themes/colors'
 import Fonts from '../../themes/font'
 
-const ModalInfo = ({ isVisible, onClose }) => {
+const ModalInfo = ({ isVisible, onClose, Subject }) => {
   return (
     <Modal
       isVisible={isVisible}
@@ -23,25 +23,63 @@ const ModalInfo = ({ isVisible, onClose }) => {
         <ScrollView showsVerticalScrollIndicator={false}>
           <Text style={styles.popupTitle}>💡 What is the JAMB Syllabus?</Text>
           <Text style={styles.paragraph}>
-            The JAMB syllabus is a detailed guide provided by the Joint Admissions and Matriculation Board (JAMB) that tells you:
+            The JAMB syllabus is an official guide provided by the Joint Admissions and Matriculation Board (JAMB). 
+            It tells you exactly what to study in preparation for the Unified Tertiary Matriculation Examination (UTME).
           </Text>
 
-          <Text style={styles.bullet}>✅ The topics you’re expected to study for each subject.</Text>
-          <Text style={styles.bullet}>✅ The objectives you should be able to achieve after studying each topic.</Text>
-          <Text style={styles.bullet}>✅ The recommended textbooks you can use to prepare.</Text>
+          <Text style={styles.bullet}>📌 The topics you’re expected to cover in each subject.</Text>
+          <Text style={styles.bullet}>📌 The learning objectives you should achieve after each topic.</Text>
+          <Text style={styles.bullet}>📌 The recommended textbooks to use for effective preparation.</Text>
 
           <Text style={styles.paragraph}>
-            It helps you focus your study on the right areas and avoid wasting time on topics that are not part of the exam.
+            The syllabus is very important because it is the only content JAMB sets questions from. 
           </Text>
 
           <Text style={styles.popupTitle}>📝 Why is it important?</Text>
-          <Text style={styles.bullet}>🎯 It shows you exactly what JAMB will set questions from.</Text>
-          <Text style={styles.bullet}>📚 It helps you plan your reading and revision better.</Text>
-          <Text style={styles.bullet}>🧠 It helps you avoid confusion by sticking to the correct content.</Text>
+          <Text style={styles.bullet}>🎯 It helps you focus on what JAMB will test.</Text>
+          <Text style={styles.bullet}>📚 It allows you to plan your reading and revision efficiently.</Text>
+          <Text style={styles.bullet}>🧠 It prevents wasting time on topics outside the exam scope.</Text>
 
           <Text style={styles.paragraph}>
-            Whether you're preparing for English, Chemistry, Government, or any other subject — the syllabus is your official roadmap.
+            So as a UTME student preparing for {Subject}  — this JAMB syllabus is your official roadmap.
+          {Subject === 'English' ? (
+              <>
+                {' '}In English, you will answer <Text style={{ fontWeight: 'bold' }}>60 questions</Text> with a special structure explained below.
+              </>
+            ) : (
+              <>
+                {' '}For {Subject}, you will answer <Text style={{ fontWeight: 'bold' }}>40 questions</Text> strictly from the syllabus.
+              </>
+            )}
           </Text>
+
+          {Subject === 'English' && (
+            <>
+              <Text style={styles.popupTitle}>📖 The Structure of the English Exam</Text>
+
+              <Text style={styles.paragraph}>
+                The Use of English exam contains 60 questions, divided into three main sections:
+              </Text>
+
+              <Text style={styles.bullet}>🔹 <Text style={{ fontWeight: 'bold' }}>SECTION A: Comprehension/Summary</Text></Text>
+              <Text style={styles.bullet}>   (a) 1 comprehension passage – 5 questions</Text>
+              <Text style={styles.bullet}>   (b) 1 cloze passage – 10 questions</Text>
+              <Text style={styles.bullet}>   (c) 1 reading text – 10 questions</Text>
+
+              <Text style={styles.bullet}>🔹 <Text style={{ fontWeight: 'bold' }}>SECTION B: Lexis and Structure</Text></Text>
+              <Text style={styles.bullet}>   (a) Sentence interpretation – 5 questions</Text>
+              <Text style={styles.bullet}>   (b) Antonyms – 5 questions</Text>
+              <Text style={styles.bullet}>   (c) Synonyms – 5 questions</Text>
+              <Text style={styles.bullet}>   (d) Sentence completion – 10 questions</Text>
+
+              <Text style={styles.bullet}>🔹 <Text style={{ fontWeight: 'bold' }}>SECTION C: Oral Forms</Text></Text>
+              <Text style={styles.bullet}>   10 questions</Text>
+
+              <Text style={styles.paragraph}>
+                ✅ Total: <Text style={{ fontWeight: 'bold' }}>60 questions</Text>
+              </Text>
+            </>
+          )}
         </ScrollView>
       </View>
     </Modal>

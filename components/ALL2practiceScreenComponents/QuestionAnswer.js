@@ -43,8 +43,10 @@ const QuestionAnswer = ({
   const renderWithUnderline = (text) => {
       if (typeof text !== 'string') return text;
   
+      const trimmed = text.trim();
+
       // Split into parts by _..._
-      const parts = text.split(/(_.*?_)/g);
+      const parts = trimmed.split(/(_.*?_)/g);
   
       return parts.map((part, index) => {
         if (part.startsWith('_') && part.endsWith('_') && part.length > 2) {

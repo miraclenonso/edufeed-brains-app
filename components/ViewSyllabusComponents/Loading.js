@@ -8,7 +8,7 @@ const Loading = () => {
   return (
     <View style={styles.mainBG}>
       <LottieView 
-        style={{width: wp('15%'), height: wp('15%')}} 
+        style={{width: wp('13%'), height: wp('13%')}} 
         source={require("../../lottie/loading-mcq.json")} 
         autoPlay 
         loop 

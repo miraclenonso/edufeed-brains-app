@@ -5,15 +5,18 @@ import Colors from '../../themes/colors'
 import changeNavigationBarColor from 'react-native-navigation-bar-color'
 import { widthPercentageToDP as wp } from "react-native-responsive-screen";
 import Header from '../../components/ViewSyllabusComponents/Header'
-import Body from '../../components/ViewSyllabusComponents/Body'
 import Loading from '../../components/ViewSyllabusComponents/Loading'
 import ModalInfo from '../../components/ViewSyllabusComponents/ModalInfo'
+import Switch from '../../components/ViewSyllabusComponents/Switch'
+import Tab1 from '../../components/ViewSyllabusComponents/Tab1'
+import Tab2 from '../../components/ViewSyllabusComponents/Tab2'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 const ViewSyllabusScreen = ({ navigation, route }) => {
   const { Subject } = route.params;
   const [isReady, setIsReady] = useState(false);
   const [isModalVisible, setModalVisible] = useState(false);
+  const [currentTab, setCurrentTab] = useState("TAB1");
 
   useFocusEffect(
     useCallback(() => {
@@ -52,11 +55,25 @@ const ViewSyllabusScreen = ({ navigation, route }) => {
     <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"} />
       <Header Subject={Subject} navigation={navigation} openModal={() => setModalVisible(true)} />
-      <View style={{ flex: 1 }}>
-        {isReady ? <Body Subject={Subject} /> : <Loading />}
-      </View>
+      <Switch setCurrentTab={setCurrentTab} />
+
+        {currentTab === "TAB1" && (
+          <>
+          <Tab1 Subject={Subject} />
+          </>
+        )}
+
+        {currentTab === "TAB2" && (
+          <>
+          <Tab2 Subject={Subject} />
+          </>
+        )}
       {isModalVisible && (
-        <ModalInfo isVisible={isModalVisible} onClose={() => setModalVisible(false)} />
+        <ModalInfo 
+          isVisible={isModalVisible} 
+          onClose={() => setModalVisible(false)} 
+          Subject={Subject}
+        />
       )}
     </SafeAreaView>
   )
