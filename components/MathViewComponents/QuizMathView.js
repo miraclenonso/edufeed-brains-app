@@ -30,7 +30,7 @@ export default function QuizMathView({ latex }) {
       if (latexLoading) {
         setLatexLoading(false);
       }
-    }, 2000);
+    }, 500);
   };
 
   useEffect(() => {
@@ -123,7 +123,7 @@ export default function QuizMathView({ latex }) {
           </body>
         </html>
       `);
-    }, 200);
+    }, 2000);
 
     return () => clearTimeout(timer);
   }, [latex]);
@@ -138,7 +138,7 @@ export default function QuizMathView({ latex }) {
             autoPlay
             loop={true}
           />
-          <Text style={styles.loaderText}>Rendering question…</Text>
+          <Text style={styles.loaderText}>Preparing question, please wait…</Text>
         </View>
       )}
       {htmlContent && (

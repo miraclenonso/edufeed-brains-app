@@ -32,7 +32,6 @@ import ALLsolutionScreen from './screens/ExampracticeScreens/ALLsolutionScreen';
 import ALL2solutionScreen from './screens/ExampracticeScreens/ALL2solutionScreen';
 import ALL2practiceScreen from './screens/ExampracticeScreens/ALL2practiceScreen';
 import PreparingQuestionsScreen from './screens/ExampracticeScreens/PreparingQuestionsScreen';
-import PreparingDrillQuestionsScreen from './screens/ExampracticeScreens/PreparingDrillQuestionsScreen';
 
 //NOTES SCREENS
 import NotesScreen from './screens/NotesScreens/NotesScreen'
@@ -58,6 +57,7 @@ import TopicDrillPreviewScreen from './screens/TopicDrillScreens/TopicDrillPrevi
 import TopicDrillScreen from './screens/TopicDrillScreens/TopicDrillScreen';
 import TopicDrillresultpreviewScreen from './screens/TopicDrillScreens/TopicDrillresultpreviewScreen';
 import TopicDrillsolutionScreen from './screens/TopicDrillScreens/TopicDrillsolutionScreen';
+import PreparingDrillQuestionsScreen from './screens/TopicDrillScreens/PreparingDrillQuestionsScreen';
 
 //FLASHCARD SCREENS
 import FlashcardScreen from './screens/FlashCardScreens/FlashcardScreen'

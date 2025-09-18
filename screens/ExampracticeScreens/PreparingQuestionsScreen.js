@@ -1,10 +1,9 @@
-import { StatusBar, View, StyleSheet, ScrollView, BackHandler } from 'react-native'
+import { StatusBar, View, StyleSheet, ScrollView, BackHandler, ToastAndroid } from 'react-native'
 import React, { useCallback, useEffect } from 'react'
 import { useFocusEffect } from '@react-navigation/native'
 import Colors from '../../themes/colors'
 import changeNavigationBarColor from 'react-native-navigation-bar-color'
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-native-responsive-screen";
-import Header from '../../components/PreparingQuestionsScreenComponents/Header'
 import Body from '../../components/PreparingQuestionsScreenComponents/Body'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
@@ -30,7 +29,7 @@ const PreparingQuestionsScreen = ({navigation, route}) => {
 
   useEffect(() => {
     const backAction = () => {
-      navigation.navigate("PracticeScreen");
+      ToastAndroid.show("Please wait, preparing your questions…", ToastAndroid.SHORT);
        return true;
      };
   
@@ -47,7 +46,6 @@ const PreparingQuestionsScreen = ({navigation, route}) => {
     <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"}/>
       <View style={{flex: 1}}>
-        <Header navigation={navigation}/>
         <ScrollView contentContainerStyle={{paddingBottom: 40}} showsVerticalScrollIndicator={false}>
           <Body 
             navigation={navigation} 

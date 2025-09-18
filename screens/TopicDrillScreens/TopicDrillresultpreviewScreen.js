@@ -33,7 +33,7 @@ const TopicDrillresultpreviewScreen = ({navigation, route}) => {
 
   useEffect(() => {
     const backAction = () => {
-      navigation.navigate("PracticeScreen");
+      navigation.navigate("TopicDrillPreviewScreen");
        return true;
      };
   

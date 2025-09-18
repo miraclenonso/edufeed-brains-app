@@ -30,7 +30,7 @@ export default function QuizOptionView({ latex }) {
       if (latexLoading) {
         setLatexLoading(false);
       }
-    }, 2000);
+    }, 500);
   };
 
   useEffect(() => {
@@ -125,7 +125,7 @@ export default function QuizOptionView({ latex }) {
           </body>
         </html>
       `);
-    }, 50);
+    }, 2000);
 
     return () => clearTimeout(timer);
   }, [latex]);
@@ -140,7 +140,7 @@ export default function QuizOptionView({ latex }) {
             autoPlay
             loop={true}
           />
-          <Text style={styles.loaderText}>Rendering option…</Text>
+          <Text style={styles.loaderText}>Preparing option, please wait…</Text>
         </View>
       )}
       {htmlContent && (
