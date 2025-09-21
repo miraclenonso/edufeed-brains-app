@@ -1,5 +1,5 @@
 import { StatusBar, View, StyleSheet, ScrollView, BackHandler } from 'react-native';
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useState, useRef, useEffect } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import Colors from '../../themes/colors';
 import Header from '../../components/ALLsolutionScreenComponents/Header';
@@ -19,6 +19,14 @@ const ALLsolutionScreen = ({ navigation, route }) => {
   const [score, setScore] = useState(0);
   const [passage, setPassage] = useState("");
   const [isModalVisible, setModalVisible] = useState(false);
+
+  // 🔁 Ref for vertical scroll
+  const verticalScrollRef = useRef(null);
+
+  // 🔁 Scroll to top whenever question index changes
+  useEffect(() => {
+    verticalScrollRef.current?.scrollTo({ y: 0, animated: false });
+  }, [currentQuestionIndex]);
 
   useFocusEffect(
     useCallback(() => {
@@ -67,7 +75,11 @@ const ALLsolutionScreen = ({ navigation, route }) => {
           selected={currentQuestionIndex + 1}
           onQuestionSelect={(index) => setCurrentQuestionIndex(index - 1)}
         />
-        <ScrollView contentContainerStyle={{ paddingBottom: 10 }} showsVerticalScrollIndicator={false}>
+        <ScrollView
+          ref={verticalScrollRef}
+          contentContainerStyle={{ paddingBottom: 10 }}
+          showsVerticalScrollIndicator={false}
+        >
           <QuestionAnswer
             questionsList={questionsList}
             index={currentQuestionIndex}

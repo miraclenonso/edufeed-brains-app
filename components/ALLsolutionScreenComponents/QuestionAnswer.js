@@ -34,34 +34,54 @@ const QuestionAnswer = ({
   return latexPatterns.some((pattern) => pattern.test(str));
 };
 
-const renderWithUnderline = (text) => {
-  if (typeof text !== 'string') return text;
+  const formatText = (text) => {
+    if (typeof text !== 'string') return text;
 
     const trimmed = text.trim();
 
-    // Split into parts by _..._
-    const parts = trimmed.split(/(_.*?_)/g);
+    // Split into parts: __bold__, _underline_, *italic*
+    const parts = trimmed.split(/(__.*?__|_.*?_|\*.*?\*)/g);
 
     return parts.map((part, index) => {
-      if (part.startsWith('_') && part.endsWith('_') && part.length > 2) {
-        // Remove the wrapping underscores
+    // Bold: __word__
+      if (part.startsWith('__') && part.endsWith('__') && part.length > 4) {
+        const cleanText = part.slice(2, -2);
+        return (
+          <Text key={index} style={{ fontWeight: 'bold' }}>
+            {cleanText}
+          </Text>
+        );
+      }
+      // Underline: _word_
+      else if (part.startsWith('_') && part.endsWith('_') && part.length > 2) {
         const cleanText = part.slice(1, -1);
         return (
-        <Text key={index} style={{ textDecorationLine: 'underline' }}>
-          {cleanText}
-        </Text>
+          <Text key={index} style={{ textDecorationLine: 'underline' }}>
+            {cleanText}
+          </Text>
         );
-      } else {
+      }
+      // Italics: *word*
+      else if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+        const cleanText = part.slice(1, -1);
+        return (
+          <Text key={index} style={{ fontFamily: Fonts.italic }}>
+            {cleanText}
+          </Text>
+        );
+      }
+      // Normal
+      else {
         return <Text key={index}>{part}</Text>;
       }
     });
   };
 
   const formatTime = (seconds) => {
-  const mins = Math.floor(seconds / 60);
-  const secs = seconds % 60;
-  return `${mins}m ${secs}s`;
-};
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}m ${secs}s`;
+  };
 
   useEffect(()=> console.log(timeData), []);
 
@@ -131,7 +151,7 @@ const renderWithUnderline = (text) => {
           <Text style={styles.viewPassage} onPress={()=> {
             setModalVisible(true); 
             setPassage(question.passage);
-          }}>View Passage</Text>
+          }}>{question.topic == "Comprehension"? "View Comprehension": "View Cloze" }</Text>
         )}
         {question?.question_image && (
           <Image source={{uri : question?.question_image}} style={{ width: '100%', height: 180, resizeMode: 'contain' }} />
@@ -141,7 +161,7 @@ const renderWithUnderline = (text) => {
             This question is from "The Lekki Headmaster"
           </Text>
         )}
-        <Text style={styles.question}>{renderWithUnderline(question.question)}</Text>
+        <Text style={styles.question}>{formatText(question.question)}</Text>
         </>
       )}
 
@@ -178,7 +198,7 @@ const renderWithUnderline = (text) => {
                   style={styles.optionMathText}
                 />
               ) : (
-                <Text style={styles.optionText}>{renderWithUnderline(option.text)}</Text>
+                <Text style={styles.optionText}>{formatText(option.text)}</Text>
               )}
             </View>
           </TouchableOpacity>

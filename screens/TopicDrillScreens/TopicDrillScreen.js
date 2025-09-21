@@ -1,5 +1,5 @@
 import { StatusBar, View, StyleSheet, ScrollView, BackHandler, Alert } from 'react-native';
-import React, { useCallback, useState, useEffect } from 'react';
+import React, { useCallback, useState, useEffect, useRef } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import Colors from '../../themes/colors';
 import changeNavigationBarColor from 'react-native-navigation-bar-color';
@@ -34,6 +34,14 @@ const TopicDrillScreen = ({ navigation, route }) => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [clicked, setClicked] = useState("");
   const [isModalVisible, setModalVisible] = useState(false);
+
+  // 🔁 Ref for vertical scroll
+  const verticalScrollRef = useRef(null);
+
+  // 🔁 Scroll to top whenever question index changes
+  useEffect(() => {
+    verticalScrollRef.current?.scrollTo({ y: 0, animated: false });
+  }, [currentQuestionIndex]);
 
   useFocusEffect(
     useCallback(() => {
@@ -94,7 +102,11 @@ const TopicDrillScreen = ({ navigation, route }) => {
           onQuestionSelect={(index) => setCurrentQuestionIndex(index - 1)}
           open={() => global.openCalculator?.()}
         />
-        <ScrollView contentContainerStyle={{ paddingBottom: 10 }} showsVerticalScrollIndicator={false}>
+        <ScrollView
+          ref={verticalScrollRef}
+          contentContainerStyle={{ paddingBottom: 10 }}
+          showsVerticalScrollIndicator={false}
+        >
           <QuestionAnswer
             questionsList={questionsList}
             index={currentQuestionIndex}

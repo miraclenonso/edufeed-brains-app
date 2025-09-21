@@ -31,7 +31,37 @@ const SubjUTME = ({ navigation, subject }) => {
       colors: ['#FDA863', '#FFC085'],
       type: 'exam',
     },
+    {
+      id: 'default-syllabus',
+      title: 'Syllabus',
+      actionText: 'Check Syllabus',
+      icon: require('../../images/syllabus_icon.png'),
+      colors: ['#FF7E5F', '#FEB47B'],
+      type: 'syllabus',
+    },
   ];
+
+  // Map of subjects and which items are available for each
+  const subjectAvailableItems = {
+    Mathematics: ['flashcard', 'exam', 'note', 'syllabus'], 
+    English: ['note', 'flashcard', 'exam', 'syllabus'],
+    Physics: ['flashcard', 'exam', 'syllabus', 'note'], 
+    Chemistry: ['note', 'flashcard', 'exam', 'syllabus'],  
+    Biology: ['flashcard', 'exam', 'syllabus'],
+    Economics: ['syllabus', 'exam'],
+    Government: ['syllabus', 'exam'],
+    Account: ['syllabus'],
+    Commerce: ['syllabus'],
+    'Lit in Eng': ['syllabus'],
+    Geography: ['syllabus'],
+    'Agric Science': ['syllabus'],
+    CRS: ['syllabus', 'exam'],
+    IRS: ['syllabus', 'exam'],
+  };
+
+  // Filter items based on the selected subject
+  const availableTypes = subjectAvailableItems[subject] || [];
+  const filteredItems = defaultItems.filter(item => availableTypes.includes(item.type));
 
   const Card = ({ item }) => {
     const scaleAnim = useRef(new Animated.Value(1)).current;
@@ -72,15 +102,19 @@ const SubjUTME = ({ navigation, subject }) => {
     const handlePress = () => {
       if (item.type === 'flashcard') {
         navigation.navigate('FlashcardPreviewScreen', {
-          Subject: subject == "English"? "English Language" : subject,
+          Subject: subject == "English" ? "English Language" : subject,
         });
       } else if (item.type === 'note') {
         navigation.navigate('ViewNoteSubTopicsScreen', {
           Subject: subject,
         });
+      } else if (item.type === 'syllabus') {
+        navigation.navigate('ViewSyllabusScreen', {
+          Subject: subject,
+        });
       } else {
         navigation.navigate('PracticeScreen', {
-          Subject: subject == "English"? "English Language" : subject,
+          Subject: subject == "English" ? "English Language" : subject,
         });
       }
     };
@@ -119,7 +153,7 @@ const SubjUTME = ({ navigation, subject }) => {
 
   return (
     <View style={styles.container}>
-      {defaultItems.map((item) => (
+      {filteredItems.map((item) => (
         <Card key={item.id} item={item} />
       ))}
     </View>
