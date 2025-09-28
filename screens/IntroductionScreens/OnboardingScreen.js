@@ -61,19 +61,19 @@ const OnboardingScreen = ({navigation}) => {
         pages={[
           {
             backgroundColor: Colors.bgprimary,
-            image: <LottieView style={styles.animation} source={require('../../lottie/onboard1.json')} autoPlay loop />,
+            image: <LottieView style={styles.animation} source={require('../../assets/lottie/onboard1.json')} autoPlay loop />,
             title: 'Welcome to Our App',
             subtitle: 'Study smarter with flashcards, notes, topic drills, exam practice, and syllabus—all in one app.',
           },
           {
             backgroundColor: Colors.bgprimary,
-            image: <LottieView style={styles.animation} source={require('../../lottie/onboard2.json')} autoPlay loop />,
+            image: <LottieView style={styles.animation} source={require('../../assets/lottie/onboard2.json')} autoPlay loop />,
             title: 'Learn Anytime, Anywhere',
             subtitle: 'Access study materials and syllabus anytime, even on the go.',
           },
           {
             backgroundColor: Colors.bgprimary,
-            image: <LottieView style={styles.animation} source={require('../../lottie/onboard3.json')} autoPlay loop />,
+            image: <LottieView style={styles.animation} source={require('../../assets/lottie/onboard3.json')} autoPlay loop />,
             title: 'Master Topics Faster',
             subtitle: 'Review notes, try drills, and use flashcards on available topics.',
           },

@@ -4,12 +4,12 @@ import { useFocusEffect } from '@react-navigation/native';
 import styles from '../../styles/GenioScreenStyles/GenioScreenStyle';
 import Colors from '../../themes/colors';
 import changeNavigationBarColor from 'react-native-navigation-bar-color';
-import Header from '../../components/GenioScreenComponents/Header';
-import ChatAI from '../../components/GenioScreenComponents/ChatAI';
-import Input from '../../components/GenioScreenComponents/Input';
-import BottomMenu from '../../components/TopicDrillPreviewScreenComponents/BottomMenu';
-import Greeting from '../../components/GenioScreenComponents/Greeting';
-import SubjectSelector from '../../components/GenioScreenComponents/Subjects';
+import Header from './Components/Header';
+import ChatAI from './Components/ChatAI';
+import Input from './Components/Input';
+import BottomMenu from '../TopicDrillScreens/TopicDrillPreviewScreen/Components/BottomMenu';
+import Greeting from './Components/Greeting';
+import SubjectSelector from './Components/Subjects';
 import { GoogleGenAI } from '@google/genai';
 import { SafeAreaView } from 'react-native-safe-area-context';
 

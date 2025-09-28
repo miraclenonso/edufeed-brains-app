@@ -65,6 +65,7 @@ const TermsScreen = ({navigation}) => {
             border-radius: 10px;
             padding: 20px;
             width: 100%;
+            color: #555;
             max-width: 600px;
             text-align: left;
             position: relative;
@@ -72,11 +73,10 @@ const TermsScreen = ({navigation}) => {
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
             margin: 20px 0;
         }
-        h1 {
+        h1, h2, h3, h4 {
             color: #333;
-            font-size: 1.5em;
+            font-size: 1.4em;
             margin-bottom: 0.5em;
-            text-align: center;
         }
         p, ul {
             color: #555;
@@ -94,7 +94,6 @@ const TermsScreen = ({navigation}) => {
             left: 0;
             width: 100%;
             height: 100%;
-            background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
             opacity: 0.1;
             z-index: -1;
             border-radius: 10px;
@@ -104,58 +103,147 @@ const TermsScreen = ({navigation}) => {
 <body>
 
     <div class="terms-container">
-        <h1>Terms and Conditions</h1>
-        <p><strong>Effective Date:</strong> 16/10/2024</p>
-        <p>Welcome to <strong>Edufeed Brains</strong>! By accessing and using our educational app, you agree to comply with and be bound by the following terms and conditions. Please read these terms carefully before using our services.</p>
+      <!-- wp:paragraph -->
+<h3>Terms and Condition</h3>
+<!-- /wp:paragraph -->
 
-        <h2>1. Acceptance of Terms</h2>
-        <p>By downloading, installing, and using <strong>Edufeed Brains</strong>, you agree to these terms. If you do not agree with any part of these terms, you should not use the app.</p>
+<!-- wp:paragraph -->
+<p>These Terms and Conditions ("Terms") constitute a legally binding agreement between you ("User" or "you") and Edufeed Brains LLP ("Company," "we," "us," or "our") concerning your access to and use of the Edufeed Brains App (the "App").</p>
+<!-- /wp:paragraph -->
 
-        <h2>2. User Responsibilities</h2>
-        <p>As a user of <strong>Edufeed Brains</strong>, you agree to:</p>
-        <ul>
-            <li>Provide accurate and up-to-date information during sign-up, including your email, username, and class.</li>
-            <li>Use the app solely for educational purposes, including accessing notes, quizzes, videos, and participating in the forum.</li>
-            <li>Comply with all applicable laws and regulations while using the app.</li>
-        </ul>
+<!-- wp:paragraph -->
+<p>By accessing or using the App, you agree that you have read, understood, and agree to be bound by these Terms. If you do not agree with all of these Terms, then you are expressly prohibited from using the App and you must discontinue use immediately.</p>
+<!-- /wp:paragraph -->
 
-        <h2>3. Content Ownership and License</h2>
-        <p>All content provided on <strong>Edufeed Brains</strong>, including but not limited to notes, quizzes, videos, and forum posts, is the property of <strong>Edufeed Brains</strong> or its content providers. You are granted a limited, non-exclusive, non-transferable license to access and use this content for personal educational purposes only.</p>
-        <p>You may not:</p>
-        <ul>
-            <li>Copy, reproduce, distribute, or create derivative works based on the content without prior written consent.</li>
-            <li>Use the content for commercial purposes.</li>
-        </ul>
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
 
-        <h2>4. User-Generated Content</h2>
-        <p>When using the forum or any interactive features, you agree that:</p>
-        <ul>
-            <li>You are responsible for the content you post, including ensuring that it complies with our community guidelines and local laws.</li>
-            <li>You grant <strong>Edufeed Brains</strong> the right to use, modify, and display your content for the purposes of operating the app.</li>
-            <li>Your posts may be removed if they violate our guidelines or terms.</li>
-        </ul>
+<!-- wp:heading -->
+<h2 class="wp-block-heading">1. Intellectual Property Rights</h2>
+<!-- /wp:heading -->
 
-        <h2>5. Privacy</h2>
-        <p>We value your privacy. By using the app, you agree to the collection and use of your personal data as described in our Privacy Policy.</p>
+<!-- wp:paragraph -->
+<p>The App, including all of its content, features, and functionality (including but not limited to all notes, text, and graphics) are owned by Edufeed Brains LLP, with the exception of the public domain materials.</p>
+<!-- /wp:paragraph -->
 
-        <h2>6. Account Termination</h2>
-        <p>We reserve the right to suspend or terminate your account at any time if you breach these terms, engage in illegal activities, or engage in behavior harmful to other users.</p>
+<!-- wp:paragraph -->
+<p>The exam practice questions are sourced from public domain materials. While we do not claim ownership of these public domain materials, the compilation, arrangement, and presentation of this content within the App are our property. The notes and other content formed by us are our property.</p>
+<!-- /wp:paragraph -->
 
-        <h2>7. Disclaimer of Warranties</h2>
-        <p><strong>Edufeed Brains</strong> is provided on an "as is" basis. We make no guarantees or warranties regarding the accuracy, completeness, or reliability of the content. Your use of the app is at your own risk.</p>
+<!-- wp:paragraph -->
+<p>You are granted a limited, non-exclusive, non-transferable license to access and use the App for your personal, non-commercial use only.</p>
+<!-- /wp:paragraph -->
 
-        <h2>8. Limitation of Liability</h2>
-        <p>To the fullest extent permitted by law, <strong>Edufeed Brains</strong> shall not be liable for any damages arising from your use of the app, including but not limited to direct, indirect, incidental, punitive, or consequential damages.</p>
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
 
-        <h2>9. Changes to Terms and Conditions</h2>
-        <p>We may update these terms from time to time. Any changes will be effective immediately upon posting. Your continued use of the app after changes have been made will constitute your acceptance of the updated terms.</p>
+<!-- wp:heading -->
+<h2 class="wp-block-heading">2. Prohibited Conduct</h2>
+<!-- /wp:heading -->
 
-        <h2>10. Governing Law</h2>
-        <p>These terms are governed by and construed in accordance with the laws of [Insert Country or State]. Any disputes arising from these terms will be subject to the exclusive jurisdiction of the courts in Nigeria.</p>
+<!-- wp:paragraph -->
+<p>You agree not to use the App for any purpose that is unlawful or prohibited by these Terms. Prohibited conduct includes, but is not limited to:</p>
+<!-- /wp:paragraph -->
 
-        <h2>11. Contact Us</h2>
-        <p>If you have any questions or concerns regarding these terms, please contact us at: <strong>edufeedbrains@gmail.com</strong></p>
-    </div>
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Attempting to gain unauthorized access to the App's database or systems.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Using the App to transmit spam, viruses, or any other harmful code.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Copying, reproducing, or distributing any content from the App without our express written permission.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Using the App for any commercial purpose.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>No User-Generated Content:</strong> The App currently does not allow users to upload, submit, or create any user-generated content.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">3. Disclaimer of Warranties</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The App is provided on an "as is" and "as available" basis. While we have made every effort to ensure the accuracy of the exam questions, answers, and explanations, we cannot guarantee that they are entirely free of errors. You acknowledge that any reliance on the information provided in the App is at your own risk.<br>To the fullest extent permitted by law, we disclaim all warranties, express or implied, including, but not limited to, the implied warranties of merchantability, fitness for a particular purpose, and non-infringement.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">4. Limitation of Liability</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In no event shall Edufeed Brains LLP, its directors, employees, or agents be liable to you or any third party for any direct, indirect, consequential, exemplary, incidental, special, or punitive damages, including lost profit, lost revenue, loss of data, or other damages arising from your use of the App, even if we have been advised of the possibility of such damages.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">5. Account Termination</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We reserve the right to suspend or terminate your account and your access to the App at our sole discretion, without notice or liability, for any violation of these Terms. While the App does not currently have features for user-to-user interaction, any misuse of the App, including but not limited to fraudulent activity or unauthorized access, may result in account termination.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">6. Governing Law</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>These Terms and your use of the App shall be governed by and construed in accordance with the laws of Nigeria, without regard to its conflict of law principles.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">7. Changes to Terms</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We reserve the right, at our sole discretion, to modify or replace these Terms at any time. We will notify you of any changes by posting the new Terms on this page. Your continued use of the App after any such changes constitutes your acceptance of the new Terms.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">8. Contact Us</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If you have any questions about these Terms, please contact us at:<br>Email: <strong>contactedufeedbrains@gmail.com</strong></p>
+<!-- /wp:paragraph -->
 
 </body>
 </html>`;

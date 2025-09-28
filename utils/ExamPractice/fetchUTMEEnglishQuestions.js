@@ -71,7 +71,7 @@ const fetchRandomComprehensionGroup = async () => {
     const { data: all, error } = await supabase
       .from('utme_english_language_questions')
       .select('group_id, topic')
-      .eq('topic', 'Comprehension')
+      .eq('topic', 'Comprehension Passage')
       .filter('group_id', 'not.is', null)
       .filter('group_id', 'neq', '');
 
@@ -179,7 +179,7 @@ const fetchUTMEEnglishQuestions = async () => {
       { fn: fetchRandomByTopic, args: ['Sentence Interpretation', 5] },
       { fn: fetchRandomByTopic, args: ['Antonyms', 5] },
       { fn: fetchRandomByTopic, args: ['Synonyms', 5] },
-      { fn: fetchRandomByTopic, args: ['Sentence Completion', 15] }, // boosted
+      { fn: fetchRandomByTopic, args: ['Sentence completion', 15] }, // boosted
 
       // SECTION C
       { fn: fetchRandomBySection, args: ['SECTION C', 15] },          // boosted

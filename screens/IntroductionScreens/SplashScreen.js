@@ -41,10 +41,10 @@ useEffect(() => {
     <SafeAreaView style={styles.bg}>
       <StatusBar backgroundColor="#020202" barStyle={"light-content"}/>
       <View style={styles.bg1}>
-        <Image style={styles.imglogo} source={require('../../images/splash_screen_img.jpg')} />
+        <Image style={styles.imglogo} source={require('../../assets/images/OtherIcons/splash_screen_img.jpg')} />
       </View>
       <View style={styles.bg2}>
-        <LottieView style={styles.lot} source={require('../../lottie/loading.json')} autoPlay={true} />
+        <LottieView style={styles.lot} source={require('../../assets/lottie/loading.json')} autoPlay={true} />
       </View>
     </SafeAreaView>
   )

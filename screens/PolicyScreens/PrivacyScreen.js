@@ -65,6 +65,7 @@ const PrivacyScreen = ({navigation}) => {
             border-radius: 10px;
             padding: 20px;
             width: 100%;
+            color: #555;
             max-width: 600px;
             text-align: left;
             position: relative;
@@ -72,11 +73,10 @@ const PrivacyScreen = ({navigation}) => {
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
             margin: 20px 0;
         }
-        h1 {
+        h1, h2, h3, h4 {
             color: #333;
-            font-size: 1.5em;
+            font-size: 1.4em;
             margin-bottom: 0.5em;
-            text-align: center;
         }
         p, ul {
             color: #555;
@@ -107,53 +107,190 @@ const PrivacyScreen = ({navigation}) => {
   <!--START FROM HERE-->
   
     <div class="note-container">
-        <h1>Privacy Policy</h1>
-        <p><strong>Effective Date:</strong> 16/10/24</p>
-        <p>This Privacy Policy explains how <strong>Edufeed Brains</strong> ("we," "our," or "us") collects, uses, shares, and protects information when you use our educational app. We are committed to safeguarding your privacy and protecting your personal information.</p>
+        <!-- wp:heading -->
+<h2 class="wp-block-heading">Privacy Policy</h2>
+<!-- /wp:heading -->
 
-        <h2>1. Information We Collect</h2>
-        <p>When you use <strong>Edufeed Brains</strong>, we collect the following information:</p>
-        
-        <h3>a. Personal Information</h3>
-        <p>During the Google sign-in process, we collect:</p>
-        <ul>
-            <li>Email address</li>
-            <li>Username</li>
-            <li>Class (or educational level)</li>
-        </ul>
-        <p>We do not collect any other personal information beyond what is provided through your Google account and the information you provide.</p>
-        
-        <h3>b. Non-Personal Information</h3>
-        <p>We automatically collect non-personal information, which may include:</p>
-        <ul>
-            <li>Device information (e.g., type of device, operating system)</li>
-            <li>Log data (e.g., IP address, usage patterns within the app)</li>
-            <li>Interaction with features such as notes, videos, quizzes, and forums</li>
-        </ul>
+<!-- wp:paragraph -->
+<p>This Privacy Policy describes how your personal information is collected, used, and shared when you use the Edufeed Brains App ("the App").</p>
+<!-- /wp:paragraph -->
 
-        <h2>2. How We Use the Information</h2>
-        <p>We use the information collected for the following purposes:</p>
-        <ul>
-            <li>To provide and enhance your experience with <strong>Edufeed Brains</strong>, including access to notes, videos, quizzes, and forum features.</li>
-            <li>To personalize content based on your class or educational level.</li>
-            <li>To improve app performance and user experience through usage analysis.</li>
-        </ul>
+<!-- wp:heading -->
+<h2 class="wp-block-heading">1. Contact Information and Effective Date</h2>
+<!-- /wp:heading -->
 
-        <h2>3. How We Share Your Information</h2>
-        <p>We do not sell, rent, or trade your personal information. However, we may share your information under the following circumstances:</p>
-        <ul>
-            <li><strong>Service Providers:</strong> We may share data with trusted third-party providers (e.g., hosting services) to help operate the app. These providers are required to maintain the confidentiality of your information.</li>
-            <li><strong>Legal Requirements:</strong> We may disclose your information to comply with legal obligations or protect the rights and safety of our users.</li>
-        </ul>
+<!-- wp:paragraph -->
+<p><strong>App Name:</strong> Edufeed Brains App<br><strong>Company Name:</strong> Edufeed Brains LLP<br><strong>Contact Email:</strong> contactedufeedbrains@gmail.com<br><strong>Effective Date:</strong> September 24, 2025</p>
+<!-- /wp:paragraph -->
 
-        <h2>4. Data Security</h2>
-        <p>We employ reasonable security measures to protect your personal information from unauthorized access, alteration, or disclosure. While we strive to use commercially acceptable means to protect your information, we cannot guarantee absolute security.</p>
+<!-- wp:heading -->
+<h2 class="wp-block-heading">2. Information We Collect</h2>
+<!-- /wp:heading -->
 
-        <h2>5. Changes to This Privacy Policy</h2>
-        <p>We may update this Privacy Policy periodically. When we make changes, we will notify users through the app or email, and the "Effective Date" will be updated. We encourage you to review this policy regularly to stay informed.</p>
+<!-- wp:paragraph -->
+<p>When you use the App, we collect information that helps us provide and improve our services to you.</p>
+<!-- /wp:paragraph -->
 
-        <h2>6. Contact Us</h2>
-        <p>If you have any questions or concerns about this Privacy Policy, please contact us at: <strong>edufeedbrains@gmail.com</strong></p>
+<!-- wp:paragraph -->
+<p><strong>Personal Information You Provide Directly:</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>When you create an account using the "Continue with Google" option, we collect the following information from your Google account:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Your username</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Your profile picture</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Your email address</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Additionally, when you complete your profile, you provide us with:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Your chosen username</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Your gender (male/female)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Your educational level</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p><strong>Other Information We Collect:</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The App tracks your performance in exam practices, but not your overall progress or time spent on lessons. We collect and store your exam practice results, which include:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Your score and other analysis</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Questions you got right and failed and more result analysis.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p><strong>We do not collect any of the following for now:</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Device information (e.g., unique device identifiers)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Crash logs or usage statistics</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Data from your camera, microphone, or photo gallery</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">3. How We Use Your Information</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We use the information we collect for the following purposes:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Authentication: </strong>To authenticate you and grant you access to the App's features.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Personalization:</strong> To show you relevant exam practice content based on your educational level and gender.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Performance Tracking:</strong> To show you your results after completing an exam practice, so you can track your performance.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Communication:</strong> To contact you via your email address for account-related purposes or support.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">4. Third-Party Services and Advertising</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The Edufeed Brains App does not use any third-party services for analytics or other functions.<br>However, the App does display advertisements to support its services. We use Google AdMob to serve these ads. Google AdMob may collect and use information about your app usage and device to serve personalized ads. For more information on how Google handles your data, please see the Google Ads Privacy Policy.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">5. Children's Privacy</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The Edufeed Brains App is intended for a general audience of students who are preparing for admission exams. It is not specifically targeted at children under the age of 13.<br>If you are a parent or guardian and become aware that your child has provided us with personal information without your consent, please contact us at contactedufeedbrains@gmail.com, and we will take the necessary steps to remove that information and terminate the child's account.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">6. Data Security</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We are committed to protecting your data. Your personal information is stored securely in our database. Access to this data is restricted. It can only be accessed by you and by authorized personnel at Edufeed Brains LLP to maintain and operate the service. While we take reasonable measures to protect your data, please be aware that no method of transmission over the internet is 100% secure.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">7. Your Rights and Choices</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>You have the right to control your personal information within the App. You can edit some of your profile information, such as your name, using the in-app features.<br>For requests related to unique values like your username and email address, or for a full deletion of your account and all associated data, you must contact us directly at contactedufeedbrains@gmail.com. We will respond to your request within a reasonable timeframe.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">8. Changes to This Privacy Policy</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page. We advise you to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.</p>
     </div>
 
 <!--STOP HERE-->

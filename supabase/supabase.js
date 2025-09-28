@@ -2,8 +2,8 @@ import 'react-native-url-polyfill/auto'
 import { createClient } from '@supabase/supabase-js'
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const supabaseUrl = 'https://kjhusfsyryvxsggssymc.supabase.co'
-const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtqaHVzZnN5cnl2eHNnZ3NzeW1jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDk4NTIxNjEsImV4cCI6MjA2NTQyODE2MX0.qRg36RzapyIeyHCFk73k5mh88njXipY5ovEhHuVfh90'
+const supabaseUrl = 'https://erswgwqdcototxoofplu.supabase.co'
+const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVyc3dnd3FkY290b3R4b29mcGx1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTM5NDk3NjIsImV4cCI6MjA2OTUyNTc2Mn0.J8goHTpvKhTZWo1sIFwT2czuvZ8C8RWSpbL2q5Yuva4'
 
 const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {

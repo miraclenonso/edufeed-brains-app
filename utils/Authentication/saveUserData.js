@@ -122,7 +122,7 @@ export const saveUserData = async ({
         });
 
         // ✅ Step 8B: Navigate to home after success
-        ToastAndroid.show('✅ Profile saved successfully!', ToastAndroid.SHORT);
+        ToastAndroid.show('Profile saved successfully!', ToastAndroid.SHORT);
         navigation.replace("HomeScreen");
 
       }

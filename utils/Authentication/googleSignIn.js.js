@@ -1,14 +1,13 @@
 import { Platform, ToastAndroid } from 'react-native';
 import { signUpWithGoogle } from 'react-native-credentials-manager';
 import supabase from '../../supabase/supabase';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { setImageSliders } from '../../storage/imageSliders';
 import { setUserData } from '../../storage/userData';
 
 /**
  * Web Client ID from Google Cloud Console
  */
-const WEB_CLIENT_ID = '631047687699-a53cr2raghsieg37rq3kv82qkg53320e.apps.googleusercontent.com';
+const WEB_CLIENT_ID = '428660433125-biqsfaqhb8ip5oo8c0u610gacvefkv9t.apps.googleusercontent.com';
 
 /**
  * Handles Google Sign-In for Android devices.
@@ -25,7 +24,7 @@ export const registerWithGoogleOnAndroid = async () => {
       serverClientId: WEB_CLIENT_ID,
       autoSelectEnabled: false,
       filterByAuthorizedAccounts: false,
-      nonce: 'OPTIONAL_NONCE_FOR_SECURITY',
+     // nonce: 'OPTIONAL_NONCE_FOR_SECURITY',
     });
 
     if (credential?.type === 'google-signin') {
@@ -69,7 +68,7 @@ export const handleGoogleSignIn = async ({ navigation, setLoading, setIdToken })
 
     if (signInError) {
       console.error("❌ Supabase Sign-In Error:", signInError.message);
-      ToastAndroid.show('We couldn’t sign you in. Please try again.', ToastAndroid.SHORT);
+      ToastAndroid.show("We couldn’t sign you in at the moment. Please try again.", ToastAndroid.SHORT);
       return;
     }
 

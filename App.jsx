@@ -11,65 +11,65 @@ import Splash from './screens/IntroductionScreens/SplashScreen';
 import OnboardingScreen from './screens/IntroductionScreens/OnboardingScreen';
 
 //AUTHENTICATION SCREENS
-import SignuponeScreen from './screens/AuthenticationScreens/SignuponeScreen'
-import SignuptwoScreen from './screens/AuthenticationScreens/SignuptwoScreen'
+import SignuponeScreen from './screens/AuthenticationScreens/SignuponeScreen/SignuponeScreen'
+import SignuptwoScreen from './screens/AuthenticationScreens/SignuptwoScreen/SignuptwoScreen'
 
 //HOME SCREENS
-import HomeScreen from './screens/HomeScreens/HomeScreen'
-import SearchContentsScreen from './screens/HomeScreens/SearchContentsScreen';
-import ViewAllScreen from './screens/HomeScreens/ViewAllScreen';
-import ViewAllEachScreen from './screens/HomeScreens/ViewAllEachScreen';
-import SyllabusScreen from './screens/HomeScreens/SyllabusScreen';
-import ViewSyllabusScreen from './screens/HomeScreens/ViewSyllabusScreen';
+import HomeScreen from './screens/HomeScreens/HomeScreen/HomeScreen'
+import SearchContentsScreen from './screens/HomeScreens/SearchContentsScreen/SearchContentsScreen';
+import ViewAllScreen from './screens/HomeScreens/ViewAllScreen/ViewAllScreen';
+import ViewAllEachScreen from './screens/HomeScreens/ViewAllEachScreen/ViewAllEachScreen';
+import SyllabusScreen from './screens/HomeScreens/SyllabusScreen/SyllabusScreen';
+import ViewSyllabusScreen from './screens/HomeScreens/ViewSyllabusScreen/ViewSyllabusScreen';
 
 //PRACTICE SCREENS
-import PracticeScreen from './screens/ExampracticeScreens/PracticeScreen'
-import ALLpreviewScreen from './screens/ExampracticeScreens/ALLpreviewScreen'
-import ALLpracticeScreen from './screens/ExampracticeScreens/ALLpracticeScreen';
-import ALLresultpreviewScreen from './screens/ExampracticeScreens/ALLresultpreviewScreen';
-import ALL2resultpreviewScreen from './screens/ExampracticeScreens/ALL2resultpreviewScreen';
-import ALLsolutionScreen from './screens/ExampracticeScreens/ALLsolutionScreen';
-import ALL2solutionScreen from './screens/ExampracticeScreens/ALL2solutionScreen';
-import ALL2practiceScreen from './screens/ExampracticeScreens/ALL2practiceScreen';
-import PreparingQuestionsScreen from './screens/ExampracticeScreens/PreparingQuestionsScreen';
+import PracticeScreen from './screens/ExampracticeScreens/PracticeScreen/PracticeScreen'
+import ALLpreviewScreen from './screens/ExampracticeScreens/ALLpreviewScreen/ALLpreviewScreen'
+import ALLpracticeScreen from './screens/ExampracticeScreens/ALLpracticeScreen/ALLpracticeScreen';
+import ALLresultpreviewScreen from './screens/ExampracticeScreens/ALLresultpreviewScreen/ALLresultpreviewScreen';
+import ALL2resultpreviewScreen from './screens/ExampracticeScreens/ALL2resultpreviewScreen/ALL2resultpreviewScreen';
+import ALLsolutionScreen from './screens/ExampracticeScreens/ALLsolutionScreen/ALLsolutionScreen';
+import ALL2solutionScreen from './screens/ExampracticeScreens/ALL2solutionScreen/ALL2solutionScreen';
+import ALL2practiceScreen from './screens/ExampracticeScreens/ALL2practiceScreen/ALL2practiceScreen';
+import PreparingQuestionsScreen from './screens/ExampracticeScreens/PreparingQuestionsScreen/PreparingQuestionsScreen';
 
 //NOTES SCREENS
-import NotesScreen from './screens/NotesScreens/NotesScreen'
-import ViewNoteTopicsScreen from './screens/NotesScreens/ViewNoteTopicsScreen';
-import ViewNoteSubTopicsScreen from './screens/NotesScreens/ViewNoteSubTopicsScreen';
-import ViewNoteScreen from './screens/NotesScreens/ViewNoteScreen';
-import SearchNoteContentsScreen from './screens/NotesScreens/SearchNoteContentsScreen';
+import NotesScreen from './screens/NotesScreens/NotesScreen/NotesScreen'
+import ViewNoteTopicsScreen from './screens/NotesScreens/ViewNoteTopicsScreen/ViewNoteTopicsScreen';
+import ViewNoteSubTopicsScreen from './screens/NotesScreens/ViewNoteSubTopicsScreen/ViewNoteSubTopicsScreen';
+import ViewNoteScreen from './screens/NotesScreens/ViewNoteScreen/ViewNoteScreen';
+import SearchNoteContentsScreen from './screens/NotesScreens/SearchNoteContentsScreen/SearchNoteContentsScreen';
 
 //PROFILE SCREENS
-import ProfileScreen from './screens/ProfileScreens/ProfileScreen';
-import EditProfileScreen from './screens/ProfileScreens/EditProfileScreen';
+import ProfileScreen from './screens/ProfileScreens/ProfileScreen/ProfileScreen';
+import EditProfileScreen from './screens/ProfileScreens/EditProfileScreen/EditProfileScreen';
 
 //POLICY SCREENS
 import TermsScreen from './screens/PolicyScreens/TermsScreen'
 import PrivacyScreen from './screens/PolicyScreens/PrivacyScreen'
 
 //NOTIFICATION SCREENS
-import NotificationScreen from './screens/NotificationScreens/NotificationScreen'
-import ViewNotificationScreen from './screens/NotificationScreens/ViewNotificationScreen'
+import NotificationScreen from './screens/NotificationScreens/NotificationScreen/NotificationScreen'
+import ViewNotificationScreen from './screens/NotificationScreens/ViewNotificationScreen/ViewNotificationScreen'
 
 //TOPIC DRILL SCREENS
-import TopicDrillPreviewScreen from './screens/TopicDrillScreens/TopicDrillPreviewScreen';
-import TopicDrillScreen from './screens/TopicDrillScreens/TopicDrillScreen';
-import TopicDrillresultpreviewScreen from './screens/TopicDrillScreens/TopicDrillresultpreviewScreen';
-import TopicDrillsolutionScreen from './screens/TopicDrillScreens/TopicDrillsolutionScreen';
-import PreparingDrillQuestionsScreen from './screens/TopicDrillScreens/PreparingDrillQuestionsScreen';
+import TopicDrillPreviewScreen from './screens/TopicDrillScreens/TopicDrillPreviewScreen/TopicDrillPreviewScreen';
+import TopicDrillScreen from './screens/TopicDrillScreens/TopicDrillScreen/TopicDrillScreen';
+import TopicDrillresultpreviewScreen from './screens/TopicDrillScreens/TopicDrillresultpreviewScreen/TopicDrillresultpreviewScreen';
+import TopicDrillsolutionScreen from './screens/TopicDrillScreens/TopicDrillsolutionScreen/TopicDrillsolutionScreen';
+import PreparingDrillQuestionsScreen from './screens/TopicDrillScreens/PreparingDrillQuestionsScreen/PreparingDrillQuestionsScreen';
 
 //FLASHCARD SCREENS
-import FlashcardScreen from './screens/FlashCardScreens/FlashcardScreen'
-import FlashcardPreviewScreen from './screens/FlashCardScreens/FlashcardPreviewScreen';
+import FlashcardScreen from './screens/FlashCardScreens/FlashcardScreen/FlashcardScreen'
+import FlashcardPreviewScreen from './screens/FlashCardScreens/FlashcardPreviewScreen/FlashcardPreviewScreen';
 
 //EXTRA SCREEN
-import NoInternetConnectionScreen from './screens/ExtraScreens/NoInternetConnectionScreen';
-import BlockUserScreen from './screens/ExtraScreens/BlockUserScreen';
-import UpdateappScreen from './screens/ExtraScreens/UpdateappScreen';
+import NoInternetConnectionScreen from './screens/ExtraScreens/NoInternetConnectionScreen/NoInternetConnectionScreen';
+import BlockUserScreen from './screens/ExtraScreens/BlockUserScreen/BlockUserScreen';
+import UpdateappScreen from './screens/ExtraScreens/UpdateappScreen/UpdateappScreen';
 
 import GenioScreen from './screens/GenioScreens/GenioScreen'
-import MoreScreen from './screens/MoreScreen'
+import MoreScreen from './screens/MoreScreens/MoreScreen'
 
 const Stack = createNativeStackNavigator();
 
