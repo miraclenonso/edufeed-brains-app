@@ -53,7 +53,11 @@ const ViewNoteTopicsScreen = ({navigation, route}) => {
         <SearchBar searchText={searchText} setSearchText={setSearchText}/>
         {theClass === "UTME" && (
           <>
-          <NOTEUTME navigation={navigation} searchText={searchText}/>
+          <NOTEUTME 
+            navigation={navigation} 
+            searchText={searchText}
+            subject={title}
+          />
           </>
         )}
         {theClass === "Senior" && (

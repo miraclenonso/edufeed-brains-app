@@ -12,7 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 
 const ViewNoteSubTopicsScreen = ({navigation, route}) => {
 
-  const {title} = route.params;
+  const {title, subject} = route.params;
 
   const [searchText, setSearchText] = useState('');
 
@@ -53,7 +53,12 @@ const ViewNoteSubTopicsScreen = ({navigation, route}) => {
         <SearchBar searchText={searchText} setSearchText={setSearchText}/>
         {theClass === "UTME" && (
           <>
-          <SUBNOTEUTME navigation={navigation} searchText={searchText}/>
+          <SUBNOTEUTME 
+            navigation={navigation} 
+            searchText={searchText}
+            topicTitle={title}
+            subject={subject}
+          />
           </>
         )}
         {theClass === "Senior" && (

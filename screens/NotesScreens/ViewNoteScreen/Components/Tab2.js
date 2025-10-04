@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, Text, View, ScrollView } from 'react-native'
 import React from 'react'
 import NotePracticeMCQ from './NotePracticeMCQ'
 
@@ -13,14 +13,19 @@ const Tab2 = ({
 
   return (
     <View style={styles.mainBG}>
-      <NotePracticeMCQ 
-        htmlContent={htmlContent}
-        setModalVisible={setModalVisible}
-        questions={questions}
-        setQuestions={setQuestions}
-        flagged={flagged}
-        setFlagged={setFlagged}
-      />
+      <ScrollView 
+        contentContainerStyle={{ flexGrow: 1, paddingBottom: 20 }}
+        showsVerticalScrollIndicator={false}
+      >
+        <NotePracticeMCQ 
+          htmlContent={htmlContent}
+          setModalVisible={setModalVisible}
+          questions={questions}
+          setQuestions={setQuestions}
+          flagged={flagged}
+          setFlagged={setFlagged}
+        />
+      </ScrollView>
     </View>
   )
 }
@@ -28,7 +33,7 @@ const Tab2 = ({
 export default Tab2
 
 const styles = StyleSheet.create({
-    mainBG: {
-        flex: 1,
-    }
+  mainBG: {
+    flex: 1,
+  }
 })

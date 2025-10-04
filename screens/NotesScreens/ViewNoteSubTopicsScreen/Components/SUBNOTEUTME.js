@@ -1,19 +1,12 @@
-import { StyleSheet, Text, View, Image, FlatList, Animated, TouchableWithoutFeedback } from 'react-native'
-import React, { useRef } from 'react'
-import Colors from '../../../../themes/colors'
-import Fonts from '../../../../themes/font'
-import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen'
+import { StyleSheet, Text, View, Image, FlatList, Animated, TouchableWithoutFeedback } from 'react-native';
+import React, { useRef } from 'react';
+import Colors from '../../../../themes/colors';
+import Fonts from '../../../../themes/font';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { subjects } from '../../../../data/NoteTopicsData/UTMESubTopicsData';
 
-const topics = [
-  { id: '1', title: 'Introduction to matter', readingtime: '3 min', icon: 'https://iili.io/JZMgob9.jpg' },
-  { id: '2', title: 'Graph Plotter', readingtime: '1 min', icon: 'https://iili.io/JZMgob9.jpg' },
-  { id: '3', title: 'Angle Calculator', readingtime: '2 min', icon: 'https://iili.io/JZMgob9.jpg' },
-  { id: '4', title: 'Probability Tool', readingtime: '5 min', icon: 'https://iili.io/JZMgob9.jpg' },
-  { id: '5', title: 'Factorization Helper', readingtime: '3 min', icon: 'https://iili.io/JZMgob9.jpg' },
-]
-
-const TopicCard = ({ item, navigation }) => {
-  const scaleAnim = useRef(new Animated.Value(1)).current
+const TopicCard = ({ item, navigation, subject }) => {
+  const scaleAnim = useRef(new Animated.Value(1)).current;
 
   const handlePressIn = () => {
     Animated.spring(scaleAnim, {
@@ -21,8 +14,8 @@ const TopicCard = ({ item, navigation }) => {
       useNativeDriver: true,
       speed: 50,
       bounciness: 0,
-    }).start()
-  }
+    }).start();
+  };
 
   const handlePressOut = () => {
     Animated.spring(scaleAnim, {
@@ -30,11 +23,15 @@ const TopicCard = ({ item, navigation }) => {
       useNativeDriver: true,
       speed: 20,
       bounciness: 5,
-    }).start()
-  }
+    }).start();
+  };
 
   return (
-    <TouchableWithoutFeedback onPress={()=> navigation.navigate("ViewNoteScreen", {title: item.title, icon: item.icon, subject: 'Chemistry' })} onPressIn={handlePressIn} onPressOut={handlePressOut}>
+    <TouchableWithoutFeedback 
+      onPress={() => navigation.navigate("ViewNoteScreen", { title: item.title, subject: subject, icon: item.icon, noteid: item.noteid })}
+      onPressIn={handlePressIn} 
+      onPressOut={handlePressOut}
+    >
       <Animated.View style={[styles.noteBG, { transform: [{ scale: scaleAnim }] }]}>
         <View style={styles.noteICONUI}>
           <Image style={styles.noteICON} source={{ uri: item.icon }} />
@@ -43,7 +40,7 @@ const TopicCard = ({ item, navigation }) => {
           <Text style={styles.topicTitle}>{item.title}</Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: hp("0.5%") }}>
             <Image
-              source={require('../../../../assets/images/PracticeIcons/clock-icon.png')} // use your actual time icon path here
+              source={require('../../../../assets/images/PracticeIcons/clock-icon.png')}
               style={styles.timeICON}
               resizeMode="contain"
             />
@@ -55,17 +52,22 @@ const TopicCard = ({ item, navigation }) => {
         </View>
       </Animated.View>
     </TouchableWithoutFeedback>
-  )
-}
-
-const SUBNOTEUTME = ({ searchText, navigation }) => {
-  const filteredTopics = topics.filter((topic) =>
-    topic.title.toLowerCase().includes(searchText.toLowerCase())
   );
+};
+
+const SUBNOTESS = ({ searchText, navigation, subject, topicTitle }) => {
+
+  const subjectTopics = subjects[subject] || [];
+
+  const selectedTopic = subjectTopics.find(topic => topic.title === topicTitle);
+
+  const subtopicsToShow = selectedTopic
+    ? selectedTopic.subtopics.filter(sub => sub.title.toLowerCase().includes(searchText.toLowerCase()))
+    : [];
 
   return (
     <View style={styles.mainBG}>
-      {filteredTopics.length === 0 ? (
+      {subtopicsToShow.length === 0 ? (
         <View style={{ alignItems: 'center', marginTop: hp("5%") }}>
           <Text style={{ fontSize: wp("4%"), color: Colors.fontsecondary, fontFamily: Fonts.secondary }}>
             Not available
@@ -73,18 +75,18 @@ const SUBNOTEUTME = ({ searchText, navigation }) => {
         </View>
       ) : (
         <FlatList
-          data={filteredTopics}
+          data={subtopicsToShow}
           keyExtractor={(item) => item.id}
-          renderItem={({ item }) => <TopicCard navigation={navigation} item={item} />}
+          renderItem={({ item }) => <TopicCard navigation={navigation} subject={subject} item={item} />}
           contentContainerStyle={{ paddingBottom: 20 }}
           showsVerticalScrollIndicator={false}
         />
       )}
     </View>
-  )
-}
+  );
+};
 
-export default SUBNOTEUTME;
+export default SUBNOTESS;
 
 const styles = StyleSheet.create({
   mainBG: {
@@ -95,7 +97,7 @@ const styles = StyleSheet.create({
   noteBG: {
     backgroundColor: 'white',
     padding: wp("2%"),
-    height: wp("19%"),
+    minHeight: wp("19%"), 
     flexDirection: 'row',
     alignItems: 'center',
     marginHorizontal: wp("1.5%"),
@@ -106,7 +108,7 @@ const styles = StyleSheet.create({
   noteICON: {
     width: wp("15%"),
     height: wp("15%"),
-    resizeMode: 'cover',
+    resizeMode: 'stretch',
     borderRadius: 10,
   },
   noteICONUI: {
@@ -114,7 +116,7 @@ const styles = StyleSheet.create({
     width: wp("15%"),
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: Colors.bgsecondary,
+    backgroundColor: '#FDA863',
     borderRadius: 10,
   },
   textArea: {
@@ -146,6 +148,6 @@ const styles = StyleSheet.create({
     tintColor: Colors.fontsecondary,
     width: wp("3.5%"),
     height: wp("3.5%"),
-    marginRight: wp("1%") ,
+    marginRight: wp("1%"),
   }
-})
+});

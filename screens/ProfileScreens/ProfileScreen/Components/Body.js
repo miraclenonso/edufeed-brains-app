@@ -91,7 +91,7 @@ const Body = ({navigation}) => {
         <View style={styles.divider} />
 
         <View style={styles.sectionRow}>
-          <Image style={styles.icon} source={require('../../../../assets/images/OtherIcons/search-icon.png')} />
+          <Image style={styles.icon} source={require('../../../../assets/images/ProfileIcons/exam-type-icon.png')} />
           <View style={styles.sectionTextContainer}>
             <Text style={styles.labelText}>Exam Type</Text>
             <Text style={styles.sectionText}>{exam || 'N/A'}</Text>

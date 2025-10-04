@@ -31,6 +31,24 @@ const ResultGroup = ({ query, navigation }) => {
     );
   };
 
+  // SUBJECT TABLE NAMES
+  const subjectTableMap = {
+    "English Language": "flashcards_utme_english_language",
+    "Mathematics": "flashcards_utme_mathematics",
+    "Biology": "flashcards_utme_biology",
+    "Chemistry": "flashcards_utme_chemistry",
+    "Physics": "flashcards_utme_physics",
+    "Literature in English": "flashcards_utme_literature",
+    "Government": "flashcards_utme_government",
+    "CRS": "flashcards_utme_crs",
+    "IRS": "flashcards_utme_irs",
+    "Commerce": "flashcards_utme_commerce",
+    "Accounting": "flashcards_utme_accounting",
+    "Economics": "flashcards_utme_economics",
+    "Geography": "flashcards_utme_geography",
+    "Agricultural Science": "flashcards_utme_agriculture",
+  };
+
   useEffect(() => {
     if (query.trim() === '') {
       setFilteredData([
@@ -53,22 +71,29 @@ const ResultGroup = ({ query, navigation }) => {
       ])
       setShowNoResults(false)
     } else {
-      const results = searchData.filter(item => 
-        item.title.toLowerCase().includes(query.toLowerCase()) || 
-        item.subject.toLowerCase().includes(query.toLowerCase())
-      )
-      
+      // ✅ UPDATED SEARCH FILTER — now includes 'topic'
+      const results = searchData.filter(item => {
+        const lowerQuery = query.toLowerCase();
+        return (
+          (item.title && item.title.toLowerCase().includes(lowerQuery)) ||
+          (item.subject && item.subject.toLowerCase().includes(lowerQuery)) ||
+          (item.topic && item.topic.toLowerCase().includes(lowerQuery)) // ✅ added topic search
+        );
+      });
+
       if (results.length === 0) {
-        setShowNoResults(true)
-        setFilteredData([])
+        setShowNoResults(true);
+        setFilteredData([]);
       } else {
-        setShowNoResults(false)
+        setShowNoResults(false);
         const formattedResults = results.map((item, index) => ({
           id: `${item.type}-${item.title}-${index}`,
           title: item.title,
           subject: item.subject,
           type: item.type,
           topic: item.topic || null,
+          icon: item.icon || null,
+          noteid: item.noteid || null,
           actionText: item.type === 'flashcard' ? 'Take Flashcard' : 'Read Note',
           icon: item.type === 'flashcard' 
             ? require('../../../../assets/images/OtherIcons/flash-cards-icons.png')
@@ -76,36 +101,38 @@ const ResultGroup = ({ query, navigation }) => {
           colors: item.type === 'flashcard' 
             ? ['#5561F2', '#8891F7'] 
             : ['#E97051', '#F28F6B'],
-        }))
-        setFilteredData(formattedResults)
+        }));
+        setFilteredData(formattedResults);
       }
     }
-  }, [query])
+  }, [query]);
 
   const handleItemPress = (item) => {
     if (item.topic) {
       if (item.type === 'flashcard') {
-        navigation.navigate('FlashcardScreen', {
-          title: item.title,
+        const tableName = subjectTableMap[item.subject || ''];
+        navigation.navigate("FlashcardScreen", {
+          tableName: tableName,
           subject: item.subject || '',
-          type: item.type,
-          topic: item.topic
+          topic: item.topic,
+          questionCount: 20,
         });
       } else {
         navigation.navigate('ViewNoteScreen', {
           title: item.title,
           subject: item.subject || '',
-          type: item.type,
-          topic: item.topic
+          icon: item.icon, 
+          noteid: item.noteid,
         });
       }
-    }
-    else {
+    } else {
       if (item.type === 'flashcard') {
-        navigation.navigate('FlashcardScreen', {
-          title: item.title,
+        const tableName = subjectTableMap[item.subject || ''];
+        navigation.navigate("FlashcardScreen", {
+          tableName: tableName,
           subject: item.subject || '',
-          type: item.type
+          topic: item.topic,
+          questionCount: 20,
         });
       } else {
         navigation.navigate('ViewNoteSubTopicsScreen', {
@@ -115,11 +142,11 @@ const ResultGroup = ({ query, navigation }) => {
         });
       }
     }
-  }
+  };
 
   const Card = ({ item }) => {
-    const scaleAnim = useRef(new Animated.Value(1)).current
-    const opacityAnim = useRef(new Animated.Value(1)).current
+    const scaleAnim = useRef(new Animated.Value(1)).current;
+    const opacityAnim = useRef(new Animated.Value(1)).current;
 
     const handlePressIn = () => {
       Animated.parallel([
@@ -133,9 +160,9 @@ const ResultGroup = ({ query, navigation }) => {
           toValue: 0.9,
           duration: 100,
           useNativeDriver: true,
-        })
-      ]).start()
-    }
+        }),
+      ]).start();
+    };
 
     const handlePressOut = () => {
       Animated.parallel([
@@ -149,9 +176,9 @@ const ResultGroup = ({ query, navigation }) => {
           toValue: 1,
           duration: 150,
           useNativeDriver: true,
-        })
-      ]).start()
-    }
+        }),
+      ]).start();
+    };
 
     return (
       <Pressable
@@ -161,17 +188,16 @@ const ResultGroup = ({ query, navigation }) => {
         onPress={() => handleItemPress(item)}
         style={styles.cardWrapper}
       >
-        <Animated.View style={[
-          styles.cardContainer,
-          {
-            transform: [{ scale: scaleAnim }],
-            opacity: opacityAnim,
-          }
-        ]}>
-          <LinearGradient
-            colors={item.colors}
-            style={styles.iconContainer}
-          >
+        <Animated.View
+          style={[
+            styles.cardContainer,
+            {
+              transform: [{ scale: scaleAnim }],
+              opacity: opacityAnim,
+            },
+          ]}
+        >
+          <LinearGradient colors={item.colors} style={styles.iconContainer}>
             <Image style={styles.icon} source={item.icon} />
           </LinearGradient>
           <View style={styles.textContainer}>
@@ -188,23 +214,29 @@ const ResultGroup = ({ query, navigation }) => {
                 Topic: {getHighlightedText(item.topic, query)}
               </Text>
             ) : null}
-            <Text style={styles.subtitle}>
-              {item.actionText}
-            </Text>
+            <Text style={styles.subtitle}>{item.actionText}</Text>
           </View>
           <View style={styles.arrowContainer}>
-            <Image style={styles.arrow} source={require("../../../../assets/images/OtherIcons/right-arrow.png")} />
+            <Image
+              style={styles.arrow}
+              source={require("../../../../assets/images/OtherIcons/right-arrow.png")}
+            />
           </View>
         </Animated.View>
       </Pressable>
-    )
-  }
+    );
+  };
 
   return (
     <View style={styles.screen}>
       {showNoResults ? (
         <View style={styles.noResultsContainer}>
-          <LottieView style={styles.noNotLotIcon} source={require("../../../../assets/lottie/not-found.json")} autoPlay loop={false} />
+          <LottieView
+            style={styles.noNotLotIcon}
+            source={require("../../../../assets/lottie/not-found.json")}
+            autoPlay
+            loop={false}
+          />
           <Text style={styles.noResultsText}>No results found for "{query}"</Text>
           <Text style={styles.noResultsSubtext}>Try different keywords</Text>
         </View>
@@ -218,10 +250,10 @@ const ResultGroup = ({ query, navigation }) => {
         />
       )}
     </View>
-  )
-}
+  );
+};
 
-export default ResultGroup
+export default ResultGroup;
 
 const styles = StyleSheet.create({
   screen: {
@@ -331,4 +363,4 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFF176',
     color: Colors.fontprimary,
   },
-})
+});

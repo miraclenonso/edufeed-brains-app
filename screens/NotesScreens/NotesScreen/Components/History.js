@@ -30,6 +30,7 @@ const TopicCard = ({ item, navigation }) => {
         title: item.title,
         icon: item.icon,
         subject: item.subject,
+        noteid: item.noteid,
       });
     });
   };
@@ -46,7 +47,7 @@ const TopicCard = ({ item, navigation }) => {
           <Text style={styles.topicTitle}>{item.title}</Text>
           <View style={styles.lastReadContainer}>
             <Image
-              source={require('../../../../assets/images/OtherIcons/class-icon.png')}
+              source={require('../../../../assets/images/PracticeIcons/clock-icon.png')}
               style={styles.timeICON}
               resizeMode="contain"
             />

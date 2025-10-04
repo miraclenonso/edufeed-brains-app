@@ -13,8 +13,8 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 const TopicDrillPreviewScreen = ({navigation}) => {
 
   const [subject, setSubject] = useState("English Language");
-  const [topic, setTopic] = useState("Comprehension");
-  const [question, setQuestion] = useState("20");
+  const [topic, setTopic] = useState("Comprehension Passage");
+  const [question, setQuestion] = useState("10");
 
   useFocusEffect(
     useCallback(() => {

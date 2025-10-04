@@ -21,7 +21,7 @@ const Header = ({ navigation, title }) => {
             />
           </Pressable>
           <View>
-            <Text style={styles.txtOneUI}>{title}</Text>
+            <Text numberOfLines={1} ellipsizeMode='tail'  style={styles.txtOneUI}>{title}</Text>
           </View>
         </View>
       </View>
@@ -42,6 +42,7 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.primary,
     fontSize: wp('5.5%'),
     marginLeft: wp('3%'),
+    width: wp('60%'),
   },
   sectionOne: {
     display: 'flex',

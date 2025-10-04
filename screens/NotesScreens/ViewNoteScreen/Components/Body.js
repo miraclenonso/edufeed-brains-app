@@ -22,6 +22,7 @@ const muteIcon = require('../../../../assets/images/OtherIcons/speech-icon-2.png
 
 const Body = ({
   title, 
+  noteid,
   subject, 
   htmlContent, 
   setHtmlContent,
@@ -54,7 +55,7 @@ const Body = ({
       const { data, error } = await supabase
       .from('utme_notes')
       .select('content')
-      .ilike('title', title.toLowerCase())
+      .eq('id', noteid)
       .ilike('subject', subject.toLowerCase())
       .single();
 
@@ -118,9 +119,9 @@ const Body = ({
           font-weight: 600;
         }
 
-        h1 { font-size: 28px; }
-        h2 { font-size: 24px; margin-top: 28px; }
-        h3 { font-size: 20px; margin-top: 24px; }
+        h1 { font-size: 26px; }
+        h2 { font-size: 22px; margin-top: 28px; }
+        h3 { font-size: 18px; margin-top: 24px; }
 
         p {
           margin: 14px 0;

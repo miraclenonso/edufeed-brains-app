@@ -58,7 +58,7 @@ const TopicCard = ({ item, navigation }) => {
   )
 }
 
-const SUBNOTESS = ({ searchText, navigation }) => {
+const SUBNOTESS = ({ searchText, navigation, topic, subject }) => {
   const filteredTopics = topics.filter((topic) =>
     topic.title.toLowerCase().includes(searchText.toLowerCase())
   );
@@ -104,10 +104,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   noteICON: {
-    width: wp("7%"),
-    height: wp("7%"),
-    resizeMode: 'cover',
-    borderRadius: wp("1%"),
+    width: wp("15%"),
+    height: wp("15%"),
+    resizeMode: 'stretch',
+    borderRadius: 10,
   },
   noteICONUI: {
     height: wp("15%"),

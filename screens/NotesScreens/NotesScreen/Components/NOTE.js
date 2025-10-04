@@ -31,39 +31,39 @@ const NOTE = ({ navigation }) => {
   return (
     <View style={styles.mainUI}>
 
-      {theClass === "Primary&Junior" && (
+      {theClass === "UTME" && ( //FormelyPrimaryAndJunior
         <>
         <View style={styles.sectionsUI}>
         <Pressable
-          onPress={() => navigation.navigate("ViewNoteTopicsScreen", {title: "Mathematics"})}
+          onPress={() => navigation.navigate("ViewNoteTopicsScreen", {title: "Chemistry"})}
           onPressIn={() => pressIn(scaleRef1)}
           onPressOut={() => pressOut(scaleRef1)}
         >
           <Animated.View
-            style={[styles.eachsectionUI, { backgroundColor: '#E97051', transform: [{ scale: scaleRef1 }] }]}
+            style={[styles.eachsectionUI, { backgroundColor: '#FDA863', transform: [{ scale: scaleRef1 }] }]}
           >
-            <Image style={styles.iconUI} source={require("../../../../assets/images/SubjectsIcons/MATHEMATICS.png")} />
-            <Text style={styles.sectionText}>MATHEMATICS</Text>
+            <Image style={styles.iconUI} source={require("../../../../assets/images/SubjectsIcons/CHEMISTRY.png")} />
+            <Text style={styles.sectionText}>CHEMISTRY</Text>
           </Animated.View>
         </Pressable>
 
-        <Pressable
-          onPress={() => navigation.navigate("ViewNoteTopicsScreen", {title: "English"})}
+        {/*<Pressable
+          onPress={() => navigation.navigate("ViewNoteTopicsScreen", {title: "Physics"})}
           onPressIn={() => pressIn(scaleRef2)}
           onPressOut={() => pressOut(scaleRef2)}
         >
           <Animated.View
-            style={[styles.eachsectionUI, { backgroundColor: '#516AAD', transform: [{ scale: scaleRef2 }] }]}
+            style={[styles.eachsectionUI, { backgroundColor: '#799DFE', transform: [{ scale: scaleRef2 }] }]}
           >
-            <Image style={styles.iconUI} source={require("../../../../assets/images/SubjectsIcons/ENGLISH.png")} />
-            <Text style={styles.sectionText}>ENGLISH</Text>
+            <Image style={styles.iconUI} source={require("../../../../assets/images/SubjectsIcons/PHYSICS.png")} />
+            <Text style={styles.sectionText}>PHYSICS</Text>
           </Animated.View>
-        </Pressable>
+        </Pressable>*/}
         </View>
         </>
       )}
 
-      {theClass === "UTME" && (
+      {theClass === "FORMER-UTME" && ( //FORMER UTME...REMOVED IT BECAUSE ONLY CHEM AND PHY NOTE WAS AVAILABLE FOR NOW
         <>
         <View style={styles.sectionsUI}>
         <Pressable

@@ -4,6 +4,7 @@ import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-nat
 import Colors from '../../../../themes/colors';
 import Fonts from '../../../../themes/font';
 import Modal from 'react-native-modal'
+import { utmeSubjects, utmeTopicsBySubject, questionCategories } from '../../../../utils/TopicDrills/TopicDrillDataUTME';
 
 const Body = ({navigation, subject, setSubject, topic, setTopic, question, setQuestion}) => {
 
@@ -33,119 +34,27 @@ const Body = ({navigation, subject, setSubject, topic, setTopic, question, setQu
         });
       }
 
-    const utmesubjects = [
-        { id: 'English Language', label: 'English Language' },
-        { id: 'Mathematics', label: 'Mathematics' },
-        { id: 'Biology', label: 'Biology' },
-        { id: 'Chemistry', label: 'Chemistry' },
-        { id: 'Physics', label: 'Physics' },
-        { id: 'Literature in English', label: 'Literature in English' },
-        { id: 'Government', label: 'Government' },
-        { id: 'CRS', label: 'CRS' },
-        { id: 'IRS', label: 'IRS' },
-        { id: 'Commerce', label: 'Commerce' },
-        { id: 'Accounting', label: 'Accounting' },
-        { id: 'Economics', label: 'Economics' },
-        { id: 'Geography', label: 'Geography' },
-        { id: 'Agricultural Science', label: 'Agricultural Science' },
-    ];  
+    const utmesubjects = utmeSubjects;
+    let utmetopics = utmeTopicsBySubject[subject] || utmeTopicsBySubject["Default"];
+    const questioncategories = questionCategories;
 
-    let utmetopics = [];
-
-    if (subject === "English Language") {
-        utmetopics = [
-            { id: 'Comprehension', label: 'Comprehension' },
-            { id: 'Lexis and Structure', label: 'Lexis and Structure' },
-            { id: 'Oral English', label: 'Oral English' },
-            { id: 'Cloze Passage', label: 'Cloze Passage' },
-        ];
-    } else if (subject === "Chemistry") {
-        utmetopics = [
-            { id: 'Atomic Structure', label: 'Atomic Structure' },
-            { id: 'Periodic Table', label: 'Periodic Table' },
-            { id: 'Chemical Bonding', label: 'Chemical Bonding' },
-            { id: 'Organic Chemistry', label: 'Organic Chemistry' },
-        ];
-    } else if (subject === "Biology") {
-        utmetopics = [
-            { id: 'Cell Structure', label: 'Cell Structure' },
-            { id: 'Reproduction', label: 'Reproduction' },
-            { id: 'Ecology', label: 'Ecology' },
-            { id: 'Evolution', label: 'Evolution' },
-        ];
-    } else if (subject === "Mathematics") {
-        utmetopics = [
-            { id: 'Algebra', label: 'Algebra' },
-            { id: 'Geometry', label: 'Geometry' },
-            { id: 'Statistics', label: 'Statistics' },
-            { id: 'Trigonometry', label: 'Trigonometry' },
-        ];
-    } else {
-        utmetopics = [
-            { id: 'General Topic 1', label: 'General Topic 1' },
-            { id: 'General Topic 2', label: 'General Topic 2' },
-        ];
-    }
-
-    const questioncategories = [
-      { id: '5', label: '5' },
-      { id: '10', label: '10' },
-      { id: '15', label: '15' },
-      { id: '20', label: '20' },
-    ]
 
     const [isModalVisibleSubject, setModalVisibleSubject] = useState(false);
     const [isModalVisibleTopic, setModalVisibleTopic] = useState(false);
     const [isModalVisibleQuestion, setModalVisibleQuestion] = useState(false);
     const [selectedSubject, setSelectedSubject] = useState("English Language");
-    const [selectedTopic, setSelectedTopic] = useState("Comprehension");
-    const [selectedQuestion, setSelectedQuestion] = useState("20");
+    const [selectedTopic, setSelectedTopic] = useState("Comprehension Passage");
+    const [selectedQuestion, setSelectedQuestion] = useState("10");
 
     const handleConfirmSubject = () => {
-        setSubject(selectedSubject);
-        setModalVisibleSubject(false);
-
-        // Determine topic list based on selectedSubject
-        let newTopics = [];
-        if (selectedSubject === "English Language") {
-            newTopics = [
-                { id: 'Comprehension', label: 'Comprehension' },
-                { id: 'Lexis and Structure', label: 'Lexis and Structure' },
-                { id: 'Oral English', label: 'Oral English' },
-                { id: 'Summary', label: 'Summary' },
-            ];
-        } else if (selectedSubject === "Chemistry") {
-            newTopics = [
-                { id: 'Atomic Structure', label: 'Atomic Structure' },
-                { id: 'Periodic Table', label: 'Periodic Table' },
-                { id: 'Chemical Bonding', label: 'Chemical Bonding' },
-                { id: 'Organic Chemistry', label: 'Organic Chemistry' },
-            ];
-        } else if (selectedSubject === "Biology") {
-            newTopics = [
-                { id: 'Cell Structure', label: 'Cell Structure' },
-                { id: 'Reproduction', label: 'Reproduction' },
-                { id: 'Ecology', label: 'Ecology' },
-                { id: 'Evolution', label: 'Evolution' },
-            ];
-        } else if (selectedSubject === "Mathematics") {
-            newTopics = [
-                { id: 'Algebra', label: 'Algebra' },
-                { id: 'Geometry', label: 'Geometry' },
-                { id: 'Statistics', label: 'Statistics' },
-                { id: 'Trigonometry', label: 'Trigonometry' },
-            ];
-        } else {
-            newTopics = [
-                { id: 'General Topic 1', label: 'General Topic 1' },
-                { id: 'General Topic 2', label: 'General Topic 2' },
-            ];
-        }
-
-        const firstTopic = newTopics[0]?.id || "";
-        setTopic(firstTopic);
-        setSelectedTopic(firstTopic);
-    }
+      setSubject(selectedSubject);
+      setModalVisibleSubject(false);
+      
+      const newTopics = utmeTopicsBySubject[selectedSubject] || utmeTopicsBySubject["Default"];
+      const firstTopic = newTopics[0]?.id || "";
+      setTopic(firstTopic);
+      setSelectedTopic(firstTopic);
+    };
 
     const handleConfirmTopic = () => {
         setTopic(selectedTopic);
@@ -173,7 +82,7 @@ const Body = ({navigation, subject, setSubject, topic, setTopic, question, setQu
               <Text style={styles.titleTXT}>Select Topic</Text>
               <Pressable onPress={()=> setModalVisibleTopic(true)} style={styles.selectContainer}>
                 <View>
-                  <Text style={styles.txt}>{topic}</Text></View>
+                  <Text numberOfLines={1} ellipsizeMode='tail' style={styles.txt}>{topic}</Text></View>
                 <View>
                   <Image style={styles.icon} source={require('../../../../assets/images/OtherIcons/down-chevron.png')}/></View>
               </Pressable>
@@ -387,6 +296,7 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.secondary,
     fontSize: wp('4.5%'),
     color: Colors.fontprimary,
+    width: wp("65%"),
   },
   titleTXT: {
     fontFamily: Fonts.primary,

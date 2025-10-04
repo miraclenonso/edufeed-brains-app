@@ -18,7 +18,7 @@ const SearchBar2 = ({ searchText, setSearchText }) => {
         />
         <Image
           style={styles.searchICON}
-          source={require("../../../../assets/images/OtherIcons/send-icon.png")}
+          source={require("../../../../assets/images/OtherIcons/search-icon.png")}
         />
       </View>
     </View>

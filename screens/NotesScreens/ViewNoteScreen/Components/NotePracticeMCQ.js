@@ -9,7 +9,7 @@ import NetInfo from '@react-native-community/netinfo';
 import ShimmerLoading2 from './ShimmerLoading2';
 
 // Initialize the Gemini API
-const GEMINI_API_KEY = 'AIzaSyCSYIvOUyc_me_5K4KKm2d68OZQbdt_XDw';
+const GEMINI_API_KEY = 'AIzaSyDqbLCTz7RksW1K0L3o0t2B10BENBy_wxA';
 const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
 
 
@@ -112,6 +112,31 @@ const NotePracticeMCQ = ({
           },
         });
 
+        const shuffleOptions = (options, correctAnswer) => {
+          // Clone the array
+          const shuffled = [...options];
+  
+          // Fisher–Yates shuffle
+          for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+          }
+
+          // Reassign new keys A-D
+          const keys = ['A', 'B', 'C', 'D'];
+          let newAnswer = null;
+          const newOptions = shuffled.map((opt, idx) => {
+          const newKey = keys[idx];
+          if (opt.key === correctAnswer) {
+            newAnswer = newKey; // Track new correct answer key
+          }
+          return { ...opt, key: newKey };
+        });
+
+        return { newOptions, newAnswer };
+      };
+
+
         const text = response.text;
         let generatedQuestions;
         try {
@@ -123,6 +148,12 @@ const NotePracticeMCQ = ({
         if (!Array.isArray(generatedQuestions) || generatedQuestions.length === 0) {
           throw new Error('Invalid or empty questions returned from API');
         }
+
+        // Shuffle each question's options + update correct answer
+        generatedQuestions = generatedQuestions.map(q => {
+          const { newOptions, newAnswer } = shuffleOptions(q.options, q.answer);
+          return { ...q, options: newOptions, answer: newAnswer };
+        });
 
         setQuestions(generatedQuestions);
         setFlagged(false);

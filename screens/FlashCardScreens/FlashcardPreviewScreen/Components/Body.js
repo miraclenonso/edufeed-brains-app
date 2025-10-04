@@ -49,7 +49,7 @@ const Body = ({
   };
 
   const subjectTableMap = {
-    "English Language": "flashcards_utme_english",
+    "English Language": "flashcards_utme_english_language",
     "Mathematics": "flashcards_utme_mathematics",
     "Biology": "flashcards_utme_biology",
     "Chemistry": "flashcards_utme_chemistry",
@@ -77,7 +77,8 @@ const Body = ({
 
   const [isModalVisibleSubject, setModalVisibleSubject] = useState(false);
   const [isModalVisibleQuestion, setModalVisibleQuestion] = useState(false);
-  const [selectedTopic, setSelectedTopic] = useState("Comprehension");
+  const [selectedTopic, setSelectedTopic] = useState("Separation of mixtures and purification of chemical substances");
+  const [topicLabel, setTopicLabel ] = useState("Separation of mixtures and purification of chemical substances");
   const [selectedQuestion, setSelectedQuestion] = useState("20");
 
   return (
@@ -93,7 +94,7 @@ const Body = ({
       <View>
         <Text style={styles.titleTXT}>Select Topic</Text>
         <Pressable onPress={() => setModalVisibleTopic(true)} style={styles.selectContainer}>
-          <View><Text style={styles.txt}>{topic}</Text></View>
+          <View><Text numberOfLines={1} ellipsizeMode="tail" style={styles.txt}>{topic}</Text></View>
           <View><Image style={styles.icon} source={require('../../../../assets/images/OtherIcons/down-chevron.png')} /></View>
         </Pressable>
       </View>
@@ -302,6 +303,7 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.secondary,
     fontSize: wp('4.5%'),
     color: Colors.fontprimary,
+    width: wp("65"),
   },
   titleTXT: {
     fontFamily: Fonts.primary,

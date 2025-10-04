@@ -8,7 +8,6 @@ import FastImage from '@d11/react-native-fast-image'
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen'
 import { noteSearchData } from '../../../../data/noteSearchData'
 
-// Subject image URL map
 const subjectImageMap = {
   Mathematics: 'https://erswgwqdcototxoofplu.supabase.co/storage/v1/object/sign/subject-icons/MATH.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV9kYmI2OGE1Yi01ODQ5LTQ5YmQtYWIyOS03MGY2MzQ5NTZhOWMiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzdWJqZWN0LWljb25zL01BVEguanBnIiwiaWF0IjoxNzU0OTE3MTUzLCJleHAiOjE3NTIyOTE3MTUzfQ.O8hjb_GvHaVUOAks3BiolDiWL-onJY9A4hy6d_Yjxj8',
   English: 'https://erswgwqdcototxoofplu.supabase.co/storage/v1/object/sign/subject-icons/ENGLISH.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV9kYmI2OGE1Yi01ODQ5LTQ5YmQtYWIyOS03MGY2MzQ5NTZhOWMiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzdWJqZWN0LWljb25zL0VOR0xJU0guanBnIiwiaWF0IjoxNzU0OTE3NDIxLCJleHAiOjgwNjIxMTc0MjF9.5NatOM2EZY_iJEEi4QOVAKu0Pl3PWK16WKw27TZCp4E',
@@ -31,9 +30,8 @@ const ResultGroup = ({ query, navigation }) => {
   const [showNoResults, setShowNoResults] = useState(false)
 
   const getHighlightedText = (text, highlight) => {
-    if (!highlight.trim()) return <Text>{text}</Text>;
-
-    const parts = text.split(new RegExp(`(${highlight})`, 'gi'));
+    if (!highlight.trim()) return <Text>{text}</Text>
+    const parts = text.split(new RegExp(`(${highlight})`, 'gi'))
     return (
       <Text>
         {parts.map((part, i) =>
@@ -44,7 +42,7 @@ const ResultGroup = ({ query, navigation }) => {
           )
         )}
       </Text>
-    );
+    )
   }
 
   useEffect(() => {
@@ -52,11 +50,13 @@ const ResultGroup = ({ query, navigation }) => {
       setFilteredData([])
       setShowNoResults(false)
     } else {
-      const results = noteSearchData.filter(
-        item =>
-          item.type === 'note' &&
-          (item.title.toLowerCase().includes(query.toLowerCase()) ||
-            item.subject.toLowerCase().includes(query.toLowerCase()))
+      const results = noteSearchData.filter(item =>
+        item.type === 'note' &&
+        (
+          item.title.toLowerCase().includes(query.toLowerCase()) ||
+          item.subject.toLowerCase().includes(query.toLowerCase()) ||
+          (item.topic && item.topic.toLowerCase().includes(query.toLowerCase()))
+        )
       )
 
       if (results.length === 0) {
@@ -70,8 +70,9 @@ const ResultGroup = ({ query, navigation }) => {
           subject: item.subject,
           type: item.type,
           topic: item.topic || null,
-          actionText: 'Read Note',
           icon: { uri: subjectImageMap[item.subject] || '' },
+          noteid: item.noteid || null,
+          actionText: item.noteid ? 'Read Note' : 'Open Subtopics',
           colors: [Colors.bgsecondary, Colors.bgsecondary],
         }))
         setFilteredData(formattedResults)
@@ -80,19 +81,19 @@ const ResultGroup = ({ query, navigation }) => {
   }, [query])
 
   const handleItemPress = (item) => {
-    if (item.topic) {
+    if (item.noteid && item.topic) {
       navigation.navigate('ViewNoteScreen', {
         title: item.title,
         subject: item.subject || '',
-        type: item.type,
-        topic: item.topic
-      });
+        icon: item.icon,
+        noteid: item.noteid,
+      })
     } else {
       navigation.navigate('ViewNoteSubTopicsScreen', {
         title: item.title,
         subject: item.subject || '',
-        type: item.type
-      });
+        type: item.type,
+      })
     }
   }
 
@@ -149,12 +150,8 @@ const ResultGroup = ({ query, navigation }) => {
           </LinearGradient>
           <View style={styles.textContainer}>
             <Text style={styles.title}>{getHighlightedText(item.title, query)}</Text>
-            {item.subject && (
-              <Text style={styles.subject}>{getHighlightedText(item.subject, query)}</Text>
-            )}
-            {item.topic && (
-              <Text style={styles.topic}>Topic: {getHighlightedText(item.topic, query)}</Text>
-            )}
+            {item.subject && <Text style={styles.subject}>{getHighlightedText(item.subject, query)}</Text>}
+            {item.topic && <Text style={styles.topic}>Topic: {getHighlightedText(item.topic, query)}</Text>}
             <Text style={styles.subtitle}>{item.actionText}</Text>
           </View>
           <View style={styles.arrowContainer}>
@@ -195,12 +192,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: wp('1%'),
     marginTop: wp("5%"),
   },
-  listContainer: {
-    paddingBottom: hp('3%'),
-  },
-  cardWrapper: {
-    marginBottom: hp('2%'),
-  },
+  listContainer: { paddingBottom: hp('3%') },
+  cardWrapper: { marginBottom: hp('2%') },
   cardContainer: {
     flexDirection: 'row',
     alignItems: 'center',

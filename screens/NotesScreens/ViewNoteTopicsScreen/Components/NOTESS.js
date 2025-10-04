@@ -84,12 +84,12 @@ const styles = StyleSheet.create({
   mainBG: {
     marginTop: wp("5%"),
     flex: 1,
-    backgroundColor: '#ededee',
+    backgroundColor: Colors.bgprimary,
   },
   noteBG: {
     backgroundColor: 'white',
     padding: wp("2%"),
-    height: wp("19%"),
+    minHeight: wp("19%"),
     flexDirection: 'row',
     alignItems: 'center',
     marginHorizontal: wp("1.5%"),

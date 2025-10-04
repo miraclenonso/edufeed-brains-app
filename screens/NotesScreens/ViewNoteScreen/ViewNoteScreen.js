@@ -15,7 +15,7 @@ import { getUserData } from '../../../storage/userData';
 
 const ViewNoteScreen = ({ navigation, route }) => {
 
-  const {title, icon, subject} = route.params;
+  const {title, icon, subject, noteid } = route.params;
 
   const [currentTab, setCurrentTab] = useState("TAB1");
   const [htmlContent, setHtmlContent] = useState('');
@@ -76,7 +76,8 @@ const ViewNoteScreen = ({ navigation, route }) => {
       subject: subject,
       grade: 'Exam Preparation',
       exam: 'UTME',
-      timestamp: Date.now()  // optional, helpful for sorting
+      noteid: noteid,
+      timestamp: Date.now() 
     };
 
     addToNoteHistory(noteItem);
@@ -96,6 +97,7 @@ const ViewNoteScreen = ({ navigation, route }) => {
             navigation={navigation} 
             title={title} 
             subject={subject} 
+            noteid={noteid}
             htmlContent={htmlContent}
             setHtmlContent={setHtmlContent}
             isWebViewLoading={isWebViewLoading}

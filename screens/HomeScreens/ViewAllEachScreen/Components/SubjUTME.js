@@ -43,8 +43,8 @@ const SubjUTME = ({ navigation, subject }) => {
 
   // Map of subjects and which items are available for each
   const subjectAvailableItems = {
-    Mathematics: ['flashcard', 'exam', 'note', 'syllabus'], 
-    English: ['note', 'flashcard', 'exam', 'syllabus'],
+    Mathematics: ['exam', 'note', 'syllabus'], 
+    English: ['note', 'exam', 'syllabus'],
     Physics: ['flashcard', 'exam', 'syllabus', 'note'], 
     Chemistry: ['note', 'flashcard', 'exam', 'syllabus'],  
     Biology: ['flashcard', 'exam', 'syllabus'],

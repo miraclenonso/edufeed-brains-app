@@ -3,16 +3,10 @@ import React, { useRef } from 'react'
 import Colors from '../../../../themes/colors'
 import Fonts from '../../../../themes/font'
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen'
+import { physicsTopics, chemistryTopics } from '../../../../data/NoteTopicsData/UTMETopicsData'
 
-const topics = [
-  { id: '1', title: 'Algebra', subtopics: 1, icon: 'https://iili.io/JZMgob9.jpg' },
-  { id: '2', title: 'Geometry', subtopics: 3, icon: 'https://iili.io/JZMgob9.jpg' },
-  { id: '3', title: 'Trigonometry', subtopics: 2, icon: 'https://iili.io/JZMgob9.jpg' },
-  { id: '4', title: 'Statistics', subtopics: 4, icon: 'https://iili.io/JZMgob9.jpg' },
-  { id: '5', title: 'Number and Numeration', subtopics: 2, icon: 'https://iili.io/JZMgob9.jpg' },
-]
 
-const TopicCard = ({ item, navigation }) => {
+const TopicCard = ({ item, navigation, subject }) => {
   const scaleAnim = useRef(new Animated.Value(1)).current
 
   const handlePressIn = () => {
@@ -34,7 +28,7 @@ const TopicCard = ({ item, navigation }) => {
   }
 
   return (
-    <TouchableWithoutFeedback onPress={()=> navigation.navigate("ViewNoteSubTopicsScreen", {title: item.title })} onPressIn={handlePressIn} onPressOut={handlePressOut}>
+    <TouchableWithoutFeedback onPress={()=> navigation.navigate("ViewNoteSubTopicsScreen", {title: item.title, subject: subject })} onPressIn={handlePressIn} onPressOut={handlePressOut}>
       <Animated.View style={[styles.noteBG, { transform: [{ scale: scaleAnim }] }]}>
         <View style={styles.noteICONUI}>
           <Image style={styles.noteICON} source={{ uri: item.icon }} />
@@ -51,7 +45,12 @@ const TopicCard = ({ item, navigation }) => {
   )
 }
 
-const NOTEUTME = ({ searchText, navigation }) => {
+const NOTEUTME = ({ searchText, navigation, subject }) => {
+
+  let topics = [];
+  if (subject === "Physics") topics = physicsTopics;
+  if (subject === "Chemistry") topics = chemistryTopics;
+
   const filteredTopics = topics.filter((topic) =>
     topic.title.toLowerCase().includes(searchText.toLowerCase())
   );
@@ -68,7 +67,7 @@ const NOTEUTME = ({ searchText, navigation }) => {
         <FlatList
           data={filteredTopics}
           keyExtractor={(item) => item.id}
-          renderItem={({ item }) => <TopicCard navigation={navigation} item={item} />}
+          renderItem={({ item }) => <TopicCard navigation={navigation} item={item} subject={subject} />}
           contentContainerStyle={{ paddingBottom: 20 }}
           showsVerticalScrollIndicator={false}
         />
@@ -83,12 +82,12 @@ const styles = StyleSheet.create({
   mainBG: {
     marginTop: wp("5%"),
     flex: 1,
-    backgroundColor: '#ededee',
+    backgroundColor: Colors.bgprimary,
   },
   noteBG: {
     backgroundColor: 'white',
     padding: wp("2%"),
-    height: wp("19%"),
+    minHeight: wp("19%"),
     flexDirection: 'row',
     alignItems: 'center',
     marginHorizontal: wp("1.5%"),

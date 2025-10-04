@@ -13,10 +13,10 @@ const FlashcardPreviewScreen = ({ navigation, route }) => {
 
     const subjectWasPassed = !!route.params?.Subject;
 
-    const [subject, setSubject] = useState(route.params?.Subject || "English Language");
-    const [selectedSubject, setSelectedSubject] = useState(route.params?.Subject || "English Language");
+    const [subject, setSubject] = useState(route.params?.Subject || "Chemistry");
+    const [selectedSubject, setSelectedSubject] = useState(route.params?.Subject || "Chemistry");
     const [isModalVisibleTopic, setModalVisibleTopic] = useState(subjectWasPassed);
-    const [topic, setTopic] = useState("Comprehension");
+    const [topic, setTopic] = useState("Separation of mixtures and purification of chemical substances");
     const [question, setQuestion] = useState("20");
 
   useFocusEffect(

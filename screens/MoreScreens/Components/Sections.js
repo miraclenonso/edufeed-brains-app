@@ -41,7 +41,7 @@ const Sections = ({navigation}) => {
   const shareApp = async () => {
   try {
     const result = await Share.share({
-      message: 'Check out this awesome educational app! Download it here: [DOWNLOAD LINK]',
+      message: 'Check out this awesome educational app! Download it here: https://play.google.com/store/apps/details?id=com.edufeedbrains.app',
     });
 
     if (result.action === Share.sharedAction) {

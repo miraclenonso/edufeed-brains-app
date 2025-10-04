@@ -65,10 +65,8 @@ import FlashcardPreviewScreen from './screens/FlashCardScreens/FlashcardPreviewS
 
 //EXTRA SCREEN
 import NoInternetConnectionScreen from './screens/ExtraScreens/NoInternetConnectionScreen/NoInternetConnectionScreen';
-import BlockUserScreen from './screens/ExtraScreens/BlockUserScreen/BlockUserScreen';
 import UpdateappScreen from './screens/ExtraScreens/UpdateappScreen/UpdateappScreen';
 
-import GenioScreen from './screens/GenioScreens/GenioScreen'
 import MoreScreen from './screens/MoreScreens/MoreScreen'
 
 const Stack = createNativeStackNavigator();
@@ -145,10 +143,8 @@ const App = () => {
 
           {/* EXTRA SCREEN */}
           <Stack.Screen name="NoInternetConnectionScreen" component={NoInternetConnectionScreen} />
-          <Stack.Screen name="BlockUserScreen" component={BlockUserScreen} />
           <Stack.Screen name="UpdateappScreen" component={UpdateappScreen} />
 
-          <Stack.Screen name="GenioScreen" component={GenioScreen} />
           <Stack.Screen name="MoreScreen" component={MoreScreen} />
           
         </Stack.Navigator>
