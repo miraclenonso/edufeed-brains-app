@@ -8,6 +8,7 @@ import Header from './Components/Header'
 import Description from './Components/Description'
 import Body from './Components/Body'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { utmeTopicsBySubject } from '../../../utils/FlashCards/flashcardDataUTME'
 
 const FlashcardPreviewScreen = ({ navigation, route }) => {
 
@@ -15,8 +16,11 @@ const FlashcardPreviewScreen = ({ navigation, route }) => {
 
     const [subject, setSubject] = useState(route.params?.Subject || "Chemistry");
     const [selectedSubject, setSelectedSubject] = useState(route.params?.Subject || "Chemistry");
+
+    const utmetopics = utmeTopicsBySubject[subject] || utmeTopicsBySubject.default;
+
     const [isModalVisibleTopic, setModalVisibleTopic] = useState(subjectWasPassed);
-    const [topic, setTopic] = useState("Separation of mixtures and purification of chemical substances");
+    const [topic, setTopic] = useState(utmetopics[0].label);
     const [question, setQuestion] = useState("20");
 
   useFocusEffect(

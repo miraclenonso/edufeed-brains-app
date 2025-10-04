@@ -70,7 +70,7 @@ export const checkSessionAndRedirect = async (navigation) => {
       }
     } else {
       // 🚫 No session found, send to Onboarding
-      targetScreen = 'OnboardingScreen';
+      targetScreen = 'HomeScreen';
     }
 
     // Final step: navigate after splash screen finishes (~2.9s total)

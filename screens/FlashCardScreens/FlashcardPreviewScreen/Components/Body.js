@@ -77,8 +77,7 @@ const Body = ({
 
   const [isModalVisibleSubject, setModalVisibleSubject] = useState(false);
   const [isModalVisibleQuestion, setModalVisibleQuestion] = useState(false);
-  const [selectedTopic, setSelectedTopic] = useState("Separation of mixtures and purification of chemical substances");
-  const [topicLabel, setTopicLabel ] = useState("Separation of mixtures and purification of chemical substances");
+  const [selectedTopic, setSelectedTopic] = useState(utmetopics[0].label);
   const [selectedQuestion, setSelectedQuestion] = useState("20");
 
   return (

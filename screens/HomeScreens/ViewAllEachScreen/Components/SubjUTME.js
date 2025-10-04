@@ -43,9 +43,9 @@ const SubjUTME = ({ navigation, subject }) => {
 
   // Map of subjects and which items are available for each
   const subjectAvailableItems = {
-    Mathematics: ['exam', 'note', 'syllabus'], 
-    English: ['note', 'exam', 'syllabus'],
-    Physics: ['flashcard', 'exam', 'syllabus', 'note'], 
+    Mathematics: ['exam', 'syllabus'], 
+    English: ['exam', 'syllabus'],
+    Physics: ['exam', 'syllabus'], 
     Chemistry: ['note', 'flashcard', 'exam', 'syllabus'],  
     Biology: ['flashcard', 'exam', 'syllabus'],
     Economics: ['syllabus', 'exam'],
@@ -105,8 +105,8 @@ const SubjUTME = ({ navigation, subject }) => {
           Subject: subject == "English" ? "English Language" : subject,
         });
       } else if (item.type === 'note') {
-        navigation.navigate('ViewNoteSubTopicsScreen', {
-          Subject: subject,
+        navigation.navigate('ViewNoteTopicsScreen', {
+          title: subject,
         });
       } else if (item.type === 'syllabus') {
         navigation.navigate('ViewSyllabusScreen', {
