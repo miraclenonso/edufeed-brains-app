@@ -1,5 +1,5 @@
-import { StatusBar, Text, View, StyleSheet, BackHandler } from 'react-native'
-import React, { useCallback, useEffect, useState } from 'react'
+import { StatusBar, Text, View, StyleSheet, Platform, BackHandler } from 'react-native'
+import React, { useCallback, useEffect, useState, useRef } from 'react'
 import { useFocusEffect } from '@react-navigation/native'
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 import Colors from '../../../themes/colors'

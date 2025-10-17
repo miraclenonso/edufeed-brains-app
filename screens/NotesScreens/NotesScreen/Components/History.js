@@ -25,20 +25,24 @@ const TopicCard = ({ item, navigation }) => {
       useNativeDriver: true,
       speed: 20,
       bounciness: 5,
-    }).start(() => {
-      navigation.navigate('ViewNoteScreen', {
-        title: item.title,
-        icon: item.icon,
-        subject: item.subject,
-        noteid: item.noteid,
-      });
-    });
+    }).start();
   };
+
+  const handlePress = () => {
+    navigation.navigate('ViewNoteScreen', {
+      title: item.title,
+      icon: item.icon,
+      subject: item.subject,
+      noteid: item.noteid,
+    });
+  }
+
+  
 
   const timeAgo = dayjs(item.timestamp).fromNow(true);
 
   return (
-    <TouchableWithoutFeedback onPressIn={handlePressIn} onPressOut={handlePressOut}>
+    <TouchableWithoutFeedback onPressIn={handlePressIn} onPressOut={handlePressOut} onPress={handlePress} >
       <Animated.View style={[styles.noteBG, { transform: [{ scale: scaleAnim }] }]}>
         <View style={styles.noteICONUI}>
           <Image style={styles.noteICON} source={{ uri: item.icon }} />
@@ -115,7 +119,7 @@ const styles = StyleSheet.create({
   noteBG: {
     backgroundColor: 'white',
     padding: wp("2%"),
-    height: wp("19%"),
+    minHeight: wp("19%"), 
     flexDirection: 'row',
     alignItems: 'center',
     marginHorizontal: wp("1.5%"),

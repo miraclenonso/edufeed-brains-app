@@ -66,6 +66,7 @@ const TopicDrillsolutionScreen = ({ navigation, route }) => {
     }
   };
 
+
   return (
     <SafeAreaView style={styles.mainBG}>
       <StatusBar backgroundColor={Colors.bgprimary} barStyle={"dark-content"} />

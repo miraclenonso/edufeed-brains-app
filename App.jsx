@@ -13,6 +13,7 @@ import OnboardingScreen from './screens/IntroductionScreens/OnboardingScreen';
 //AUTHENTICATION SCREENS
 import SignuponeScreen from './screens/AuthenticationScreens/SignuponeScreen/SignuponeScreen'
 import SignuptwoScreen from './screens/AuthenticationScreens/SignuptwoScreen/SignuptwoScreen'
+import EmailLogin from './screens/AuthenticationScreens/EmailLogin/EmailLogin';
 
 //HOME SCREENS
 import HomeScreen from './screens/HomeScreens/HomeScreen/HomeScreen'
@@ -91,6 +92,7 @@ const App = () => {
           {/* AUTHENTICATION SCREENS */}
           <Stack.Screen name="SignuponeScreen" component={SignuponeScreen} />
           <Stack.Screen name="SignuptwoScreen" component={SignuptwoScreen} />
+          <Stack.Screen name="EmailLogin" component={EmailLogin} />
 
           {/* HOME SCREENS */}
           <Stack.Screen name="HomeScreen" component={HomeScreen} />

@@ -105,7 +105,7 @@ const ImageWithPlaceholder = ({ uri }) => {
       )}
       {!error && (
         <Image
-          key={`${uri}-${Date.now()}`}
+          key={uri}
           style={styles.image}
           source={{ uri }}
           resizeMode="cover"

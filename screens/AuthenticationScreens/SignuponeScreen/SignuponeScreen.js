@@ -113,6 +113,8 @@ const SignuponeScreen = ({ navigation }) => {
         </View>
         </>
       )}
+
+      <Text onPress={()=> navigation.navigate("EmailLogin")} style={{color: Colors.orangespecial, marginTop: 20, fontFamily: Fonts.primary}}>Login With Email/Password</Text>
      
     </SafeAreaView>
   );

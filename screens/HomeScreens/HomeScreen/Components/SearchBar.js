@@ -71,6 +71,6 @@ const styles = StyleSheet.create({
   txtUI: {
     color: Colors.fontsecondary,
     fontFamily: Fonts.secondary,
-    fontSize: hp("2%"), // Adjust font size if needed
+    fontSize: wp("3.4%"), // Adjust font size if needed
   }
 });

@@ -72,7 +72,7 @@ export const saveUserData = async ({
       const userPayload = {
         id,
         email,
-        name: user_metadata?.full_name || user_metadata?.name || '',
+        name: user_metadata?.full_name || user_metadata?.name || 'Test Name',
         username: userName.toLowerCase(),
         gender,
         grade,
@@ -85,7 +85,13 @@ export const saveUserData = async ({
       const { error } = await supabase.from('users').upsert(userPayload);
       if (error) {
         console.error("❌ Supabase error:", error.message);
-        ToastAndroid.show('Could not save profile. Please try again.\n' + error.message, ToastAndroid.LONG);
+        
+        if (error.code === '23505' && error.message.includes('username')) {
+          ToastAndroid.show('Username is already taken. Please choose another.', ToastAndroid.SHORT);
+        } else {
+          ToastAndroid.show('Could not save profile. Please try again.', ToastAndroid.SHORT);
+        }
+        
         setLoading(false);
       } else {
         // ✅ Step 6: Save to MMKV Storage

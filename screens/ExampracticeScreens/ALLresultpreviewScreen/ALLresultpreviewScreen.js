@@ -1,5 +1,5 @@
-import { StatusBar, View, StyleSheet, ScrollView, BackHandler } from 'react-native'
-import React, { useCallback, useEffect } from 'react'
+import { StatusBar, View, StyleSheet, ScrollView, Button, Platform, BackHandler } from 'react-native'
+import React, { useCallback, useEffect, useState } from 'react'
 import { useFocusEffect } from '@react-navigation/native'
 import Colors from '../../../themes/colors'
 import changeNavigationBarColor from 'react-native-navigation-bar-color'

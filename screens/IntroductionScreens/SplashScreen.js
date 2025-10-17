@@ -15,7 +15,7 @@ const Splash = ({navigation, route}) => {
   useCallback(() => {
     const setNavBarColor = async () => {
       try {
-        await changeNavigationBarColor("#020202", false); // Or whatever color Home should have
+        await changeNavigationBarColor(Colors.bgprimary, false); // Or whatever color Home should have
       } catch (error) {
         console.log('Failed to set navigation bar color:', error);
       }
@@ -39,7 +39,7 @@ useEffect(() => {
 
   return (
     <SafeAreaView style={styles.bg}>
-      <StatusBar backgroundColor="#020202" barStyle={"light-content"}/>
+      <StatusBar backgroundColor={Colors.bgprimary} barStyle="dark-content" />
       <View style={styles.bg1}>
         <Image style={styles.imglogo} source={require('../../assets/images/OtherIcons/splash_screen_img.jpg')} />
       </View>
